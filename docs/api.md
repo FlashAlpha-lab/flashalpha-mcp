@@ -493,9 +493,9 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 ## `GET /v1/surface/{symbol}`
 
-Returns the pre-computed volatility surface grid for a symbol. **Public endpoint — no authentication required.**
+Returns the latest volatility surface grid for a symbol. **Public endpoint — no authentication required.**
 
-The surface is pre-computed from SVI fits and updated periodically during market hours.
+The surface comes from SVI fits and is updated periodically during market hours.
 
 ### Parameters
 
