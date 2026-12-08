@@ -1,7 +1,15 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.tdobrowolski1/flashalpha",
+  "name": "com.flashalpha/mcp",
+  "title": "FlashAlpha",
   "description": "Real-time & historical options analytics: GEX, dealer flow, vol, VRP, 0DTE, sell-window, futures",
+  "websiteUrl": "https://flashalpha.com",
+  "icons": [
+    {
+      "src": "https://flashalpha.com/images/logo-icon.png",
+      "mimeType": "image/png"
+    }
+  ],
   "repository": {
     "url": "https://github.com/FlashAlpha-lab/flashalpha-mcp",
     "source": "github"
