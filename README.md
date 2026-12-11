@@ -260,7 +260,7 @@ the deployment that produced it.
 
 | Field | Feed | Expected cadence |
 |---|---|---|
-| `node` | Which node answered | Nodes hydrate independently |
+| `node` | Which node answered | Can differ between calls |
 | `equity_feed` | Equity and ETF spot quotes | seconds, during market hours |
 | `equity_options_feed` | Equity and ETF option quotes | seconds, during market hours |
 | `index_feed` | Index spot (SPX, RUT, VIX and the other index roots) | seconds, during market hours |

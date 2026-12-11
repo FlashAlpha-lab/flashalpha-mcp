@@ -69,15 +69,15 @@ index - NDX, for example, is served as an equity and reports on `equity_feed`.
   session" rather than calling it broken.
 
 **If a feed you depend on is `null`, freshness is unknown.** Null means that node has not
-seen that feed since it started. It does not mean the data is broken, and it does not mean
+seen that feed. It does not mean the data is broken, and it does not mean
 it is current. Qualify the answer or decline to assert it - never present it as fresh.
 
-**`node` can change between calls.** The fleet load-balances and nodes hydrate
-independently, so two calls can report different feeds. Never diff timestamps across calls
+**`node` can change between calls.** Successive calls can be answered by different nodes,
+so two calls can report different feeds. Never diff timestamps across calls
 to infer market movement.
 
 **`endpoint_version` is opaque deployment metadata.** Do not parse it as semver, order it,
-or assume it is uniform across nodes during a rolling deploy.
+or assume two calls always report the same value.
 
 **It evidences feed activity, not per-contract freshness.** An illiquid strike may not have
 quoted for hours while its feed is perfectly healthy.
