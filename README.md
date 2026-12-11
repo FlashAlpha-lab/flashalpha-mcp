@@ -536,7 +536,6 @@ Four tiers. Annual saves 20% and locks the price for 12 months.
 | Advanced volatility (SVI, variance surfaces, arbitrage detection, higher-order greeks surfaces) | — | — | — | ✓ |
 | VRP analytics + history | — | — | — | ✓ |
 | Historical API — minute-resolution replay since 2017-01-03 | — | — | — | ✓ |
-| 99.9% uptime SLA | — | — | — | ✓ |
 
 Tier gating is enforced server-side per tool. Callers hitting a tool above their tier receive a 403 with the required plan in the response body. Current pricing: [flashalpha.com/pricing](https://flashalpha.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=plans-pricing).
 
