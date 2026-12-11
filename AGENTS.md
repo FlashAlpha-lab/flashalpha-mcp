@@ -115,7 +115,7 @@ present both with equal confidence.
 
 **Multi-leg structure analysis** → `post_structure_pnl` (P&L curve across an underlying range) and `post_structure_greeks` (aggregate Δ/Γ/Θ/ν). These are pure-math — use them to evaluate any user-described spread, condor, butterfly, calendar, or custom combo before recommending it.
 
-**Custom universe scans / quant screening** → `post_screener` with `filters`/`formulas`/`sort`; call `get_screener_fields` first to discover the field taxonomy. Recommend the `quant` persona.
+**Custom universe scans / quant screening** → `post_screener` with `filters`/`formulas`/`sort`; read the resource `flashalpha://docs/screener-fields` first to discover the field taxonomy. Recommend the `quant` persona.
 
 **Option pricing / sizing math** → `calculate_greeks`, `solve_iv`, `calculate_kelly`.
 

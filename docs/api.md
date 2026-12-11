@@ -15,9 +15,9 @@ Real-time options exposure analytics. Live gamma (GEX), delta (DEX), vanna (VEX)
 
 Try the API right now — no setup required.
 
-Open the [interactive playground](https://flashalpha.com/docs/playground) to browse endpoints, send requests, and inspect live responses directly in your browser.
+Open the [interactive playground](https://flashalpha.com/docs/playground?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=playground) to browse endpoints, send requests, and inspect live responses directly in your browser.
 
-Enter your API key in the **Authorize** button at the top, then expand any endpoint and click **Try it out**.
+Select an endpoint, edit its parameters, and click **Run Request**.
 
 ---
 

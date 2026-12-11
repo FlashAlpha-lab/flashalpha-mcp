@@ -1,6 +1,6 @@
 # FlashAlpha MCP Server — Real-Time Options Analytics for AI Assistants
 
-Connect Claude, ChatGPT, Cursor, Windsurf, or any MCP-compatible AI assistant to live options market data. **78 tools** covering gamma exposure (GEX), delta/vanna/charm exposure, max pain, key dealer-positioning levels, IV surfaces (SVI parameters), VRP analytics + history, expected move, volatility skew & term structure, spot-vol correlation, dispersion / index-vs-component vol arbitrage, liquidity scoring, VIX macro state, the tradeable universe, exposure sheet / term-structure / multi-symbol basket / open-interest diff, Black-Scholes greeks, Kelly sizing, real-time options & stock order flow (sweeps, blocks, dealer premium), 0DTE intraday flow (snapshot, time series, hedge flow, heatmap, strike flow), **10 actionable options-strategy signals** (flow-anomaly, expiry-positioning, 0DTE, dealer-regime, vol-carry, yield-enhancement, surface-anomaly, skew, term-structure, tail-pricing), a full **earnings analytics suite** (calendar, expected move, history, IV crush, VRP, dealer positioning, strategies, screener), multi-leg **structure P&L + greeks** calculators, a multi-factor options **screener** with field taxonomy, plus minute-resolution **historical replay back to April 2018** for backtesting.
+Connect Claude, ChatGPT, Cursor, Windsurf, or any MCP-compatible AI assistant to live options market data. **75 tools** covering gamma exposure (GEX), delta/vanna/charm exposure, max pain, key dealer-positioning levels, IV surfaces (SVI parameters), VRP analytics + history, expected move, volatility skew & term structure, spot-vol correlation, dispersion / index-vs-component vol arbitrage, liquidity scoring, VIX macro state, the tradeable universe, exposure sheet / term-structure / multi-symbol basket / open-interest diff, Black-Scholes greeks, Kelly sizing, real-time options & stock order flow (sweeps, blocks, dealer premium), 0DTE intraday flow (snapshot, time series, hedge flow, heatmap, strike flow), **11 actionable options-strategy signals** (flow-anomaly, expiry-positioning, 0DTE, dealer-regime, vol-carry, yield-enhancement, surface-anomaly, skew, term-structure, tail-pricing, sell-window), a full **earnings analytics suite** (calendar, expected move, history, IV crush, VRP, dealer positioning, strategies, screener), multi-leg **structure P&L + greeks** calculators, a multi-factor options **screener** with field taxonomy, plus minute-resolution **historical replay back to January 2017** for backtesting.
 
 ---
 
@@ -222,7 +222,7 @@ Ask *"Show me AAPL gamma exposure for the December 18 expiry"* and the assistant
 
 The full result lists every strike of the expiry. `gamma_flip` is a number only when `gamma_flip_status` is `"available"`.
 
-This call works on a Free key: AAPL is a tracked stock, and the call names one expiry after today. `get_option_chain` lists the expiries. Full-chain GEX (no `expiration`) and same-day expiries need Growth, and ETFs such as SPY need Basic.
+This call works on a Free key: AAPL is a tracked stock, and the call names a single expiry. The example uses an expiry after the sample date. When running it, choose a listed expiry after today with `get_option_chain`. Full-chain GEX (no `expiration`) and same-day expiries need Growth, and ETFs such as SPY need Basic.
 
 ---
 
@@ -303,7 +303,7 @@ feed.
 Full reference: [response envelope docs](https://flashalpha.com/docs/lab-api-overview?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=data-provenance#response-envelope) and the
 [methodology whitepaper](https://flashalpha.com/methodology?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=data-provenance#freshness-reporting).
 
-## Tool Catalog (78 tools)
+## Tool Catalog (75 tools)
 
 Tool names below are the **exact strings sent via `tools/call`** — snake_case, not the PascalCase C# method names. Copy verbatim.
 
@@ -338,7 +338,7 @@ Tool names below are the **exact strings sent via `tools/call`** — snake_case,
 | `get_max_pain` | Max pain strike, pain curve, put/call OI ratio, dealer alignment, pin probability (`expiration`) |
 | `get_zero_dte` | 0DTE analytics: intraday gamma, time-decay acceleration, pin risk, hedging pressure (`expiry`, `strike_range`) |
 
-#### Volatility & Pricing (20)
+#### Volatility & Pricing (19)
 | Tool | Description |
 |---|---|
 | `get_surface` | Live 50×50 implied-volatility surface grid over (tenor, log-moneyness) |
@@ -346,7 +346,6 @@ Tool names below are the **exact strings sent via `tools/call`** — snake_case,
 | `get_volatility` | ATM IV, realized vol (5/10/20/30d), VRP, 25-δ skew, term structure, GEX-by-DTE |
 | `get_advanced_volatility` | SVI parameters, forward prices, variance surface, arbitrage flags, vanna/charm/volga surfaces, variance-swap fair values (Alpha) |
 | `get_expected_move` | Straddle-implied expected move (1σ) by expiry — bands, % move, breakevens (`expiry`) |
-| `get_expected_move_history` | SPY/QQQ expected-move bands compared with the moves that followed, over a date range (`symbol`, `start`, `end`, `tenor_days`) (Alpha, coming soon) |
 | `get_skew_term` | Volatility skew across strikes and term structure across expiries in one call |
 | `get_spot_vol_correlation` | Realized spot-vol correlation / leverage effect for the underlying |
 | `get_realized_vol` | Realized-vol estimators (close-to-close, Parkinson, Garman-Klass, Rogers-Satchell, Yang-Zhang) at 10/20/30-day windows (Alpha) |
@@ -429,9 +428,9 @@ Use the `=F` suffix - bare `ES`/`NQ` are equities, not futures. In raw REST path
 
 ---
 
-### Historical replay tools (19, Alpha tier)
+### Historical replay tools (17, Alpha tier)
 
-The replay tools take a required `at=YYYY-MM-DDTHH:mm:ss` parameter (ET wall-clock) and replay the matching live analytic at any minute since 2017-01-03. Response shapes are identical to the live counterparts — backtesting code that parses live responses works on historical with a tool-name swap. The two daily series tools take `start` and `end` dates instead of `at`.
+Use `get_historical_coverage` to find covered symbols and dates. For a point-in-time replay, pass `at` as an ET wall-clock timestamp (`YYYY-MM-DDTHH:mm:ss`). Response shapes are identical to the live counterparts — backtesting code that parses live responses works on historical with a tool-name swap.
 
 | Tool | Mirrors |
 |---|---|
@@ -452,30 +451,33 @@ The replay tools take a required `at=YYYY-MM-DDTHH:mm:ss` parameter (ET wall-clo
 | `get_historical_option_quote` | `get_option_quote` |
 | `get_historical_stock_summary` | `get_stock_summary` |
 | `get_historical_coverage` | List symbols backfilled with coverage windows and gaps — call first to check whether (symbol, date range) is queryable |
-| `get_historical_skew_series` | Daily series: SPY/QQQ fixed-tenor 25-delta put/call skew, risk reversal and butterfly (`symbol`, `start`, `end`, `tenor_days`). Coming soon |
-| `get_historical_term_structure` | Daily series: SPY/QQQ constant-tenor 30/60/90-day IV, slope and forward variance (`symbol`, `start`, `end`). Coming soon |
 
 **Note:** The multi-factor options screener is now exposed as the `post_screener` MCP tool (with the `flashalpha://docs/screener-fields` resource for the field taxonomy), in addition to `POST /v1/screener`. The historical replay tools cover analytics only; for raw historical tick data use the historical REST endpoints directly.
 
 ---
 
-## MCP Resources (5)
+## MCP Resources (10)
 
-The server publishes 5 markdown documents as MCP Resources so connected clients can pull the full reference into context with one call instead of relying on tool descriptions:
+The server publishes 10 reference documents as MCP Resources so connected clients can pull the full reference into context with one call instead of relying on tool descriptions:
 
 | URI | Title |
 |---|---|
-| `flashalpha://docs/api` | Live API reference (every REST endpoint at api.flashalpha.com) |
+| `flashalpha://docs/api` | Live API reference |
 | `flashalpha://docs/historical` | Historical replay reference |
-| `flashalpha://docs/mcp` | This document |
-| `flashalpha://docs/screener` | Live screener spec (filter DSL, sorts, formulas) |
+| `flashalpha://docs/mcp` | MCP server reference |
+| `flashalpha://docs/volatility` | Volatility estimators reference |
+| `flashalpha://docs/trader-context` | Trader context APIs |
+| `flashalpha://docs/dealer-positioning` | Dealer positioning methodology |
+| `flashalpha://docs/screener` | Live screener reference |
 | `flashalpha://docs/screener-fields` | Screener field taxonomy |
+| `flashalpha://glossary` | Options analytics glossary |
+| `flashalpha://tiers` | Plan tiers & endpoint access |
 
 ---
 
-## MCP Prompts (4)
+## MCP Prompts (41)
 
-Canonical workflow templates that surface in Claude Desktop / Cursor / Windsurf UI as one-click recipes:
+Canonical workflow templates that surface in Claude Desktop / Cursor / Windsurf UI as one-click recipes. The table shows 4 of the server's 41 prompts. Call `prompts/list` to see all of them.
 
 | Prompt | Description |
 |---|---|
@@ -520,7 +522,7 @@ Four tiers. Annual saves 20% and locks the price for 12 months.
 | **Free** | $0 | — | — | 5 / day | 15-minute |
 | **Basic** | $79/mo | $63/mo | $756/yr | 250 / day | 15-second |
 | **Growth** | $299/mo | $239/mo | $2,868/yr | 2,500 / day | 15-second |
-| **Alpha** | $1,499/mo | $1,199/mo | $14,388/yr | Unlimited | No cache (real-time) |
+| **Alpha** | $1,499/mo | $1,199/mo | $14,388/yr | Unlimited | Real-time |
 
 ### What unlocks at each tier
 
@@ -575,7 +577,7 @@ calculator and stock quotes. Paid tiers add:
   ($79/mo), with ETF and index symbols.
 - **Full-chain GEX, 0DTE and flow analytics** — from the **Growth tier** ($299/mo).
 - **Point-in-time replay since 2017, SVI vol surfaces, VRP analytics, higher-order Greeks**,
-  uncached and unlimited — the **Alpha tier** ($1,499/mo). FlashAlpha is one of the only
+  computed on demand, with unlimited calls — the **Alpha tier** ($1,499/mo). FlashAlpha is one of the only
   public APIs publishing aggregate vanna and charm exposure across the full universe, with
   no look-ahead and no training-serving skew.
 

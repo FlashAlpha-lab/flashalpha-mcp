@@ -188,7 +188,6 @@ def build_tests(api_key: str) -> list[tuple[str, dict, str]]:
             },
             "structure P&L for a short call spread",
         ),
-        ("get_screener_fields", base, "screener field taxonomy"),
     ]
 
 
