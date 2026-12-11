@@ -220,7 +220,7 @@ Ask *"Show me AAPL gamma exposure for the December 18 expiry"* and the assistant
 }
 ```
 
-The full result lists every strike of the expiry. `gamma_flip` is a number only when `gamma_flip_status` is `"available"`.
+The full result lists every strike of the expiry. Use `gamma_flip` as a level only when `gamma_flip_status` is `"available"`. Any other value means the level is unverified or missing.
 
 This call works on a Free key: AAPL is a tracked stock, and the call names a single expiry. The example uses an expiry after the sample date. When running it, choose a listed expiry after today with `get_option_chain`. Full-chain GEX (no `expiration`) and same-day expiries need Growth, and ETFs such as SPY need Basic.
 
