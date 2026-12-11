@@ -8,6 +8,8 @@ Connect Claude, ChatGPT, Cursor, Windsurf, or any MCP-compatible AI assistant to
 
 Documentation, setup snippets, and `server.json` metadata for the FlashAlpha remote MCP server. The server itself runs at `https://lab.flashalpha.com/mcp` (and `/mcp-oauth` for OAuth-authenticated clients) — its source is not open. Use this repo as a reference for how to wire FlashAlpha into your AI client of choice.
 
+The official server is `com.flashalpha/mcp` in the MCP Registry. Other packages that use the FlashAlpha name are not maintained by FlashAlpha.
+
 ---
 
 ## Server URLs
@@ -120,7 +122,7 @@ claude mcp list
 
 ### `/mcp` (apiKey)
 
-Every tool call takes `apiKey` as a string parameter. Get a free key at [flashalpha.com](https://flashalpha.com).
+Every tool call takes `apiKey` as a string parameter. Get a free key at [flashalpha.com](https://flashalpha.com/?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=authentication).
 
 ```
 apiKey: "fa_your_key_here"
@@ -143,6 +145,84 @@ Discovery + endpoints:
 | Authorization endpoint | `https://flashalpha.com/oauth/authorize` |
 | Token endpoint | `https://flashalpha.com/oauth/token` |
 | Scope | `flashalpha.mcp` |
+
+---
+
+## Sample tool call
+
+Ask *"Show me AAPL gamma exposure for the December 18 expiry"* and the assistant calls `get_gex`:
+
+```json
+{
+  "name": "get_gex",
+  "arguments": {
+    "symbol": "AAPL",
+    "expiration": "2026-12-18",
+    "apiKey": "fa_your_key_here"
+  }
+}
+```
+
+> Sample response, trimmed. Values are illustrative, not market data. Your key returns live numbers in the same shape.
+
+```json
+{
+  "symbol": "AAPL",
+  "underlying_price": 250.0,
+  "as_of": "2026-12-11T15:30:00Z",
+  "gamma_flip": 246.5,
+  "gamma_flip_status": "available",
+  "net_gex": 412500000,
+  "net_gex_label": "positive",
+  "strikes": [
+    {
+      "strike": 245.0,
+      "call_gex": 38200000,
+      "put_gex": -51700000,
+      "net_gex": -13500000,
+      "call_oi": 8400,
+      "put_oi": 11300,
+      "call_volume": 1920,
+      "put_volume": 2610,
+      "call_oi_change": 350,
+      "put_oi_change": -120
+    },
+    {
+      "strike": 250.0,
+      "call_gex": 96400000,
+      "put_gex": -42100000,
+      "net_gex": 54300000,
+      "call_oi": 21500,
+      "put_oi": 9200,
+      "call_volume": 5480,
+      "put_volume": 2050,
+      "call_oi_change": 1210,
+      "put_oi_change": 40
+    },
+    {
+      "strike": 255.0,
+      "call_gex": 71800000,
+      "put_gex": -9600000,
+      "net_gex": 62200000,
+      "call_oi": 16900,
+      "put_oi": 2300,
+      "call_volume": 3870,
+      "put_volume": 640,
+      "call_oi_change": 880,
+      "put_oi_change": -15
+    }
+  ],
+  "endpoint_version": "2026.12.04",
+  "data_as_of": {
+    "equity_feed": "2026-12-11T15:30:00Z",
+    "equity_options_feed": "2026-12-11T15:30:00Z"
+  }
+}
+```
+
+The full result lists every strike of the expiry. `gamma_flip` is a number only when `gamma_flip_status` is `"available"`.
+
+This call works on a Free key: AAPL is a tracked stock, and the call names one expiry after today. `get_option_chain` lists the expiries. Full-chain GEX (no `expiration`) and same-day expiries need Growth, and ETFs such as SPY need Basic.
 
 ---
 
@@ -220,8 +300,8 @@ vintage of the archive rows actually replayed for the timestamp requested. Their
 every feed in `data_as_of` is `null`, because a replay node reads the archive and consumes no live
 feed.
 
-Full reference: <https://flashalpha.com/docs/lab-api-overview#response-envelope> and the
-methodology whitepaper at <https://flashalpha.com/methodology#freshness-reporting>.
+Full reference: [response envelope docs](https://flashalpha.com/docs/lab-api-overview?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=data-provenance#response-envelope) and the
+[methodology whitepaper](https://flashalpha.com/methodology?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=data-provenance#freshness-reporting).
 
 ## Tool Catalog (78 tools)
 
@@ -258,7 +338,7 @@ Tool names below are the **exact strings sent via `tools/call`** — snake_case,
 | `get_max_pain` | Max pain strike, pain curve, put/call OI ratio, dealer alignment, pin probability (`expiration`) |
 | `get_zero_dte` | 0DTE analytics: intraday gamma, time-decay acceleration, pin risk, hedging pressure (`expiry`, `strike_range`) |
 
-#### Volatility & Pricing (19)
+#### Volatility & Pricing (20)
 | Tool | Description |
 |---|---|
 | `get_surface` | Live 50×50 implied-volatility surface grid over (tenor, log-moneyness) |
@@ -266,6 +346,7 @@ Tool names below are the **exact strings sent via `tools/call`** — snake_case,
 | `get_volatility` | ATM IV, realized vol (5/10/20/30d), VRP, 25-δ skew, term structure, GEX-by-DTE |
 | `get_advanced_volatility` | SVI parameters, forward prices, variance surface, arbitrage flags, vanna/charm/volga surfaces, variance-swap fair values (Alpha) |
 | `get_expected_move` | Straddle-implied expected move (1σ) by expiry — bands, % move, breakevens (`expiry`) |
+| `get_expected_move_history` | SPY/QQQ expected-move bands compared with the moves that followed, over a date range (`symbol`, `start`, `end`, `tenor_days`) (Alpha, coming soon) |
 | `get_skew_term` | Volatility skew across strikes and term structure across expiries in one call |
 | `get_spot_vol_correlation` | Realized spot-vol correlation / leverage effect for the underlying |
 | `get_realized_vol` | Realized-vol estimators (close-to-close, Parkinson, Garman-Klass, Rogers-Satchell, Yang-Zhang) at 10/20/30-day windows (Alpha) |
@@ -333,7 +414,6 @@ One tool, parameterized by `signal`, returning the uniform strategy-decision env
 | Tool | Description |
 |---|---|
 | `post_screener` | Multi-factor options screener: `universe`, `filters`, `formulas`, `sort`, `select`, `limit`, `offset` |
-| `get_screener_fields` | Screener field taxonomy — every filterable/selectable field and type |
 
 ### Futures (CME)
 
@@ -349,9 +429,9 @@ Use the `=F` suffix - bare `ES`/`NQ` are equities, not futures. In raw REST path
 
 ---
 
-### Historical replay tools (17, Alpha tier)
+### Historical replay tools (19, Alpha tier)
 
-All historical tools take a required `at=YYYY-MM-DDTHH:mm:ss` parameter (ET wall-clock) and replay the matching live analytic at any minute since 2017-01-03. Response shapes are identical to the live counterparts — backtesting code that parses live responses works on historical with a tool-name swap.
+The replay tools take a required `at=YYYY-MM-DDTHH:mm:ss` parameter (ET wall-clock) and replay the matching live analytic at any minute since 2017-01-03. Response shapes are identical to the live counterparts — backtesting code that parses live responses works on historical with a tool-name swap. The two daily series tools take `start` and `end` dates instead of `at`.
 
 | Tool | Mirrors |
 |---|---|
@@ -372,8 +452,10 @@ All historical tools take a required `at=YYYY-MM-DDTHH:mm:ss` parameter (ET wall
 | `get_historical_option_quote` | `get_option_quote` |
 | `get_historical_stock_summary` | `get_stock_summary` |
 | `get_historical_coverage` | List symbols backfilled with coverage windows and gaps — call first to check whether (symbol, date range) is queryable |
+| `get_historical_skew_series` | Daily series: SPY/QQQ fixed-tenor 25-delta put/call skew, risk reversal and butterfly (`symbol`, `start`, `end`, `tenor_days`). Coming soon |
+| `get_historical_term_structure` | Daily series: SPY/QQQ constant-tenor 30/60/90-day IV, slope and forward variance (`symbol`, `start`, `end`). Coming soon |
 
-**Note:** The multi-factor options screener is now exposed as the `post_screener` MCP tool (with `get_screener_fields` for the field taxonomy), in addition to `POST /v1/screener`. The historical replay tools cover analytics only; for raw historical tick data use the historical REST endpoints directly.
+**Note:** The multi-factor options screener is now exposed as the `post_screener` MCP tool (with the `flashalpha://docs/screener-fields` resource for the field taxonomy), in addition to `POST /v1/screener`. The historical replay tools cover analytics only; for raw historical tick data use the historical REST endpoints directly.
 
 ---
 
@@ -456,7 +538,7 @@ Four tiers. Annual saves 20% and locks the price for 12 months.
 | Historical API — minute-resolution replay since 2017-01-03 | — | — | — | ✓ |
 | 99.9% uptime SLA | — | — | — | ✓ |
 
-Tier gating is enforced server-side per tool. Callers hitting a tool above their tier receive a 403 with the required plan in the response body. Current pricing: [flashalpha.com/pricing](https://flashalpha.com/pricing).
+Tier gating is enforced server-side per tool. Callers hitting a tool above their tier receive a 403 with the required plan in the response body. Current pricing: [flashalpha.com/pricing](https://flashalpha.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=plans-pricing).
 
 ---
 
@@ -474,10 +556,10 @@ Tier gating is enforced server-side per tool. Callers hitting a tool above their
 
 ## Links
 
-- [FlashAlpha](https://flashalpha.com) — API keys, docs, pricing
-- [API Documentation](https://flashalpha.com/docs)
-- [MCP server docs (canonical)](https://flashalpha.com/docs/mcp)
-- [llms.txt](https://flashalpha.com/llms.txt) — machine-readable index for LLMs
+- [FlashAlpha](https://flashalpha.com/?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=links) — API keys, docs, pricing
+- [API Documentation](https://flashalpha.com/docs?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=links)
+- [MCP server docs (canonical)](https://flashalpha.com/docs/mcp?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=links)
+- [llms.txt](https://flashalpha.com/llms.txt?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=links) — machine-readable index for LLMs
 - [Examples](https://github.com/FlashAlpha-lab/flashalpha-examples) — runnable tutorials
 - [GEX Explained](https://github.com/FlashAlpha-lab/gex-explained)
 - [TradingView GEX by FlashAlpha](https://github.com/FlashAlpha-lab/tradingview-gex-flashalpha) - call wall, put wall, gamma flip and max pain on a live candlestick chart
