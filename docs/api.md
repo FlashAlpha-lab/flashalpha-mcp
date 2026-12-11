@@ -5357,6 +5357,8 @@ curl "https://lab.flashalpha.com/v1/strategies/sell-window/SPY" \
 
 A skip day (SPY, 2026-11-05):
 
+> Sample response, trimmed. Values are illustrative, not market data. Your key returns live numbers in the same shape.
+
 ```json
 {
   "symbol": "SPY",
@@ -5370,25 +5372,27 @@ A skip day (SPY, 2026-11-05):
 }
 ```
 
-A sell day (SPY, 2026-10-16, replayed at 09:35 ET; the first window and two of its trades shown):
+A sell day (SPY, 2026-10-16; the first window and two of its trades shown):
+
+> Sample response, trimmed. Values are illustrative, not market data. Your key returns live numbers in the same shape.
 
 ```json
 {
   "symbol": "SPY",
   "session": "2026-10-16",
-  "spot": 772.255,
+  "spot": 700.0,
   "quoted_at": "2026-10-16T13:35:00Z",
   "legs_indicative": false,
   "windows": [
     { "expiry": "2026-10-16", "days_to_expiry": 0, "action": "sell",
       "candidates": [
         { "structure": "short_put", "exit": "expiry",
-          "legs": [ {"side": "sell", "quantity": 1, "type": "put", "strike": 769, "delta": -0.19, "bid": 0.39, "ask": 0.4} ],
-          "mid_credit": 0.395 },
+          "legs": [ {"side": "sell", "quantity": 1, "type": "put", "strike": 697, "delta": -0.2, "bid": 0.5, "ask": 0.6} ],
+          "mid_credit": 0.55 },
         { "structure": "short_strangle", "exit": "expiry",
-          "legs": [ {"side": "sell", "quantity": 1, "type": "call", "strike": 774, "delta": 0.302, "bid": 0.63, "ask": 0.64},
-                    {"side": "sell", "quantity": 1, "type": "put", "strike": 770, "delta": -0.264, "bid": 0.58, "ask": 0.59} ],
-          "mid_credit": 1.22 }
+          "legs": [ {"side": "sell", "quantity": 1, "type": "call", "strike": 703, "delta": 0.3, "bid": 0.7, "ask": 0.8},
+                    {"side": "sell", "quantity": 1, "type": "put", "strike": 698, "delta": -0.25, "bid": 0.6, "ask": 0.7} ],
+          "mid_credit": 1.4 }
       ] }
   ]
 }
@@ -5432,7 +5436,7 @@ The historical API version (`GET /v1/strategies/sell-window/{symbol}?at=...` on 
 
 ## Earnings
 
-Earnings-event analytics derived from the upcoming/historical earnings calendar plus live options term structure: the calendar, earnings-implied expected move decomposition, IV-crush expectations, post-earnings VRP (implied vs. realized event moves), dealer positioning scoped to the event expiry, and strategy-suitability scoring. Earnings event data (dates, EPS/revenue actuals, fiscal periods, importance) is sourced from Finnhub; live IV, term structure, and exposure are computed from the on-demand options pipeline.
+Earnings-event analytics derived from the upcoming/historical earnings calendar plus live options term structure: the calendar, earnings-implied expected move decomposition, IV-crush expectations, post-earnings VRP (implied vs. realized event moves), dealer positioning scoped to the event expiry, and strategy-suitability scoring. Earnings event data covers dates, EPS/revenue actuals, fiscal periods and importance; live IV, term structure, and exposure are computed on demand from live option quotes.
 
 ---
 
