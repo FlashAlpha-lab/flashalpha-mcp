@@ -333,7 +333,15 @@ One tool, parameterized by `signal`, returning the uniform strategy-decision env
 | Tool | Description |
 |---|---|
 | `post_screener` | Multi-factor options screener: `universe`, `filters`, `formulas`, `sort`, `select`, `limit`, `offset` |
-| `get_screener_fields` | Screener field taxonomy — every filterable/selectable field and type |
+
+#### Expiry and strike attribution, and daily volatility series (SPY, QQQ)
+| Tool | Description |
+|---|---|
+| `compare_expiry_impact` | Growth and above. Compares current gamma concentration with the same inputs excluding one expiry. A sensitivity calculation, not a forecast |
+| `get_strike_expiry_dependency` | Growth and above. Attributes gamma concentration at one exact strike to its expiries |
+| `get_expected_move_history` | Alpha. Reconstructed ATM-IV sigma bands against the realized terminal moves |
+| `get_historical_skew_series` | Alpha. Daily fixed-tenor 25-delta skew, risk reversal and butterfly |
+| `get_historical_term_structure` | Alpha. Daily constant-tenor 30/60/90-day IV, slope and forward variance |
 
 ### Futures (CME)
 
@@ -435,10 +443,10 @@ Four tiers. Annual saves 20% and locks the price for 12 months.
 
 | Plan | Monthly | Annual (per month) | Annual total | Daily quota | Freshness |
 |---|---|---|---|---|---|
-| **Free** | $0 | — | — | 5 / day | 15-minute |
-| **Basic** | $79/mo | $63/mo | $756/yr | 250 / day | 15-second |
-| **Growth** | $299/mo | $239/mo | $2,868/yr | 2,500 / day | 15-second |
-| **Alpha** | $1,499/mo | $1,199/mo | $14,388/yr | Unlimited | No cache (real-time) |
+| **Free** | $0 | — | — | 5 / day | Delayed |
+| **Basic** | $79/mo | $63/mo | $756/yr | 250 / day | Live |
+| **Growth** | $299/mo | $239/mo | $2,868/yr | 2,500 / day | Live |
+| **Alpha** | $1,499/mo | $1,199/mo | $14,388/yr | Unlimited | Live |
 
 ### What unlocks at each tier
 
@@ -494,7 +502,7 @@ calculator and stock quotes. Paid tiers add:
   ($79/mo), with ETF and index symbols.
 - **Full-chain GEX, 0DTE and flow analytics** — from the **Growth tier** ($299/mo).
 - **Point-in-time replay since 2017, SVI vol surfaces, VRP analytics, higher-order Greeks**,
-  uncached and unlimited — the **Alpha tier** ($1,499/mo). FlashAlpha is one of the only
+  unlimited — the **Alpha tier** ($1,499/mo). FlashAlpha is one of the only
   public APIs publishing aggregate vanna and charm exposure across the full universe, with
   no look-ahead and no training-serving skew.
 
