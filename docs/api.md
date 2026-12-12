@@ -33,7 +33,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" https://lab.flashalpha.com/v1/exposure/gex/SPY
 
 **3. Explore the response** — you'll get gamma exposure by strike with OI, volume, and day-over-day changes.
 
-That's it. Every US equity and ETF symbol is supported. Data is computed on demand. Data freshness depends on your plan: up to 15 minutes on Free, 15 seconds on Basic and Growth, ~1 second on Alpha and Enterprise (see [plan tiers](https://flashalpha.com/docs/tiers.md)).
+That's it. Every US equity and ETF symbol is supported. Data is computed on demand. Paid plans serve live data. A Free API key gets delayed data.
 
 ---
 
@@ -61,7 +61,7 @@ https://lab.flashalpha.com/v1/symbols?apiKey=YOUR_API_KEY
 - [`GET /optionquote/{ticker}`](#get-optionquoteticker) — Option quotes with greeks `Growth+`
 - [`GET /v1/surface/{symbol}`](#get-v1surfacesymbol) — Vol surface grid `Public`
 - [`GET /v1/surface/svi/{symbol}`](#get-v1surfacesvisymbol) — Live SVI parameters per expiry `Alpha+`
-- [`GET /v1/stock/{symbol}/summary`](#get-v1stocksymbolsummary) — Comprehensive stock summary `Public` (previous-day snapshot) / `Free+` (live)
+- [`GET /v1/stock/{symbol}/summary`](#get-v1stocksymbolsummary) — Comprehensive stock summary `Public` (previous session's snapshot) / `Free+` (live)
 
 ### Exposure Analytics
 
@@ -334,7 +334,7 @@ Every authenticated response includes rate limit headers:
 
 | Plan | Daily Requests | Access |
 |------|---------------|--------|
-| Free | 5 | Stock quotes, gamma exposure by strike (GEX, levels), BSM greeks, IV solver, tickers, options meta, symbols, surface, stock summary (previous-day snapshot without a key, live with a key) |
+| Free | 5 | Stock quotes, gamma exposure by strike (GEX, levels), BSM greeks, IV solver, tickers, options meta, symbols, surface, stock summary (previous session's snapshot without a key, live with a key) |
 | Basic | 250 | Everything in Free + delta/vanna/charm exposure (DEX/VEX/CHEX) + ETF & index symbols + max pain analysis |
 | Growth | 2,500 | + Exposure summary, narrative, history, 0DTE analytics, volatility analytics, option quotes, full-chain GEX (no expiry filter), Kelly sizing, **flow analytics** (`/v1/flow/levels`, `/pin-risk`, `/summary`, `/gex`, `/dex`, `/dealer-risk`) |
 | Alpha | Unlimited | + Advanced volatility (SVI, variance surfaces, arbitrage detection, greeks surfaces, var swap), VRP analytics (risk premium, z-score, percentile, directional VRP, term structure, GEX/vanna-conditioned regime, strategy suitability scores, dealer flow risk, macro context), SVI-smoothed IV on option quotes, **raw OI simulator state** (`/v1/flow/oi`), **flow bundle** (`/v1/flow/live`), **unusual-flow signal feed** (`/v1/flow/signals`), and raw option/stock flow data (`/v1/flow/options/*`, `/v1/flow/stocks/*`) |
@@ -492,9 +492,9 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 ## `GET /v1/surface/{symbol}`
 
-Returns the volatility surface grid for a symbol. **Public endpoint — no authentication required.**
+Returns the latest volatility surface grid for a symbol. **Public endpoint — no authentication required.**
 
-The grid uses SVI fits.
+The surface comes from SVI fits and is updated periodically during market hours.
 
 ### Parameters
 
@@ -526,7 +526,7 @@ Returns a comprehensive stock summary: price, ATM IV, historical volatility, vol
 
 **Dual access:**
 - **Authenticated** — returns live, real-time data computed on the spot
-- **Unauthenticated (no API key)** — returns a snapshot of the previous trading day's data, taken daily at market open
+- **Unauthenticated (no API key)** — returns the previous trading session's snapshot
 
 ### Parameters
 
@@ -678,7 +678,7 @@ curl "https://lab.flashalpha.com/v1/stock/SPY/summary"
 
 ### Notes
 
-- Unauthenticated responses are a snapshot taken daily at 9:31 AM ET and reflect the previous trading day's data
+- Unauthenticated responses show the previous trading session's snapshot
 - Macro fields (`vix`, `vvix`, etc.) may be `null` if the external data source is unavailable
 - `exposure` is `null` if no options/greeks data is loaded for the symbol
 - HV is computed from daily closes using annualized log-return standard deviation (√252)
@@ -3447,7 +3447,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 ## Raw Flow Data
 
-These Alpha-only endpoints return intraday trade-flow JSON. Unlike the analytics endpoints above, they use `camelCase` field names.
+These Alpha-only endpoints return intraday trade-flow JSON. Unlike the analytics endpoints above, they use `camelCase` field names. Cross-symbol scans refresh about every 30 seconds.
 
 Common errors:
 
@@ -4351,7 +4351,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" https://lab.flashalpha.com/v1/options/SPY
 
 ## `GET /v1/symbols`
 
-Returns the list of recently queried symbols that have live data.
+Returns the list of symbols that have been queried and currently have live data.
 
 ### Example
 
@@ -4365,7 +4365,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" https://lab.flashalpha.com/v1/symbols
 {
   "symbols": ["SPY", "QQQ"],
   "count": 2,
-  "note": "Any US equity or ETF symbol is supported. All data is computed on demand; data freshness depends on the plan (Free 15 min, Basic/Growth 15 s, Alpha ~1 s).",
+  "note": "Paid plans serve live data. Endpoint access, fields and quotas depend on your plan; upstream data age and public snapshot policies still apply.",
   "last_updated": "2026-02-28T16:30:45Z"
 }
 ```
@@ -6475,4 +6475,4 @@ All endpoints return consistent error responses.
 - Implied volatility is smoothed via **SVI** (Stochastic Volatility Inspired) parameterization
 - Dealer position is the **opposite** of net exposure (dealers are counterparty)
 - OI changes are **day-over-day** deltas (when prior-day snapshot is available)
-- Any US equity or ETF symbol is supported — data is computed on demand; data freshness depends on the plan (Free 15 min, Basic/Growth 15 s, Alpha ~1 s)
+- Any US equity or ETF symbol is supported. Data is computed on demand, paid plans serve live data, and a Free API key gets delayed data

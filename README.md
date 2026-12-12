@@ -1,6 +1,6 @@
 # FlashAlpha MCP Server — Real-Time Options Analytics for AI Assistants
 
-Connect Claude, ChatGPT, Cursor, Windsurf, or any MCP-compatible AI assistant to live options market data. **75 tools** covering gamma exposure (GEX), delta/vanna/charm exposure, max pain, key dealer-positioning levels, IV surfaces (SVI parameters), VRP analytics + history, expected move, volatility skew & term structure, spot-vol correlation, dispersion / index-vs-component vol arbitrage, liquidity scoring, VIX macro state, the tradeable universe, exposure sheet / term-structure / multi-symbol basket / open-interest diff, Black-Scholes greeks, Kelly sizing, real-time options & stock order flow (sweeps, blocks, dealer premium), 0DTE intraday flow (snapshot, time series, hedge flow, heatmap, strike flow), **11 actionable options-strategy signals** (flow-anomaly, expiry-positioning, 0DTE, dealer-regime, vol-carry, yield-enhancement, surface-anomaly, skew, term-structure, tail-pricing, sell-window), a full **earnings analytics suite** (calendar, expected move, history, IV crush, VRP, dealer positioning, strategies, screener), multi-leg **structure P&L + greeks** calculators, a multi-factor options **screener** with field taxonomy, plus minute-resolution **historical replay back to January 2017** for backtesting.
+Connect Claude, ChatGPT, Cursor, Windsurf, or any MCP-compatible AI assistant to live options market data. **78 tools** covering gamma exposure (GEX), delta/vanna/charm exposure, max pain, key dealer-positioning levels, IV surfaces (SVI parameters), VRP analytics + history, expected move, volatility skew & term structure, spot-vol correlation, dispersion / index-vs-component vol arbitrage, liquidity scoring, VIX macro state, the tradeable universe, exposure sheet / term-structure / multi-symbol basket / open-interest diff, Black-Scholes greeks, Kelly sizing, real-time options & stock order flow (sweeps, blocks, dealer premium), 0DTE intraday flow (snapshot, time series, hedge flow, heatmap, strike flow), **11 actionable options-strategy signals** (flow-anomaly, expiry-positioning, 0DTE, dealer-regime, vol-carry, yield-enhancement, surface-anomaly, skew, term-structure, tail-pricing, sell-window), a full **earnings analytics suite** (calendar, expected move, history, IV crush, VRP, dealer positioning, strategies, screener), multi-leg **structure P&L + greeks** calculators, a multi-factor options **screener** with field taxonomy, plus minute-resolution **historical replay from 2017-01-03** (SPY and 13 other symbols; SPX from 2022) for backtesting.
 
 ---
 
@@ -303,7 +303,7 @@ feed.
 Full reference: [response envelope docs](https://flashalpha.com/docs/lab-api-overview?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=data-provenance#response-envelope) and the
 [methodology whitepaper](https://flashalpha.com/methodology?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=data-provenance#freshness-reporting).
 
-## Tool Catalog (75 tools)
+## Tool Catalog (78 tools)
 
 Tool names below are the **exact strings sent via `tools/call`** — snake_case, not the PascalCase C# method names. Copy verbatim.
 
@@ -414,6 +414,15 @@ One tool, parameterized by `signal`, returning the uniform strategy-decision env
 |---|---|
 | `post_screener` | Multi-factor options screener: `universe`, `filters`, `formulas`, `sort`, `select`, `limit`, `offset` |
 
+#### Expiry and strike attribution, and daily volatility series (SPY, QQQ)
+| Tool | Description |
+|---|---|
+| `compare_expiry_impact` | Growth and above. Compares current gamma concentration with the same inputs excluding one expiry. A sensitivity calculation, not a forecast |
+| `get_strike_expiry_dependency` | Growth and above. Attributes gamma concentration at one exact strike to its expiries |
+| `get_expected_move_history` | Alpha. Reconstructed ATM-IV sigma bands against the realized terminal moves |
+| `get_historical_skew_series` | Alpha. Daily fixed-tenor 25-delta skew, risk reversal and butterfly |
+| `get_historical_term_structure` | Alpha. Daily constant-tenor 30/60/90-day IV, slope and forward variance |
+
 ### Futures (CME)
 
 FlashAlpha serves the full options-analytics stack for **CME futures** across six complexes - equity index (`ES=F`, `NQ=F`, `RTY=F`, `YM=F`, `MES=F`, `MNQ=F`), metals (`GC=F` gold, `SI=F` silver), energy (`CL=F` crude oil, `NG=F` natural gas), the Treasury curve (`ZT=F`, `ZF=F`, `ZN=F`, `TN=F`, `ZB=F`, `UB=F`), grains (`ZC=F` corn, `ZS=F` soybeans, `ZW=F` wheat) and crypto (`BTC=F` bitcoin). Options-on-futures are priced with **Black-76** (forward-priced) and each root carries its own CME contract multiplier, so notionals and dollar gamma are in real dollars. Note the quote conventions: Treasuries are quoted in points of par and grains in cents, so their multipliers are the contract size divided by 100. Everything that works for an equity works for futures: gamma exposure (GEX), DEX, VEX, CHEX, key levels, max pain, the IV surface, exposure summary, narrative, and live flow.
@@ -519,10 +528,10 @@ Four tiers. Annual saves 20% and locks the price for 12 months.
 
 | Plan | Monthly | Annual (per month) | Annual total | Daily quota | Freshness |
 |---|---|---|---|---|---|
-| **Free** | $0 | — | — | 5 / day | 15-minute |
-| **Basic** | $79/mo | $63/mo | $756/yr | 250 / day | 15-second |
-| **Growth** | $299/mo | $239/mo | $2,868/yr | 2,500 / day | 15-second |
-| **Alpha** | $1,499/mo | $1,199/mo | $14,388/yr | Unlimited | Real-time |
+| **Free** | $0 | — | — | 5 / day | Delayed |
+| **Basic** | $79/mo | $63/mo | $756/yr | 250 / day | Live |
+| **Growth** | $299/mo | $239/mo | $2,868/yr | 2,500 / day | Live |
+| **Alpha** | $1,499/mo | $1,199/mo | $14,388/yr | Unlimited | Live |
 
 ### What unlocks at each tier
 
