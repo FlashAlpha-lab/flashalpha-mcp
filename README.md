@@ -1,6 +1,6 @@
 # FlashAlpha MCP Server — Real-Time Options Analytics for AI Assistants
 
-Connect Claude, ChatGPT, Cursor, Windsurf, or any MCP-compatible AI assistant to live options market data. **78 tools** covering gamma exposure (GEX), delta/vanna/charm exposure, max pain, key dealer-positioning levels, IV surfaces (SVI parameters), VRP analytics + history, expected move, volatility skew & term structure, spot-vol correlation, dispersion / index-vs-component vol arbitrage, liquidity scoring, VIX macro state, the tradeable universe, exposure sheet / term-structure / multi-symbol basket / open-interest diff, Black-Scholes greeks, Kelly sizing, real-time options & stock order flow (sweeps, blocks, dealer premium), 0DTE intraday flow (snapshot, time series, hedge flow, heatmap, strike flow), **10 actionable options-strategy signals** (flow-anomaly, expiry-positioning, 0DTE, dealer-regime, vol-carry, yield-enhancement, surface-anomaly, skew, term-structure, tail-pricing), a full **earnings analytics suite** (calendar, expected move, history, IV crush, VRP, dealer positioning, strategies, screener), multi-leg **structure P&L + greeks** calculators, a multi-factor options **screener** with field taxonomy, plus minute-resolution **historical replay starting 2017-01-03** (SPY and 13 other symbols; SPX from 2022) for backtesting.
+Connect Claude, ChatGPT, Cursor, Windsurf, or any MCP-compatible AI assistant to live options market data. **78 tools** covering gamma exposure (GEX), delta/vanna/charm exposure, max pain, key dealer-positioning levels, IV surfaces (SVI parameters), VRP analytics + history, expected move, volatility skew & term structure, spot-vol correlation, dispersion / index-vs-component vol arbitrage, liquidity scoring, VIX macro state, the tradeable universe, exposure sheet / term-structure / multi-symbol basket / open-interest diff, Black-Scholes greeks, Kelly sizing, real-time options & stock order flow (sweeps, blocks, dealer premium), 0DTE intraday flow (snapshot, time series, hedge flow, heatmap, strike flow), **10 actionable options-strategy signals** (flow-anomaly, expiry-positioning, 0DTE, dealer-regime, vol-carry, yield-enhancement, surface-anomaly, skew, term-structure, tail-pricing), a full **earnings analytics suite** (calendar, expected move, history, IV crush, VRP, dealer positioning, strategies, screener), multi-leg **structure P&L + greeks** calculators, a multi-factor options **screener** with field taxonomy, plus minute-resolution **historical replay from 2017-01-03** (SPY and 13 other symbols; SPX from 2022) for backtesting.
 
 ---
 
@@ -239,7 +239,7 @@ Tool names below are the **exact strings sent via `tools/call`** — snake_case,
 | `get_option_quote` | Live option quote: bid, ask, mid, IV, greeks, OI, volume (`expiry`, `strike`, `type`) |
 | `get_account` | Plan, daily quota, usage today, remaining calls |
 
-#### Exposure Analytics (13)
+#### Exposure Analytics (15)
 | Tool | Description |
 |---|---|
 | `get_gex` | Gamma exposure (GEX) by strike — call/put walls, gamma flip (`expiration`, `min_oi`) |
@@ -250,6 +250,8 @@ Tool names below are the **exact strings sent via `tools/call`** — snake_case,
 | `get_exposure_summary` | Net GEX/DEX/VEX/CHEX, regime, hedging estimates, top strikes, 0DTE breakdown |
 | `get_exposure_sheet` | Per-strike greeks exposure sheet (GEX/DEX/VEX/CHEX side by side) with `expiration`, `min_oi` filters |
 | `get_term_structure` | Exposure term structure — net GEX/DEX/VEX/CHEX bucketed by expiry/DTE |
+| `compare_expiry_impact` | SPY/QQQ gamma concentration with one expiry excluded, inputs held fixed: removed/retained gross share, net change, sign change, largest strike reductions. A sensitivity, not a post-expiry forecast. Growth tier (`symbol`, `expiry`, `limit`) |
+| `get_strike_expiry_dependency` | One exact SPY/QQQ strike's gross/net gamma attributed to its expiries, with the dominant expiry share. No nearest-strike snapping. Growth tier (`symbol`, `strike`) |
 | `get_exposure_basket` | Aggregate dealer exposure across a multi-symbol basket (`symbols` required, optional `weights`) |
 | `get_oi_diff` | Day-over-day open-interest change by strike — top OI builders/unwinds (`topN`) |
 | `get_narrative` | Verbal analysis: regime, levels, dealer positioning, implications |
@@ -486,6 +488,7 @@ Tier gating is enforced server-side per tool. Callers hitting a tool above their
 - [llms.txt](https://flashalpha.com/llms.txt) — machine-readable index for LLMs
 - [Examples](https://github.com/FlashAlpha-lab/flashalpha-examples) — runnable tutorials
 - [GEX Explained](https://github.com/FlashAlpha-lab/gex-explained)
+- [TradingView GEX by FlashAlpha](https://github.com/FlashAlpha-lab/tradingview-gex-flashalpha) - call wall, put wall, gamma flip and max pain on a live candlestick chart
 - [0DTE Options Analytics](https://github.com/FlashAlpha-lab/0dte-options-analytics)
 - [Volatility Surface Python](https://github.com/FlashAlpha-lab/volatility-surface-python)
 - [Awesome Options Analytics](https://github.com/FlashAlpha-lab/awesome-options-analytics)
