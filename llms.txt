@@ -109,7 +109,7 @@ Backtest, 2018 to 2026, against selling the same trades every day: at the same t
 - `post_structure_pnl`: multi-leg structure P&L curve across an underlying range (`legs[]`, `minUnderlying`, `maxUnderlying`, `points`).
 - `post_structure_greeks`: aggregate greeks for a multi-leg structure (`legs[]` with `expiry`+`impliedVol`, `spot`, `today`, `rate`, `dividendYield`).
 - `post_screener`: multi-factor options screener (`universe`, `filters`, `formulas`, `sort`, `select`, `limit`, `offset`).
-- `get_screener_fields`: screener field taxonomy.
+- Screener field taxonomy: read the resource `flashalpha://docs/screener-fields` before calling `post_screener`.
 
 ## Historical replay tools (Alpha)
 All take `at=YYYY-MM-DDTHH:mm:ss` (ET) and replay the matching live analytic since 2017-01-03; response shapes identical to live: `get_historical_gex`, `get_historical_dex`, `get_historical_vex`, `get_historical_chex`, `get_historical_levels`, `get_historical_exposure_summary`, `get_historical_narrative`, `get_historical_zero_dte`, `get_historical_max_pain`, `get_historical_volatility`, `get_historical_advanced_volatility`, `get_historical_vrp`, `get_historical_surface`, `get_historical_stock_quote`, `get_historical_option_quote`, `get_historical_stock_summary`, `get_historical_coverage`.
