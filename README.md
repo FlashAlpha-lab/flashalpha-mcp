@@ -28,7 +28,7 @@ Two endpoints, identical tool catalog, different authentication:
 
 ### Persona-scoped endpoints
 
-Each base endpoint also has nine **persona** variants that expose a curated subset of the catalog for a specific trading style. Same auth model — `/mcp/<persona>` takes the `apiKey` parameter, `/mcp-oauth/<persona>` uses OAuth. Point your client at a persona URL instead of the base URL to load just that toolset.
+Each base endpoint also has 11 **persona** variants that expose a curated subset of the catalog for a specific trading style. Same auth model — `/mcp/<persona>` takes the `apiKey` parameter, `/mcp-oauth/<persona>` uses OAuth. Point your client at a persona URL instead of the base URL to load just that toolset.
 
 | Persona | API-key URL | OAuth URL |
 |---|---|---|
@@ -41,6 +41,8 @@ Each base endpoint also has nine **persona** variants that expose a curated subs
 | 🌊 Volatility / Relative Value | `https://lab.flashalpha.com/mcp/volarb` | `https://lab.flashalpha.com/mcp-oauth/volarb` |
 | 💻 Quant / Systematic | `https://lab.flashalpha.com/mcp/quant` | `https://lab.flashalpha.com/mcp-oauth/quant` |
 | 📅 Earnings | `https://lab.flashalpha.com/mcp/earnings` | `https://lab.flashalpha.com/mcp-oauth/earnings` |
+| 🐋 Options Flow | `https://lab.flashalpha.com/mcp/flow` | `https://lab.flashalpha.com/mcp-oauth/flow` |
+| 🔎 Screener | `https://lab.flashalpha.com/mcp/screener` | `https://lab.flashalpha.com/mcp-oauth/screener` |
 
 ---
 
