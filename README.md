@@ -248,7 +248,7 @@ On MCP, call `get_strategy` with `signal` set to `sell_window` and `symbol` set 
 
 Cut the risk or earn more. Keep your trade size and the deepest drawdown falls 73%. Or size up about 3.8 times, until the deepest drawdown matches, and you earn 53% more. These are two separate choices, not one result.
 
-**Plans:** Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting any past session needs Alpha or higher.
+**Plans:** Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting past sessions needs Growth or higher: Growth covers the last 12 months, Alpha the full archive.
 
 **Read more:** [API docs](https://flashalpha.com/docs/lab-api-strategies-sell-window?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=sell-window) | [trading guide](https://flashalpha.com/articles/complete-guide-trading-sell-window-spy-qqq-iwm?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=sell-window) | [every backtested trade](https://flashalpha.com/articles/sell-window-backtest-every-trade-2018-2026?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=sell-window) | [sell-window in depth](https://github.com/FlashAlpha-lab/flashalpha-mcp/blob/main/docs/sell-window.md) | [plans](https://flashalpha.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=sell-window) | [live forward test on Discord](https://discord.gg/UtH22J8df2)
 
@@ -421,9 +421,9 @@ One tool, parameterized by `signal`, returning the uniform strategy-decision env
 |---|---|
 | `compare_expiry_impact` | Growth and above. Compares current gamma concentration with the same inputs excluding one expiry. A sensitivity calculation, not a forecast |
 | `get_strike_expiry_dependency` | Growth and above. Attributes gamma concentration at one exact strike to its expiries |
-| `get_expected_move_history` | Alpha. Reconstructed ATM-IV sigma bands against the realized terminal moves |
-| `get_historical_skew_series` | Alpha. Daily fixed-tenor 25-delta skew, risk reversal and butterfly |
-| `get_historical_term_structure` | Alpha. Daily constant-tenor 30/60/90-day IV, slope and forward variance |
+| `get_expected_move_history` | Growth and above (Growth: the last 12 months). Reconstructed ATM-IV sigma bands against the realized terminal moves |
+| `get_historical_skew_series` | Growth and above (Growth: the last 12 months). Daily fixed-tenor 25-delta skew, risk reversal and butterfly |
+| `get_historical_term_structure` | Growth and above (Growth: the last 12 months). Daily constant-tenor 30/60/90-day IV, slope and forward variance |
 
 ### Futures (CME)
 
@@ -439,7 +439,9 @@ Use the `=F` suffix - bare `ES`/`NQ` are equities, not futures. In raw REST path
 
 ---
 
-### Historical replay tools (17, Alpha tier)
+### Historical replay tools (17; Growth: the last 12 months, Alpha: the full archive)
+
+Growth replays the last 12 months on the tools it has live. Alpha replays the full archive since 2017, and `get_historical_vrp` and `get_historical_advanced_volatility` stay Alpha. Historical tool calls do not count toward the daily limit.
 
 Use `get_historical_coverage` to find covered symbols and dates. For a point-in-time replay, pass `at` as an ET wall-clock timestamp (`YYYY-MM-DDTHH:mm:ss`). Response shapes are identical to the live counterparts — backtesting code that parses live responses works on historical with a tool-name swap.
 
@@ -532,7 +534,7 @@ Four tiers. Annual saves 20% and locks the price for 12 months.
 |---|---|---|---|---|---|
 | **Free** | $0 | — | — | 5 / day | Delayed |
 | **Basic** | $79/mo | $63/mo | $756/yr | 250 / day | Live |
-| **Growth** | $299/mo | $239/mo | $2,868/yr | 2,500 / day | Live |
+| **Growth** | $299/mo | $239/mo | $2,868/yr | 10,000 / day | Live |
 | **Alpha** | $1,499/mo | $1,199/mo | $14,388/yr | Unlimited | Live |
 
 ### What unlocks at each tier
@@ -548,7 +550,7 @@ Four tiers. Annual saves 20% and locks the price for 12 months.
 | Live Screener — full ~250-symbol universe (REST) | — | — | — | ✓ |
 | Advanced volatility (SVI, variance surfaces, arbitrage detection, higher-order greeks surfaces) | — | — | — | ✓ |
 | VRP analytics + history | — | — | — | ✓ |
-| Historical API — minute-resolution replay since 2017-01-03 | — | — | — | ✓ |
+| Historical API — minute-resolution replay since 2017-01-03 | — | — | Last 12 months | ✓ |
 
 Tier gating is enforced server-side per tool. Callers hitting a tool above their tier receive a 403 with the required plan in the response body. Current pricing: [flashalpha.com/pricing](https://flashalpha.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=plans-pricing).
 
