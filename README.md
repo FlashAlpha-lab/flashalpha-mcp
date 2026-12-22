@@ -441,7 +441,7 @@ Use the `=F` suffix - bare `ES`/`NQ` are equities, not futures. In raw REST path
 
 ### Historical replay tools (17; Growth: the last 12 months, Alpha: the full archive)
 
-Growth replays the last 12 months on the tools it has live. Alpha replays the full archive since 2017, and `get_historical_vrp` and `get_historical_advanced_volatility` stay Alpha. Historical tool calls do not count toward the daily limit.
+Growth replays the last 12 months on the tools it has live. Alpha replays the full archive since 2017, and `get_historical_vrp` and `get_historical_advanced_volatility` stay Alpha. Historical tool calls count toward the same daily limit.
 
 Use `get_historical_coverage` to find covered symbols and dates. For a point-in-time replay, pass `at` as an ET wall-clock timestamp (`YYYY-MM-DDTHH:mm:ss`). Response shapes are identical to the live counterparts — backtesting code that parses live responses works on historical with a tool-name swap.
 
