@@ -91,7 +91,7 @@ reference: https://flashalpha.com/docs/lab-api-overview#response-envelope
 - `get_strategy`: one tool, `signal` selects the model. Returns a uniform decision envelope (`decision`, `score`, `confidence`, `regime`, `best_structures[]`, `metrics`, `risk_flags[]`, `why[]`, `avoid_if[]`, `data_quality`). Strategies: `flow_anomaly`, `expiry_positioning`, `zero_dte`, `dealer_regime`, `vol_carry`, `yield_enhancement`, `surface_anomaly`, `skew`, `term_structure`, `tail_pricing`.
 
 ## sell-window: should you sell options today?
-`get_strategy` with `signal=sell_window` answers that question every session for SPY, QQQ and IWM: sell, skip or unavailable for four listed expiries, with the trades to place on a sell (strikes, quotes, exit rule). More than 5 million backtests led to it. Own response shape, not the decision envelope. Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting any past session needs Alpha or higher.
+`get_strategy` with `signal=sell_window` answers that question every session for SPY, QQQ and IWM: sell, skip or unavailable for four listed expiries, with the trades to place on a sell (strikes, quotes, exit rule). More than 5 million backtests led to it. Own response shape, not the decision envelope. Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting past sessions needs Growth or higher: Growth covers the last 12 months, Alpha the full archive.
 
 Backtest, 2018 to 2026, against selling the same trades every day: at the same trade size, max drawdown $255k vs $959k and Sharpe ratio 0.76 vs 0.61; sized to the same max drawdown, total P&L $3.55M vs $2.32M. These are two separate choices, not one result. Past results do not guarantee future returns, and this is data, not investment advice.
 
@@ -111,8 +111,8 @@ Backtest, 2018 to 2026, against selling the same trades every day: at the same t
 - `post_screener`: multi-factor options screener (`universe`, `filters`, `formulas`, `sort`, `select`, `limit`, `offset`).
 - Screener field taxonomy: read the resource `flashalpha://docs/screener-fields` before calling `post_screener`.
 
-## Historical replay tools (Alpha)
-All take `at=YYYY-MM-DDTHH:mm:ss` (ET) and replay the matching live analytic since 2017-01-03; response shapes identical to live: `get_historical_gex`, `get_historical_dex`, `get_historical_vex`, `get_historical_chex`, `get_historical_levels`, `get_historical_exposure_summary`, `get_historical_narrative`, `get_historical_zero_dte`, `get_historical_max_pain`, `get_historical_volatility`, `get_historical_advanced_volatility`, `get_historical_vrp`, `get_historical_surface`, `get_historical_stock_quote`, `get_historical_option_quote`, `get_historical_stock_summary`, `get_historical_coverage`.
+## Historical replay tools (Growth: the last 12 months; Alpha: the full archive)
+Growth replays the last 12 months on the tools it has live; Alpha replays the full archive since 2017, and `get_historical_vrp` and `get_historical_advanced_volatility` stay Alpha. Historical calls count toward the same daily limit. All take `at=YYYY-MM-DDTHH:mm:ss` (ET) and replay the matching live analytic; response shapes identical to live: `get_historical_gex`, `get_historical_dex`, `get_historical_vex`, `get_historical_chex`, `get_historical_levels`, `get_historical_exposure_summary`, `get_historical_narrative`, `get_historical_zero_dte`, `get_historical_max_pain`, `get_historical_volatility`, `get_historical_advanced_volatility`, `get_historical_vrp`, `get_historical_surface`, `get_historical_stock_quote`, `get_historical_option_quote`, `get_historical_stock_summary`, `get_historical_coverage`.
 
 ## Docs
 - [Full API reference](https://flashalpha.com/docs) — every REST endpoint, params, response shapes.

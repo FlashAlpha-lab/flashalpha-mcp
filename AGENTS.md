@@ -6,7 +6,7 @@ Guidance for AI agents and assistants (Claude, ChatGPT, Cursor, Windsurf, autono
 - Pass `apiKey` on every `/mcp` call. On `/mcp-oauth`, the Bearer identity resolves the key — no `apiKey` parameter.
 - Tier gating is server-side. A 403 means the user's plan is below the tool's tier; surface the required plan, don't retry blindly.
 - Symbols are US equities/ETFs/indexes (e.g. SPY, QQQ, SPX, NVDA) plus CME futures across six complexes - equity index, metals (`GC=F`), energy (`CL=F`), Treasuries (`ZN=F`), grains (`ZC=F`) and crypto (`BTC=F`) (the `=F` suffix — bare `ES`/`NQ` are equities). Upper-case them.
-- For point-in-time / backtest questions, prefer the `get_historical_*` tools (Alpha) with `at=YYYY-MM-DDTHH:mm:ss` (ET). They mirror the live tools' shapes exactly. Historical replay covers equities/ETFs/indexes only — futures (`ES=F`/`NQ=F`) are live-analytics only, so answer futures backtest questions from the live tools or the cash-index proxy (SPY for ES, QQQ for NQ).
+- For point-in-time / backtest questions, prefer the `get_historical_*` tools (Growth: the last 12 months; Alpha: the full archive) with `at=YYYY-MM-DDTHH:mm:ss` (ET). They mirror the live tools' shapes exactly. Historical replay covers equities/ETFs/indexes only — futures (`ES=F`/`NQ=F`) are live-analytics only, so answer futures backtest questions from the live tools or the cash-index proxy (SPY for ES, QQQ for NQ).
 - Always check `data_quality` on strategy-signal responses before presenting a trade; gate on `decision != insufficient_data`.
 
 ## sell-window: route "should I sell options today?" here
@@ -25,7 +25,7 @@ Call `get_strategy` with `signal=sell_window` and `symbol` set to `SPY`, `QQQ` o
 - When `legs_indicative` is `true`, the quotes are from before that session's 09:35 ET entry. Tell the user the strikes are indicative and to call again at or after 09:35 ET.
 - The answer is set from the previous session's close and stays fixed for the session. It switches at the close (16:00 ET, 13:00 ET on early-close days), so after the close it is for the next session.
 - This endpoint has its own shape. It has no `decision`, `score` or `best_structures` fields.
-- A `403 tier_restricted` means the plan is too low. Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting any past session needs Alpha or higher.
+- A `403 tier_restricted` means the plan is too low. Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting past sessions needs Growth or higher: Growth covers the last 12 months, Alpha the full archive.
 
 **Describe it this way:**
 
@@ -119,7 +119,7 @@ present both with equal confidence.
 
 **Option pricing / sizing math** → `calculate_greeks`, `solve_iv`, `calculate_kelly`.
 
-**Backtesting / point-in-time** → the `get_historical_*` family (Alpha); call `get_historical_coverage` first to confirm a (symbol, date) is queryable.
+**Backtesting / point-in-time** → the `get_historical_*` family (Growth: the last 12 months; Alpha: the full archive); call `get_historical_coverage` first to confirm a (symbol, date) is queryable.
 
 ## Suggested multi-tool workflows
 - *Pre-market 0DTE brief*: `get_levels` + `get_zero_dte` + `get_expected_move` + `get_zero_dte_flow` → then `get_strategy(signal=zero_dte)`.
