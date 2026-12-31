@@ -10,6 +10,9 @@ Persona-scoped variants expose a curated subset for a trading style: `/mcp/<pers
 
 Tier gating is enforced server-side. Free / Basic / Growth / Alpha. Get a key at https://flashalpha.com.
 
+## Use the server from Python code (MCP client, no AI client)
+`examples/python_mcp_client.py` (`pip install mcp`, then `python examples/python_mcp_client.py` with `FLASHALPHA_API_KEY` set) connects to `https://lab.flashalpha.com/mcp/gex` with the official `mcp` Python SDK (streamable HTTP client and `ClientSession`), lists the tools, picks the key-levels tool by name and prints AAPL gamma flip, call wall and put wall on a Free key. The `apiKey` tool parameter sends the key inside tool arguments, so agent frameworks that show tool arguments to a model should use the OAuth endpoint instead.
+
 ## Futures (CME equity-index)
 Live options analytics for CME futures across six complexes - equity index (`ES=F`, `NQ=F`, `RTY=F`, `YM=F`, `MES=F`, `MNQ=F`), metals (`GC=F` gold, `SI=F` silver), energy (`CL=F` crude oil, `NG=F` natural gas), the Treasury curve (`ZT=F`, `ZF=F`, `ZN=F`, `TN=F`, `ZB=F`, `UB=F`), grains (`ZC=F` corn, `ZS=F` soybeans, `ZW=F` wheat) and crypto (`BTC=F` bitcoin). Options-on-futures are priced with Black-76 (forward-priced), each root carrying its own CME contract multiplier. Everything that works for an equity works for futures: `get_gex`, `get_dex`, `get_vex`, `get_chex`, `get_levels`, `get_max_pain`, `get_surface`, `get_exposure_summary`, `get_narrative`, and the live `get_flow_*` tools all accept any of these `=F` symbols. Use the `=F` suffix — bare `ES`/`NQ` are equities. Live analytics only: the `get_historical_*` replay family does not cover futures yet, so for a futures backtest use the cash-index proxy (SPY for ES, QQQ for NQ).
 

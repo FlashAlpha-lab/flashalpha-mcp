@@ -4,6 +4,16 @@ All notable changes to the FlashAlpha MCP server documentation/metadata package 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## 1.8.1 - 2027-01-01
+
+### Added
+- **Python MCP client recipe.** `examples/python_mcp_client.py` calls the remote server from plain Python code with the official `mcp` SDK (streamable HTTP client and `ClientSession`), no AI client needed. It connects to the Gamma Exposure persona endpoint `https://lab.flashalpha.com/mcp/gex`, lists the tools, picks the key-levels tool by name and prints the AAPL key levels on a Free key. The key goes only to `lab.flashalpha.com`, is never printed and is masked in error text; the script exits 1 when the tool result is an error (a flagged result, an `error` field, or an error `status` such as the documented 401 body), judged before masking. It reads both the camelCase and snake_case field names of the SDK.
+- README section "Use the server from Python code (no AI client)" with the clone step, `pip install mcp`, the run command, the script and a Sample data output block. It notes that the `apiKey` tool parameter sends the key inside tool arguments, so agent frameworks that show tool arguments to a model should use the OAuth endpoint.
+- Offline tests in `tests/test_python_mcp_client.py` (`python -m unittest discover -s tests`): the script parses, the README block equals the file, tool selection is by name, the SDK connection path (new and older client names) is wired to the FlashAlpha URL, error results exit 1, and the key is never printed.
+
+### Changed
+- `server.json` version 1.8.1.
+
 ## 1.8.0 - 2026-11-19
 
 ### Added

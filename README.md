@@ -6,7 +6,7 @@ Connect Claude, ChatGPT, Cursor, Windsurf, or any MCP-compatible AI assistant to
 
 ## What is this repo
 
-Documentation, setup snippets, and `server.json` metadata for the FlashAlpha remote MCP server. The server itself runs at `https://lab.flashalpha.com/mcp` (and `/mcp-oauth` for OAuth-authenticated clients) — its source is not open. Use this repo as a reference for how to wire FlashAlpha into your AI client of choice.
+Documentation, setup snippets, and `server.json` metadata for the FlashAlpha remote MCP server. The server itself runs at `https://lab.flashalpha.com/mcp` (and `/mcp-oauth` for OAuth-authenticated clients). Its source is not open. Use this repo as a reference for how to wire FlashAlpha into your AI client of choice, or to call the server from your own code: see [Use the server from Python code (no AI client)](#use-the-server-from-python-code-no-ai-client) for an MCP client in Python that reads gamma exposure (GEX) key levels on a Free key.
 
 The official server is `com.flashalpha/mcp` in the MCP Registry. Other packages that use the FlashAlpha name are not maintained by FlashAlpha.
 
@@ -117,6 +117,184 @@ claude mcp list
 
 - URL: `https://lab.flashalpha.com/mcp-oauth`
 - Auth: OAuth (walks the consent flow at `flashalpha.com/oauth/login`)
+
+---
+
+## Use the server from Python code (no AI client)
+
+The MCP server also works from plain Python code, with no Claude, Cursor or other AI assistant in between. [`examples/python_mcp_client.py`](examples/python_mcp_client.py) is an MCP client in Python built on the official `mcp` SDK (its streamable HTTP client and `ClientSession`). It connects to the Gamma Exposure persona endpoint `https://lab.flashalpha.com/mcp/gex`, lists the tools and prints their names, then calls the key-levels tool for AAPL: gamma flip, call wall, put wall and the other dealer-positioning levels. It runs on a Free key: key levels are a Free endpoint and AAPL is a stock the Free plan covers.
+
+Run it from a clone of this repository (or save the script below as `examples/python_mcp_client.py`):
+
+```bash
+git clone https://github.com/FlashAlpha-lab/flashalpha-mcp.git
+cd flashalpha-mcp
+pip install mcp
+export FLASHALPHA_API_KEY=YOUR_API_KEY
+python examples/python_mcp_client.py
+```
+
+On Windows PowerShell, set the key with `$env:FLASHALPHA_API_KEY = "YOUR_API_KEY"` instead of `export`.
+
+The script picks the tool by name (`get_levels`, or `GetLevels`), never by its position in the list, and reads the symbol parameter name (`ticker` or `symbol`) from the tool's input schema. It sends the key only to `lab.flashalpha.com`, never prints it, and replaces any copy of it in the server's reply or an error text with `***`. It exits 1 when the tool result is an error, for example a wrong key. The `apiKey` tool parameter sends your key inside the tool arguments, so agent frameworks that show tool arguments to a model should use the OAuth endpoint (`https://lab.flashalpha.com/mcp-oauth/gex`) instead.
+
+```python
+"""Call the FlashAlpha MCP server from Python code, with no AI client.
+
+Connects to the remote MCP server over streamable HTTP with the official `mcp`
+Python SDK, lists the tools, picks the key-levels tool by name and prints the
+AAPL key levels (gamma flip, call wall, put wall). Works on a Free key.
+
+Usage:
+    pip install mcp
+    export FLASHALPHA_API_KEY=YOUR_API_KEY
+    python examples/python_mcp_client.py
+"""
+
+import asyncio
+import json
+import os
+import re
+import sys
+
+MCP_URL = "https://lab.flashalpha.com/mcp/gex"
+LEVELS_TOOL_NAMES = ("get_levels", "GetLevels")
+SYMBOL = "AAPL"
+AUTH_ERROR = re.compile(
+    r"unauthori[sz]ed|invalid[ _-]?api[ _-]?key|api[ _-]?key (?:is )?(?:invalid|not valid)|forbidden|^\s*error\b",
+    re.IGNORECASE,
+)
+
+
+def mask(text, api_key):
+    """Return text with every copy of the API key replaced by ***."""
+    return text.replace(api_key, "***") if api_key else text
+
+
+def pick_tool(tools, names=LEVELS_TOOL_NAMES):
+    """Return the first listed tool whose name is in names (never by position)."""
+    by_name = {tool.name: tool for tool in tools}
+    for name in names:
+        if name in by_name:
+            return by_name[name]
+    raise LookupError(f"no tool named {' or '.join(names)} on {MCP_URL}")
+
+
+def symbol_argument(tool):
+    """Return the name the tool's input schema gives the symbol: ticker or symbol."""
+    schema = getattr(tool, "inputSchema", None) or getattr(tool, "input_schema", None) or {}
+    properties = schema.get("properties") or {}
+    for name in ("ticker", "symbol"):
+        if name in properties:
+            return name
+    return "ticker"
+
+
+def result_text(result):
+    """Join the text parts of a tools/call result."""
+    return "\n".join(part.text for part in (result.content or ()) if getattr(part, "type", "") == "text")
+
+
+def is_error(result, text):
+    """True when the server flags the result as an error or the text is an error body."""
+    if getattr(result, "isError", False) or getattr(result, "is_error", False):
+        return True
+    try:
+        body = json.loads(text)
+    except ValueError:
+        return bool(AUTH_ERROR.search(text))
+    if not isinstance(body, dict):
+        return False
+    status = body.get("status")
+    http_error = isinstance(status, int) and not isinstance(status, bool) and status >= 400
+    return bool(body.get("error")) or status == "ERROR" or http_error
+
+
+async def run(session, api_key):
+    """List the tools, call the key-levels tool for SYMBOL and print its text. Returns the exit code."""
+    await session.initialize()
+    tools = (await session.list_tools()).tools
+    print(f"{len(tools)} tools on {MCP_URL}:")
+    for tool in tools:
+        print(f"  {tool.name}")
+    tool = pick_tool(tools)
+    arguments = {"apiKey": api_key, symbol_argument(tool): SYMBOL}
+    result = await session.call_tool(tool.name, arguments)
+    raw_text = result_text(result)
+    text = mask(raw_text, api_key)
+    if is_error(result, raw_text):
+        print(f"{tool.name} returned an error: {text}", file=sys.stderr)
+        return 1
+    print(f"\n{tool.name} {SYMBOL}:")
+    print(text)
+    return 0
+
+
+def _connect():
+    """Return the SDK's streamable HTTP client (new name first, older name second)."""
+    try:
+        from mcp.client.streamable_http import streamable_http_client
+        return streamable_http_client
+    except ImportError:
+        from mcp.client.streamable_http import streamablehttp_client
+        return streamablehttp_client
+
+
+async def connect_and_run(api_key):
+    from mcp import ClientSession
+
+    async with _connect()(MCP_URL) as streams:
+        async with ClientSession(streams[0], streams[1]) as session:
+            return await run(session, api_key)
+
+
+def _describe(exc):
+    """Name the innermost error, unwrapping exception groups from the SDK's task group."""
+    while getattr(exc, "exceptions", None):
+        exc = exc.exceptions[0]
+    return f"{type(exc).__name__}: {exc}"
+
+
+def main():
+    api_key = os.environ.get("FLASHALPHA_API_KEY", "").strip()
+    if not api_key:
+        print("Set FLASHALPHA_API_KEY (free key at https://flashalpha.com).", file=sys.stderr)
+        return 1
+    try:
+        return asyncio.run(connect_and_run(api_key))
+    except Exception as exc:  # report every failure without the key, then exit 1
+        print(f"Error: {mask(_describe(exc), api_key)}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+Output (Sample data, trimmed: the tool list and the values are illustrative, not market data; your run prints the live list and levels):
+
+```text
+12 tools on https://lab.flashalpha.com/mcp/gex:
+  get_gex
+  get_levels
+  ...
+
+get_levels AAPL:
+{
+  "symbol": "AAPL",
+  "underlying_price": 250.0,
+  "as_of": "2030-01-15T15:30:00Z",
+  "levels": {
+    "gamma_flip": 246.5,
+    "gamma_flip_status": "available",
+    "call_wall": 260.0,
+    "put_wall": 240.0,
+    "highest_oi_strike": 250.0
+  }
+}
+```
+
+Use `gamma_flip` as a level only when `gamma_flip_status` is `"available"`. With a wrong key the script prints the server's error (key masked) and exits 1. Other tools work the same way: change the tool names and arguments, and check the plan each tool needs in the [tool catalog](#tool-catalog-78-tools). More: [MCP server docs](https://flashalpha.com/docs/mcp?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=python-client).
 
 ---
 
