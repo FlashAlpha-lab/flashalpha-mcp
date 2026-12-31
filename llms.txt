@@ -1,10 +1,10 @@
 # FlashAlpha MCP Server
 
-> Remote Model Context Protocol (MCP) server giving Claude, ChatGPT, Cursor, Windsurf, Perplexity, VS Code Copilot, and any MCP-compatible AI assistant or agent direct access to real-time and historical US equity, ETF & index options analytics, plus live CME futures across six complexes (equity index, metals, energy, Treasuries, grains, crypto): gamma exposure (GEX), delta/vanna/charm exposure (DEX/VEX/CHEX), dealer positioning, key levels, max pain, implied-volatility surfaces (SVI), volatility risk premium (VRP), expected move, skew & term structure, dispersion / vol arbitrage, options & stock order flow, 0DTE intraday flow, actionable strategy signals, earnings analytics, multi-leg structure P&L & greeks, a multi-factor screener, and minute-resolution historical replay back to 2017-01-03.
+> Remote Model Context Protocol (MCP) server giving Claude, ChatGPT, Cursor, Windsurf, Perplexity, VS Code Copilot, and any MCP-compatible AI assistant or agent direct access to real-time and historical US equity, ETF & index options analytics, plus live CME futures across six complexes (equity index, metals, energy, Treasuries, grains, crypto): gamma exposure (GEX), delta/vanna/charm exposure (DEX/VEX/CHEX), dealer positioning, key levels, max pain, implied-volatility surfaces (SVI), options Greeks, options chain expirations and strikes, volatility risk premium (VRP), expected move, skew & term structure, dispersion / vol arbitrage, options & stock order flow, 0DTE intraday flow, actionable strategy signals, earnings analytics, multi-leg structure P&L & greeks, a multi-factor screener, and minute-resolution historical replay back to 2017-01-03.
 
 Hosted, no install. Streamable HTTP, MCP protocol 2025-06-18. Two endpoints, identical tool catalog:
-- `https://lab.flashalpha.com/mcp` — pass `apiKey` as a tool parameter (Claude Desktop, Claude Code CLI, Cursor, Windsurf, VS Code Copilot).
-- `https://lab.flashalpha.com/mcp-oauth` — OAuth 2.1 + PKCE + Dynamic Client Registration (Claude Connector Directory, ChatGPT Apps, Perplexity custom connectors).
+- `https://lab.flashalpha.com/mcp`: pass `apiKey` as a tool parameter (Claude Desktop, Claude Code CLI, Cursor, Windsurf, VS Code Copilot).
+- `https://lab.flashalpha.com/mcp-oauth`: OAuth 2.1 + PKCE + Dynamic Client Registration (Claude Connector Directory, ChatGPT Apps, Perplexity custom connectors).
 
 Persona-scoped variants expose a curated subset for a trading style: `/mcp/<persona>` and `/mcp-oauth/<persona>` for `gex`, `directional`, `premium`, `spreads`, `0dte`, `swing`, `volarb`, `quant`, `earnings`.
 
@@ -14,7 +14,7 @@ Tier gating is enforced server-side. Free / Basic / Growth / Alpha. Get a key at
 `examples/python_mcp_client.py` (`pip install mcp`, then `python examples/python_mcp_client.py` with `FLASHALPHA_API_KEY` set) connects to `https://lab.flashalpha.com/mcp/gex` with the official `mcp` Python SDK (streamable HTTP client and `ClientSession`), lists the tools, picks the key-levels tool by name and prints AAPL gamma flip, call wall and put wall on a Free key. The `apiKey` tool parameter sends the key inside tool arguments, so agent frameworks that show tool arguments to a model should use the OAuth endpoint instead.
 
 ## Futures (CME equity-index)
-Live options analytics for CME futures across six complexes - equity index (`ES=F`, `NQ=F`, `RTY=F`, `YM=F`, `MES=F`, `MNQ=F`), metals (`GC=F` gold, `SI=F` silver), energy (`CL=F` crude oil, `NG=F` natural gas), the Treasury curve (`ZT=F`, `ZF=F`, `ZN=F`, `TN=F`, `ZB=F`, `UB=F`), grains (`ZC=F` corn, `ZS=F` soybeans, `ZW=F` wheat) and crypto (`BTC=F` bitcoin). Options-on-futures are priced with Black-76 (forward-priced), each root carrying its own CME contract multiplier. Everything that works for an equity works for futures: `get_gex`, `get_dex`, `get_vex`, `get_chex`, `get_levels`, `get_max_pain`, `get_surface`, `get_exposure_summary`, `get_narrative`, and the live `get_flow_*` tools all accept any of these `=F` symbols. Use the `=F` suffix — bare `ES`/`NQ` are equities. Live analytics only: the `get_historical_*` replay family does not cover futures yet, so for a futures backtest use the cash-index proxy (SPY for ES, QQQ for NQ).
+Live options analytics for CME futures across six complexes - equity index (`ES=F`, `NQ=F`, `RTY=F`, `YM=F`, `MES=F`, `MNQ=F`), metals (`GC=F` gold, `SI=F` silver), energy (`CL=F` crude oil, `NG=F` natural gas), the Treasury curve (`ZT=F`, `ZF=F`, `ZN=F`, `TN=F`, `ZB=F`, `UB=F`), grains (`ZC=F` corn, `ZS=F` soybeans, `ZW=F` wheat) and crypto (`BTC=F` bitcoin). Options-on-futures are priced with Black-76 (forward-priced), each root carrying its own CME contract multiplier. Everything that works for an equity works for futures: `get_gex`, `get_dex`, `get_vex`, `get_chex`, `get_levels`, `get_max_pain`, `get_surface`, `get_exposure_summary`, `get_narrative`, and the live `get_flow_*` tools all accept any of these `=F` symbols. Use the `=F` suffix: bare `ES`/`NQ` are equities. Live analytics only: the `get_historical_*` replay family does not cover futures yet, so for a futures backtest use the cash-index proxy (SPY for ES, QQQ for NQ).
 
 ## Data provenance
 
@@ -34,14 +34,14 @@ reference: https://flashalpha.com/docs/lab-api-overview#response-envelope
 - `get_tickers`: list/search available tickers.
 - `get_symbols`: full supported underlying-symbol list.
 - `get_option_chain`: available expirations + strikes metadata.
-- `get_option_quote`: live option quote — bid, ask, mid, IV, greeks, OI, volume (`expiry`, `strike`, `type`).
+- `get_option_quote`: live option quote: bid, ask, mid, IV, greeks, OI, volume (`expiry`, `strike`, `type`).
 - `get_account`: plan, daily quota, usage today, remaining calls.
 
 ## Exposure analytics tools
-- `get_gex`: gamma exposure by strike — call wall, put wall, gamma flip (`expiration`, `min_oi`).
-- `get_dex`: delta exposure by strike — net dealer delta (`expiration`).
-- `get_vex`: vanna exposure by strike — dealer hedging response to vol (`expiration`).
-- `get_chex`: charm exposure by strike — time-decay-driven hedging (`expiration`).
+- `get_gex`: gamma exposure by strike: call wall, put wall, gamma flip (`expiration`, `min_oi`).
+- `get_dex`: delta exposure by strike: net dealer delta (`expiration`).
+- `get_vex`: vanna exposure by strike: dealer hedging response to vol (`expiration`).
+- `get_chex`: charm exposure by strike: time-decay-driven hedging (`expiration`).
 - `get_levels`: gamma flip, call/put walls, max pain, highest-OI strike, 0DTE magnet.
 - `get_exposure_summary`: net GEX/DEX/VEX/CHEX, regime, hedging estimates, 0DTE breakdown.
 - `get_exposure_sheet`: per-strike greeks exposure sheet (`expiration`, `min_oi`).
@@ -49,10 +49,10 @@ reference: https://flashalpha.com/docs/lab-api-overview#response-envelope
 - `compare_expiry_impact`: SPY/QQQ gamma concentration with one expiry excluded, inputs held fixed; a sensitivity, not a post-expiry forecast (`expiry`, `limit`; Growth).
 - `get_strike_expiry_dependency`: one exact SPY/QQQ strike's gamma attributed to its expiries, with the dominant expiry share; no nearest-strike snapping (`strike`; Growth).
 - `get_exposure_basket`: aggregate dealer exposure across a multi-symbol basket (`symbols` required, `weights`).
-- `get_oi_diff`: day-over-day open-interest change by strike — top builders/unwinds (`topN`).
+- `get_oi_diff`: day-over-day open-interest change by strike: top builders/unwinds (`topN`).
 - `get_narrative`: verbal regime / levels / dealer-positioning analysis.
 - `get_max_pain`: max-pain strike, pain curve, P/C OI ratio, pin probability (`expiration`).
-- `get_zero_dte`: 0DTE analytics — intraday gamma, time-decay acceleration, pin risk (`expiry`, `strike_range`).
+- `get_zero_dte`: 0DTE analytics: intraday gamma, time-decay acceleration, pin risk (`expiry`, `strike_range`).
 
 ## Volatility, vol-arbitrage & pricing tools
 - `get_surface`: live 50×50 IV surface over (tenor, log-moneyness).
@@ -64,22 +64,22 @@ reference: https://flashalpha.com/docs/lab-api-overview#response-envelope
 - `get_spot_vol_correlation`: realized spot-vol correlation / leverage effect.
 - `get_realized_vol`: realized-vol estimators (close-to-close, Parkinson, Garman-Klass, Rogers-Satchell, Yang-Zhang) at 10/20/30-day windows (Alpha).
 - `get_volatility_forecast`: volatility forecasts (EWMA, HAR-RV, GARCH; `dist` = student_t default | gaussian) with multi-horizon term structure (Alpha).
-- `get_liquidity`: options-chain liquidity score — spreads, depth, volume/OI quality.
+- `get_liquidity`: options-chain liquidity score: spreads, depth, volume/OI quality.
 - `get_dispersion`: index-vs-component dispersion / correlation vol-arb (`index`, `symbols` required, `weights`, `horizon_days`; Alpha).
 - `get_vix_state`: VIX level, term structure, percentile, contango/backwardation regime.
 - `get_universe`: tradeable universe ranked by liquidity/coverage (`sort`, `limit`).
-- `get_vrp`: volatility risk premium dashboard — IV vs RV, percentiles, regime, strategy scores (`date`).
+- `get_vrp`: volatility risk premium dashboard: IV vs RV, percentiles, regime, strategy scores (`date`).
 - `get_vrp_history`: historical VRP time series (`days`).
-- `get_stock_summary`: one-call combined summary — price, IV, VRP, skew, term, exposure, macro.
+- `get_stock_summary`: one-call combined summary: price, IV, VRP, skew, term, exposure, macro.
 - `calculate_greeks`: Black-Scholes greeks (Δ, Γ, Θ, ν, ρ, vanna, charm, speed, zomma, color).
 - `solve_iv`: implied volatility from market price (BSM inversion).
 - `calculate_kelly`: Kelly optimal sizing for an option trade.
 
 ## Order-flow tools (real-time, simulation-aware)
-- `get_flow_live`: headline live flow bundle — effective OI state, live levels, live GEX/DEX totals, pin-risk score, dealer-risk summary; `view='gex'` live GEX surface, `view='dex'` live DEX, `view='oi'` raw OI simulator state.
+- `get_flow_live`: headline live flow bundle: effective OI state, live levels, live GEX/DEX totals, pin-risk score, dealer-risk summary; `view='gex'` live GEX surface, `view='dex'` live DEX, `view='oi'` raw OI simulator state.
 - `get_flow_summary`: net signed options premium, call/put flow, sweep vs block (`expiry`).
 - `get_flow_levels`: flow-derived support/resistance & dealer hedging levels (`expiry`).
-- `get_flow_signals`: scored actionable flow signals — intent, structure, conviction.
+- `get_flow_signals`: scored actionable flow signals: intent, structure, conviction.
 - `get_flow_pin_risk`: real-time pin-risk estimate.
 - `get_flow_dealer_risk`: live dealer gamma/delta risk from intraday flow.
 - `get_dealer_premium`: dealer-side options premium attribution over a window (`windowMinutes`, `expiry`).
@@ -93,10 +93,10 @@ reference: https://flashalpha.com/docs/lab-api-overview#response-envelope
 ## Strategy-signal tools
 - `get_strategy`: one tool, `signal` selects the model. Returns a uniform decision envelope (`decision`, `score`, `confidence`, `regime`, `best_structures[]`, `metrics`, `risk_flags[]`, `why[]`, `avoid_if[]`, `data_quality`). Strategies: `flow_anomaly`, `expiry_positioning`, `zero_dte`, `dealer_regime`, `vol_carry`, `yield_enhancement`, `surface_anomaly`, `skew`, `term_structure`, `tail_pricing`.
 
-## sell-window: should you sell options today?
-`get_strategy` with `signal=sell_window` answers that question every session for SPY, QQQ and IWM: sell, skip or unavailable for four listed expiries, with the trades to place on a sell (strikes, quotes, exit rule). More than 5 million backtests led to it. Own response shape, not the decision envelope. Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting past sessions needs Growth or higher: Growth covers the last 12 months, Alpha the full archive.
+## sell-window: sell or skip per expiry (SPY, QQQ, IWM)
+`get_strategy` with `signal=sell_window` returns, every session for SPY, QQQ and IWM, `sell`, `skip` or `unavailable` for four listed expiries (the same-day expiry, then the expiries closest to one week, two weeks and one month out). On a sell it lists the candidate trades: structure, strikes from the option chain, each contract's delta and quote, the credit at mid and the exit rule. On a skip there is nothing to do. The answer is set from the previous session's close and stays fixed for the session. It was built from more than 5 million backtests. Own response shape, not the decision envelope. Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting past sessions needs Growth or higher: Growth covers the last 12 months, Alpha the full archive.
 
-Backtest, 2018 to 2026, against selling the same trades every day: at the same trade size, max drawdown $255k vs $959k and Sharpe ratio 0.76 vs 0.61; sized to the same max drawdown, total P&L $3.55M vs $2.32M. These are two separate choices, not one result. Past results do not guarantee future returns, and this is data, not investment advice.
+The backtest article compares following sell-window with selling the same trades every day, once at the same trade size and once at the same max drawdown; these are two separate comparisons, not one result. Past results do not guarantee future returns, and this is data, not investment advice.
 
 - Reference: https://github.com/FlashAlpha-lab/flashalpha-mcp/blob/main/docs/sell-window.md
 - API docs: https://flashalpha.com/docs/lab-api-strategies-sell-window
@@ -104,7 +104,7 @@ Backtest, 2018 to 2026, against selling the same trades every day: at the same t
 - Trading guide: https://flashalpha.com/articles/complete-guide-trading-sell-window-spy-qqq-iwm
 
 ## Earnings-analytics tools
-- `get_earnings`: per-symbol earnings analytics — expected move, history, IV crush, VRP, dealer positioning, strategies.
+- `get_earnings`: per-symbol earnings analytics: expected move, history, IV crush, VRP, dealer positioning, strategies.
 - `get_earnings_calendar`: upcoming earnings calendar with expected moves (`days`, `symbols`, `importance`).
 - `get_earnings_screener`: rank earnings names by IV-crush edge / VRP / expected move (`sort`, `limit`, `days`, `min_importance`).
 
@@ -118,7 +118,7 @@ Backtest, 2018 to 2026, against selling the same trades every day: at the same t
 Growth replays the last 12 months on the tools it has live; Alpha replays the full archive since 2017, and `get_historical_vrp` and `get_historical_advanced_volatility` stay Alpha. Historical calls count toward the same daily limit. All take `at=YYYY-MM-DDTHH:mm:ss` (ET) and replay the matching live analytic; response shapes identical to live: `get_historical_gex`, `get_historical_dex`, `get_historical_vex`, `get_historical_chex`, `get_historical_levels`, `get_historical_exposure_summary`, `get_historical_narrative`, `get_historical_zero_dte`, `get_historical_max_pain`, `get_historical_volatility`, `get_historical_advanced_volatility`, `get_historical_vrp`, `get_historical_surface`, `get_historical_stock_quote`, `get_historical_option_quote`, `get_historical_stock_summary`, `get_historical_coverage`.
 
 ## Docs
-- [Full API reference](https://flashalpha.com/docs) — every REST endpoint, params, response shapes.
-- [MCP server docs](https://flashalpha.com/docs/mcp) — canonical setup & tool catalog.
+- [Full API reference](https://flashalpha.com/docs): every REST endpoint, params, response shapes.
+- [MCP server docs](https://flashalpha.com/docs/mcp): canonical setup & tool catalog.
 - [Pricing & tiers](https://flashalpha.com/pricing).
-- [SDKs](https://flashalpha.com/docs) — Python, JavaScript, .NET, Java, Go.
+- [SDKs](https://flashalpha.com/docs): Python, JavaScript, .NET, Java, Go.

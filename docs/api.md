@@ -5,7 +5,7 @@ Real-time options exposure analytics. Live gamma (GEX), delta (DEX), vanna (VEX)
 > **How the analytics are defined:** the [glossary](https://flashalpha.com/docs/glossary.md)
 > defines every metric name and its formula, and the
 > [dealer-positioning methodology](https://flashalpha.com/docs/dealer-positioning.md) covers the
-> sign conventions and the two polarity models — including why the structural and flow views of
+> sign conventions and the two polarity models - including why the structural and flow views of
 > the same chain can disagree. Index and futures pricing specifics are in the
 > [futures methodology](https://flashalpha.com/methodology/futures).
 
@@ -13,7 +13,7 @@ Real-time options exposure analytics. Live gamma (GEX), delta (DEX), vanna (VEX)
 
 ## Playground
 
-Try the API right now — no setup required.
+Try the API right now - no setup required.
 
 Open the [interactive playground](https://flashalpha.com/docs/playground?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-mcp&utm_content=playground) to browse endpoints, send requests, and inspect live responses directly in your browser.
 
@@ -31,7 +31,7 @@ Select an endpoint, edit its parameters, and click **Run Request**.
 curl -H "X-Api-Key: YOUR_API_KEY" https://lab.flashalpha.com/v1/exposure/gex/SPY
 ```
 
-**3. Explore the response** — you'll get gamma exposure by strike with OI, volume, and day-over-day changes.
+**3. Explore the response** - you'll get gamma exposure by strike with OI, volume, and day-over-day changes.
 
 That's it. Every US equity and ETF symbol is supported. Data is computed on demand. Paid plans serve live data. A Free API key gets delayed data.
 
@@ -57,149 +57,149 @@ https://lab.flashalpha.com/v1/symbols?apiKey=YOUR_API_KEY
 
 ### Market Data
 
-- [`GET /stockquote/{ticker}`](#get-stockquoteticker) — Live stock quote `Free+`
-- [`GET /optionquote/{ticker}`](#get-optionquoteticker) — Option quotes with greeks `Growth+`
-- [`GET /v1/surface/{symbol}`](#get-v1surfacesymbol) — Vol surface grid `Public`
-- [`GET /v1/surface/svi/{symbol}`](#get-v1surfacesvisymbol) — Live SVI parameters per expiry `Alpha+`
-- [`GET /v1/stock/{symbol}/summary`](#get-v1stocksymbolsummary) — Comprehensive stock summary `Public` (previous session's snapshot) / `Free+` (live)
+- [`GET /stockquote/{ticker}`](#get-stockquoteticker) - Live stock quote `Free+`
+- [`GET /optionquote/{ticker}`](#get-optionquoteticker) - Option quotes with greeks `Growth+`
+- [`GET /v1/surface/{symbol}`](#get-v1surfacesymbol) - Vol surface grid `Public`
+- [`GET /v1/surface/svi/{symbol}`](#get-v1surfacesvisymbol) - Live SVI parameters per expiry `Alpha+`
+- [`GET /v1/stock/{symbol}/summary`](#get-v1stocksymbolsummary) - Comprehensive stock summary `Public` (previous session's snapshot) / `Free+` (live)
 
 ### Exposure Analytics
 
-- [`GET /v1/exposure/gex/{symbol}`](#get-v1exposuregexsymbol) — Gamma exposure by strike `Free+` (single expiry) / `Growth+` (full chain)
-- [`GET /v1/exposure/dex/{symbol}`](#get-v1exposuredexsymbol) — Delta exposure by strike `Basic+`
-- [`GET /v1/exposure/vex/{symbol}`](#get-v1exposurevexsymbol) — Vanna exposure by strike `Basic+`
-- [`GET /v1/exposure/chex/{symbol}`](#get-v1exposurechexsymbol) — Charm exposure by strike `Basic+`
-- [`GET /v1/exposure/summary/{symbol}`](#get-v1exposuresummarysymbol) — Full exposure summary `Growth+`
-- [`GET /v1/exposure/levels/{symbol}`](#get-v1exposurelevelssymbol) — Key support/resistance levels `Free+`
-- [`GET /v1/exposure/narrative/{symbol}`](#get-v1exposurenarrativesymbol) — Verbal narrative analysis `Growth+`
-- [`GET /v1/exposure/zero-dte/{symbol}`](#get-v1exposurezero-dtesymbol) — Real-time 0DTE analytics `Growth+`
-- [`GET /v1/exposure/sheet/{symbol}`](#get-v1exposuresheetsymbol) — Unified per-strike sheet (GEX/DEX/VEX/CHEX/DAG + LIS + peaks) `Growth+`
-- [`GET /v1/exposure/term-structure/{symbol}`](#get-v1exposureterm-structuresymbol) — Per-greek term structure (DTE buckets + per-expiry) `Growth+`
+- [`GET /v1/exposure/gex/{symbol}`](#get-v1exposuregexsymbol) - Gamma exposure by strike `Free+` (single expiry) / `Growth+` (full chain)
+- [`GET /v1/exposure/dex/{symbol}`](#get-v1exposuredexsymbol) - Delta exposure by strike `Basic+`
+- [`GET /v1/exposure/vex/{symbol}`](#get-v1exposurevexsymbol) - Vanna exposure by strike `Basic+`
+- [`GET /v1/exposure/chex/{symbol}`](#get-v1exposurechexsymbol) - Charm exposure by strike `Basic+`
+- [`GET /v1/exposure/summary/{symbol}`](#get-v1exposuresummarysymbol) - Full exposure summary `Growth+`
+- [`GET /v1/exposure/levels/{symbol}`](#get-v1exposurelevelssymbol) - Key support/resistance levels `Free+`
+- [`GET /v1/exposure/narrative/{symbol}`](#get-v1exposurenarrativesymbol) - Verbal narrative analysis `Growth+`
+- [`GET /v1/exposure/zero-dte/{symbol}`](#get-v1exposurezero-dtesymbol) - Real-time 0DTE analytics `Growth+`
+- [`GET /v1/exposure/sheet/{symbol}`](#get-v1exposuresheetsymbol) - Unified per-strike sheet (GEX/DEX/VEX/CHEX/DAG + LIS + peaks) `Growth+`
+- [`GET /v1/exposure/term-structure/{symbol}`](#get-v1exposureterm-structuresymbol) - Per-greek term structure (DTE buckets + per-expiry) `Growth+`
 - [`GET /v1/exposure/expiry-impact/{symbol}`](#get-v1exposureexpiry-impactsymbol) - Gamma concentration with one expiry excluded (SPY/QQQ) `Growth+`
 - [`GET /v1/exposure/strike-dependency/{symbol}`](#get-v1exposurestrike-dependencysymbol) - One exact strike's gamma attributed to its expiries (SPY/QQQ) `Growth+`
-- [`GET /v1/exposure/basket`](#get-v1exposurebasket) — Cross-symbol basket aggregate `Growth+`
-- [`GET /v1/exposure/oi-diff/{symbol}`](#get-v1exposureoi-diffsymbol) — Day-over-day OI deltas (top changes) `Growth+`
-- [`GET /v1/maxpain/{symbol}`](#get-v1maxpainsymbol) — Max pain analysis with dealer alignment `Basic+`
+- [`GET /v1/exposure/basket`](#get-v1exposurebasket) - Cross-symbol basket aggregate `Growth+`
+- [`GET /v1/exposure/oi-diff/{symbol}`](#get-v1exposureoi-diffsymbol) - Day-over-day OI deltas (top changes) `Growth+`
+- [`GET /v1/maxpain/{symbol}`](#get-v1maxpainsymbol) - Max pain analysis with dealer alignment `Basic+`
 
 ### Volatility (additional)
 
-- [`GET /v1/liquidity/{symbol}`](#get-v1liquiditysymbol) — Per-expiry + chain liquidity scores `Growth+`
-- [`GET /v1/volatility/skew-term/{symbol}`](#get-v1volatilityskew-termsymbol) — Skew term structure with RR / butterfly conventions `Growth+`
-- [`GET /v1/volatility/spot-vol-correlation/{symbol}`](#get-v1volatilityspot-vol-correlationsymbol) — 20d / 60d spot-vol correlation `Growth+`
-- [`GET /v1/volatility/realized/{symbol}`](#get-v1volatilityrealizedsymbol) — Range-based realized estimators (Parkinson, Garman-Klass, Rogers-Satchell, Yang-Zhang) `Alpha+`
-- [`GET /v1/volatility/forecast/{symbol}`](#get-v1volatilityforecastsymbol) — Conditional vol forecasts (EWMA, HAR-RV, GARCH) `Alpha+`
-- [`GET /v1/dispersion`](#get-v1dispersion) — Implied + realized correlation across an index basket `Alpha+`
+- [`GET /v1/liquidity/{symbol}`](#get-v1liquiditysymbol) - Per-expiry + chain liquidity scores `Growth+`
+- [`GET /v1/volatility/skew-term/{symbol}`](#get-v1volatilityskew-termsymbol) - Skew term structure with RR / butterfly conventions `Growth+`
+- [`GET /v1/volatility/spot-vol-correlation/{symbol}`](#get-v1volatilityspot-vol-correlationsymbol) - 20d / 60d spot-vol correlation `Growth+`
+- [`GET /v1/volatility/realized/{symbol}`](#get-v1volatilityrealizedsymbol) - Range-based realized estimators (Parkinson, Garman-Klass, Rogers-Satchell, Yang-Zhang) `Alpha+`
+- [`GET /v1/volatility/forecast/{symbol}`](#get-v1volatilityforecastsymbol) - Conditional vol forecasts (EWMA, HAR-RV, GARCH) `Alpha+`
+- [`GET /v1/dispersion`](#get-v1dispersion) - Implied + realized correlation across an index basket `Alpha+`
 
 ### Macro
 
-- [`GET /v1/macro/vix-state`](#get-v1macrovix-state) — VIX vs SPX-realized regime classifier `Growth+`
+- [`GET /v1/macro/vix-state`](#get-v1macrovix-state) - VIX vs SPX-realized regime classifier `Growth+`
 
 ### Universe
 
-- [`GET /v1/universe`](#get-v1universe) — Curated tier-1 / tier-2 symbol directory `Public`
+- [`GET /v1/universe`](#get-v1universe) - Curated tier-1 / tier-2 symbol directory `Public`
 
 ### Flow Analytics
 
-Simulation-aware exposure that reflects intraday position changes (not just morning-broadcast settled OI). Pure additive layer — every `/v1/exposure/*` endpoint is unaffected. See [Flow vs Exposure](#flow-vs-exposure) for the difference.
+Simulation-aware exposure that reflects intraday position changes (not just morning-broadcast settled OI). Pure additive layer - every `/v1/exposure/*` endpoint is unaffected. See [Flow vs Exposure](#flow-vs-exposure) for the difference.
 
-- [`GET /v1/flow/levels/{symbol}`](#get-v1flowlevelssymbol) — Live gamma flip + call/put walls + max pain `Growth+`
-- [`GET /v1/flow/pin-risk/{symbol}`](#get-v1flowpin-risksymbol) — Live pin-risk score with full breakdown `Growth+`
-- [`GET /v1/flow/summary/{symbol}`](#get-v1flowsummarysymbol) — At-a-glance flow direction + headline live GEX `Growth+`
-- [`GET /v1/flow/gex/{symbol}`](#get-v1flowgexsymbol) — Live GEX with per-strike profile (simulation-aware) `Growth+`
-- [`GET /v1/flow/dex/{symbol}`](#get-v1flowdexsymbol) — Live DEX with per-strike profile (simulation-aware) `Growth+`
-- [`GET /v1/flow/dealer-risk/{symbol}`](#get-v1flowdealer-risksymbol) — Settled vs live shift with direction classifier `Growth+`
-- [`GET /v1/flow/oi/{symbol}`](#get-v1flowoisymbol) — Raw OI simulator state (model input) `Alpha+`
-- [`GET /v1/flow/live/{symbol}`](#get-v1flowlivesymbol) — Headline flow bundle in one call `Alpha+`
-- [`GET /v1/flow/signals/{symbol}`](#get-v1flowsignalssymbol) — Scored, classified unusual-flow feed (sweep/block, opening bias, intent) `Alpha+`
-- [`GET /v1/flow/signals/{symbol}/summary`](#get-v1flowsignalssymbolsummary) — Net bullish/bearish + opening/closing premium roll-up `Alpha+`
-- `GET /v1/flow/options/{symbol}/option-minute-history` — Per-contract (strike+right+expiry) minute buy/sell/mid classified volume; aggregate `Σ(buys − sells)` per strike for net **customer** flow. The inferred dealer inventory change is its negation, `sells − buys`, accumulating from zero at the 09:30 ET open - a change over the session, never an absolute dealer position `Alpha+`
+- [`GET /v1/flow/levels/{symbol}`](#get-v1flowlevelssymbol) - Live gamma flip + call/put walls + max pain `Growth+`
+- [`GET /v1/flow/pin-risk/{symbol}`](#get-v1flowpin-risksymbol) - Live pin-risk score with full breakdown `Growth+`
+- [`GET /v1/flow/summary/{symbol}`](#get-v1flowsummarysymbol) - At-a-glance flow direction + headline live GEX `Growth+`
+- [`GET /v1/flow/gex/{symbol}`](#get-v1flowgexsymbol) - Live GEX with per-strike profile (simulation-aware) `Growth+`
+- [`GET /v1/flow/dex/{symbol}`](#get-v1flowdexsymbol) - Live DEX with per-strike profile (simulation-aware) `Growth+`
+- [`GET /v1/flow/dealer-risk/{symbol}`](#get-v1flowdealer-risksymbol) - Settled vs live shift with direction classifier `Growth+`
+- [`GET /v1/flow/oi/{symbol}`](#get-v1flowoisymbol) - Raw OI simulator state (model input) `Alpha+`
+- [`GET /v1/flow/live/{symbol}`](#get-v1flowlivesymbol) - Headline flow bundle in one call `Alpha+`
+- [`GET /v1/flow/signals/{symbol}`](#get-v1flowsignalssymbol) - Scored, classified unusual-flow feed (sweep/block, opening bias, intent) `Alpha+`
+- [`GET /v1/flow/signals/{symbol}/summary`](#get-v1flowsignalssymbolsummary) - Net bullish/bearish + opening/closing premium roll-up `Alpha+`
+- `GET /v1/flow/options/{symbol}/option-minute-history` - Per-contract (strike+right+expiry) minute buy/sell/mid classified volume; aggregate `Σ(buys − sells)` per strike for net **customer** flow. The inferred dealer inventory change is its negation, `sells − buys`, accumulating from zero at the 09:30 ET open - a change over the session, never an absolute dealer position `Alpha+`
 
 ### Raw Flow Data
 
 Alpha-only trade-flow endpoints. These return trade-flow JSON and use `camelCase` field names.
 
-- [`GET /v1/flow/options/{symbol}/recent`](#get-v1flowoptionssymbolrecent) — Recent option trades by underlying `Alpha+`
-- [`GET /v1/flow/options/{symbol}/summary`](#get-v1flowoptionssymbolsummary) — Option trade-flow totals by underlying `Alpha+`
-- [`GET /v1/flow/options/{symbol}/blocks`](#get-v1flowoptionssymbolblocks) — Large option trades by underlying `Alpha+`
-- [`GET /v1/flow/options/{symbol}/history`](#get-v1flowoptionssymbolhistory) — Minute option-flow buckets by underlying `Alpha+`
-- [`GET /v1/flow/options/{symbol}/cumulative`](#get-v1flowoptionssymbolcumulative) — Cumulative option net-flow points `Alpha+`
-- [`GET /v1/flow/stocks/{symbol}/recent`](#get-v1flowstockssymbolrecent) — Recent stock trades `Alpha+`
-- [`GET /v1/flow/stocks/{symbol}/summary`](#get-v1flowstockssymbolsummary) — Stock trade-flow totals `Alpha+`
-- [`GET /v1/flow/stocks/{symbol}/blocks`](#get-v1flowstockssymbolblocks) — Large stock trades `Alpha+`
-- [`GET /v1/flow/stocks/{symbol}/history`](#get-v1flowstockssymbolhistory) — Minute stock-flow buckets `Alpha+`
-- [`GET /v1/flow/stocks/{symbol}/cumulative`](#get-v1flowstockssymbolcumulative) — Cumulative stock net-flow points `Alpha+`
-- [`GET /v1/flow/stocks/{symbol}/bars`](#get-v1flowstockssymbolbars) — Multi-resolution OHLCV+flow bars `Alpha+`
-- [`GET /v1/flow/options/leaderboard`](#get-v1flowoptionsleaderboard) — Option-flow buyer/seller leaderboard `Alpha+`
-- [`GET /v1/flow/options/outliers`](#get-v1flowoptionsoutliers) — Option-flow outlier scan `Alpha+`
-- [`GET /v1/flow/stocks/leaderboard`](#get-v1flowstocksleaderboard) — Stock-flow buyer/seller leaderboard `Alpha+`
-- [`GET /v1/flow/stocks/outliers`](#get-v1flowstocksoutliers) — Stock-flow outlier scan `Alpha+`
+- [`GET /v1/flow/options/{symbol}/recent`](#get-v1flowoptionssymbolrecent) - Recent option trades by underlying `Alpha+`
+- [`GET /v1/flow/options/{symbol}/summary`](#get-v1flowoptionssymbolsummary) - Option trade-flow totals by underlying `Alpha+`
+- [`GET /v1/flow/options/{symbol}/blocks`](#get-v1flowoptionssymbolblocks) - Large option trades by underlying `Alpha+`
+- [`GET /v1/flow/options/{symbol}/history`](#get-v1flowoptionssymbolhistory) - Minute option-flow buckets by underlying `Alpha+`
+- [`GET /v1/flow/options/{symbol}/cumulative`](#get-v1flowoptionssymbolcumulative) - Cumulative option net-flow points `Alpha+`
+- [`GET /v1/flow/stocks/{symbol}/recent`](#get-v1flowstockssymbolrecent) - Recent stock trades `Alpha+`
+- [`GET /v1/flow/stocks/{symbol}/summary`](#get-v1flowstockssymbolsummary) - Stock trade-flow totals `Alpha+`
+- [`GET /v1/flow/stocks/{symbol}/blocks`](#get-v1flowstockssymbolblocks) - Large stock trades `Alpha+`
+- [`GET /v1/flow/stocks/{symbol}/history`](#get-v1flowstockssymbolhistory) - Minute stock-flow buckets `Alpha+`
+- [`GET /v1/flow/stocks/{symbol}/cumulative`](#get-v1flowstockssymbolcumulative) - Cumulative stock net-flow points `Alpha+`
+- [`GET /v1/flow/stocks/{symbol}/bars`](#get-v1flowstockssymbolbars) - Multi-resolution OHLCV+flow bars `Alpha+`
+- [`GET /v1/flow/options/leaderboard`](#get-v1flowoptionsleaderboard) - Option-flow buyer/seller leaderboard `Alpha+`
+- [`GET /v1/flow/options/outliers`](#get-v1flowoptionsoutliers) - Option-flow outlier scan `Alpha+`
+- [`GET /v1/flow/stocks/leaderboard`](#get-v1flowstocksleaderboard) - Stock-flow buyer/seller leaderboard `Alpha+`
+- [`GET /v1/flow/stocks/outliers`](#get-v1flowstocksoutliers) - Stock-flow outlier scan `Alpha+`
 
 ### Pricing & Sizing
 
-- [`GET /v1/pricing/greeks`](#get-v1pricinggreeks) — Full BSM greeks (first, second, third order) `Free+`
-- [`GET /v1/pricing/iv`](#get-v1pricingiv) — Implied volatility from market price `Free+`
-- [`GET /v1/pricing/kelly`](#get-v1pricingkelly) — Kelly criterion sizing for options `Growth+`
+- [`GET /v1/pricing/greeks`](#get-v1pricinggreeks) - Full BSM greeks (first, second, third order) `Free+`
+- [`GET /v1/pricing/iv`](#get-v1pricingiv) - Implied volatility from market price `Free+`
+- [`GET /v1/pricing/kelly`](#get-v1pricingkelly) - Kelly criterion sizing for options `Growth+`
 
 ### Volatility Analytics
 
-- [`GET /v1/volatility/{symbol}`](#get-v1volatilitysymbol) — Comprehensive volatility analysis `Growth+`
-- [`GET /v1/adv_volatility/{symbol}`](#get-v1adv_volatilitysymbol) — Advanced volatility analytics (SVI, variance surface, arb detection, greeks surfaces, var swap) `Alpha+`
-- [`GET /v1/expected-move/{symbol}`](#get-v1expected-movesymbol) — Straddle-implied expected move per expiry `Basic+`
+- [`GET /v1/volatility/{symbol}`](#get-v1volatilitysymbol) - Comprehensive volatility analysis `Growth+`
+- [`GET /v1/adv_volatility/{symbol}`](#get-v1adv_volatilitysymbol) - Advanced volatility analytics (SVI, variance surface, arb detection, greeks surfaces, var swap) `Alpha+`
+- [`GET /v1/expected-move/{symbol}`](#get-v1expected-movesymbol) - Straddle-implied expected move per expiry `Basic+`
 
 ### VRP Analytics
 
-- [`GET /v1/vrp/{symbol}`](#get-v1vrpsymbol) — Volatility Risk Premium dashboard (VRP spreads, z-score, percentile, directional VRP, term structure, GEX-conditioned regime, strategy scores, dealer risk, warnings, macro context) `Alpha+`
-- [`GET /v1/vrp/{symbol}/history`](#get-v1vrpsymbolhistory) — Daily VRP time series for charting and backtesting `Alpha+`
+- [`GET /v1/vrp/{symbol}`](#get-v1vrpsymbol) - Volatility Risk Premium dashboard (VRP spreads, z-score, percentile, directional VRP, term structure, GEX-conditioned regime, strategy scores, dealer risk, warnings, macro context) `Alpha+`
+- [`GET /v1/vrp/{symbol}/history`](#get-v1vrpsymbolhistory) - Daily VRP time series for charting and backtesting `Alpha+`
 
 ### Strategy Signals
 
 Decision-support endpoints that score one trading idea and return a unified [strategy decision envelope](#strategy-decision-envelope).
 
-- [`GET /v1/strategies/flow-anomaly/{symbol}`](#get-v1strategiesflow-anomalysymbol) — Directional options-flow imbalance `Growth+`
-- [`GET /v1/strategies/expiry-positioning/{symbol}`](#get-v1strategiesexpiry-positioningsymbol) — OPEX pin-risk / iron-fly setup `Basic+`
-- [`GET /v1/strategies/zero-dte/{symbol}`](#get-v1strategieszero-dtesymbol) — Same-day range-compression read `Growth+` (+0DTE)
-- [`GET /v1/strategies/dealer-regime/{symbol}`](#get-v1strategiesdealer-regimesymbol) — Dealer gamma regime classifier `Growth+`
-- [`GET /v1/strategies/vol-carry/{symbol}`](#get-v1strategiesvol-carrysymbol) — VRP carry credit-spread selection `Alpha+`
-- [`GET /v1/strategies/yield-enhancement/{symbol}`](#get-v1strategiesyield-enhancementsymbol) — Covered-call / cash-secured-put income overlay `Growth+`
-- [`GET /v1/strategies/surface-anomaly/{symbol}`](#get-v1strategiessurface-anomalysymbol) — SVI residual rich/cheap wing detection `Alpha+`
-- [`GET /v1/strategies/skew/{symbol}`](#get-v1strategiesskewsymbol) — 25-delta skew / risk-reversal signal `Growth+`
-- [`GET /v1/strategies/term-structure/{symbol}`](#get-v1strategiesterm-structuresymbol) — ATM-IV term-structure signal `Growth+`
-- [`GET /v1/strategies/tail-pricing/{symbol}`](#get-v1strategiestail-pricingsymbol) — Downside-tail richness signal `Growth+`
+- [`GET /v1/strategies/flow-anomaly/{symbol}`](#get-v1strategiesflow-anomalysymbol) - Directional options-flow imbalance `Growth+`
+- [`GET /v1/strategies/expiry-positioning/{symbol}`](#get-v1strategiesexpiry-positioningsymbol) - OPEX pin-risk / iron-fly setup `Basic+`
+- [`GET /v1/strategies/zero-dte/{symbol}`](#get-v1strategieszero-dtesymbol) - Same-day range-compression read `Growth+` (+0DTE)
+- [`GET /v1/strategies/dealer-regime/{symbol}`](#get-v1strategiesdealer-regimesymbol) - Dealer gamma regime classifier `Growth+`
+- [`GET /v1/strategies/vol-carry/{symbol}`](#get-v1strategiesvol-carrysymbol) - VRP carry credit-spread selection `Alpha+`
+- [`GET /v1/strategies/yield-enhancement/{symbol}`](#get-v1strategiesyield-enhancementsymbol) - Covered-call / cash-secured-put income overlay `Growth+`
+- [`GET /v1/strategies/surface-anomaly/{symbol}`](#get-v1strategiessurface-anomalysymbol) - SVI residual rich/cheap wing detection `Alpha+`
+- [`GET /v1/strategies/skew/{symbol}`](#get-v1strategiesskewsymbol) - 25-delta skew / risk-reversal signal `Growth+`
+- [`GET /v1/strategies/term-structure/{symbol}`](#get-v1strategiesterm-structuresymbol) - ATM-IV term-structure signal `Growth+`
+- [`GET /v1/strategies/tail-pricing/{symbol}`](#get-v1strategiestail-pricingsymbol) - Downside-tail richness signal `Growth+`
 - [`GET /v1/strategies/sell-window/{symbol}`](#get-v1strategiessell-windowsymbol) - Daily sell or skip per expiry with trades to place (SPY, QQQ, IWM) `Basic+ through November 2026, then Growth+`
 
 ### Earnings
 
-- [`GET /v1/earnings/calendar`](#get-v1earningscalendar) — Upcoming earnings calendar `Growth+`
-- [`GET /v1/earnings/expected-move/{symbol}`](#get-v1earningsexpected-movesymbol) — Earnings-implied move decomposition `Growth+`
-- [`GET /v1/earnings/history/{symbol}`](#get-v1earningshistorysymbol) — Past events: surprises, moves, IV crush `Growth+`
-- [`GET /v1/earnings/iv-crush/{symbol}`](#get-v1earningsiv-crushsymbol) — Expected + historical IV-crush distribution `Growth+`
-- [`GET /v1/earnings/vrp/{symbol}`](#get-v1earningsvrpsymbol) — Earnings vol-risk-premium (implied vs realized) `Alpha+`
-- [`GET /v1/earnings/dealer-positioning/{symbol}`](#get-v1earningsdealer-positioningsymbol) — Event-scoped dealer exposure `Alpha+`
-- [`GET /v1/earnings/strategies/{symbol}`](#get-v1earningsstrategiessymbol) — Earnings strategy-suitability scores `Alpha+`
-- [`GET /v1/earnings/screener`](#get-v1earningsscreener) — Cross-sectional earnings screener `Alpha+`
+- [`GET /v1/earnings/calendar`](#get-v1earningscalendar) - Upcoming earnings calendar `Growth+`
+- [`GET /v1/earnings/expected-move/{symbol}`](#get-v1earningsexpected-movesymbol) - Earnings-implied move decomposition `Growth+`
+- [`GET /v1/earnings/history/{symbol}`](#get-v1earningshistorysymbol) - Past events: surprises, moves, IV crush `Growth+`
+- [`GET /v1/earnings/iv-crush/{symbol}`](#get-v1earningsiv-crushsymbol) - Expected + historical IV-crush distribution `Growth+`
+- [`GET /v1/earnings/vrp/{symbol}`](#get-v1earningsvrpsymbol) - Earnings vol-risk-premium (implied vs realized) `Alpha+`
+- [`GET /v1/earnings/dealer-positioning/{symbol}`](#get-v1earningsdealer-positioningsymbol) - Event-scoped dealer exposure `Alpha+`
+- [`GET /v1/earnings/strategies/{symbol}`](#get-v1earningsstrategiessymbol) - Earnings strategy-suitability scores `Alpha+`
+- [`GET /v1/earnings/screener`](#get-v1earningsscreener) - Cross-sectional earnings screener `Alpha+`
 
 ### Structures
 
-Pure-math multi-leg utilities — no market lookup.
+Pure-math multi-leg utilities - no market lookup.
 
-- [`POST /v1/structures/pnl`](#post-v1structurespnl) — At-expiry P&L curve + breakevens `Basic+`
-- [`POST /v1/structures/greeks`](#post-v1structuresgreeks) — Aggregate position greeks `Basic+`
+- [`POST /v1/structures/pnl`](#post-v1structurespnl) - At-expiry P&L curve + breakevens `Basic+`
+- [`POST /v1/structures/greeks`](#post-v1structuresgreeks) - Aggregate position greeks `Basic+`
 
 ### Screener
 
-- [`POST /v1/screener`](#post-v1screener) — Cross-sectional structured screen over the live universe `Growth+`
-- [`GET /v1/screener/fields`](#get-v1screenerfields) — List queryable screener fields + types `Free+`
+- [`POST /v1/screener`](#post-v1screener) - Cross-sectional structured screen over the live universe `Growth+`
+- [`GET /v1/screener/fields`](#get-v1screenerfields) - List queryable screener fields + types `Free+`
 
 ### Reference Data
 
-- [`GET /v1/tickers`](#get-v1tickers) — All available stock tickers `Free+`
-- [`GET /v1/options/{ticker}`](#get-v1optionsticker) — Option chain metadata (expirations + strikes) `Free+`
-- [`GET /v1/symbols`](#get-v1symbols) — Currently queried symbols with live data `Free+`
+- [`GET /v1/tickers`](#get-v1tickers) - All available stock tickers `Free+`
+- [`GET /v1/options/{ticker}`](#get-v1optionsticker) - Option chain metadata (expirations + strikes) `Free+`
+- [`GET /v1/symbols`](#get-v1symbols) - Currently queried symbols with live data `Free+`
 
 ### Account & System
 
-- [`GET /v1/account`](#get-v1account) — Account info and quota `Free+`
-- [`GET /health`](#get-health) — Health check `Public`
+- [`GET /v1/account`](#get-v1account) - Account info and quota `Free+`
+- [`GET /health`](#get-health) - Health check `Public`
 
 ---
 
@@ -348,9 +348,9 @@ ETF symbols are gated the same way: a maintained list of optionable ETFs require
 
 ### Futures Symbols
 
-CME futures are served and queried under the continuous-front **`=F` suffix**, so `/v1/exposure/gex/ES=F` returns the E-mini S&P 500 future (priced Black-76 on the forward, with the per-root contract multiplier). The bare root is **not** the future — `ES` is the Eversource Energy equity (BSM, ×100), and the suffix keeps the two from ever colliding.
+CME futures are served and queried under the continuous-front **`=F` suffix**, so `/v1/exposure/gex/ES=F` returns the E-mini S&P 500 future (priced Black-76 on the forward, with the per-root contract multiplier). The bare root is **not** the future - `ES` is the Eversource Energy equity (BSM, ×100), and the suffix keeps the two from ever colliding.
 
-Coverage spans six complexes. These roots carry the **full options-analytics stack** — GEX, DEX, VEX, CHEX, levels, max pain, surface, exposure summary, narrative and live flow:
+Coverage spans six complexes. These roots carry the **full options-analytics stack** - GEX, DEX, VEX, CHEX, levels, max pain, surface, exposure summary, narrative and live flow:
 
 | Complex | Serving symbols | Multiplier |
 |---|---|---|
@@ -373,7 +373,7 @@ Coverage spans six complexes. These roots carry the **full options-analytics sta
 | | `ZW=F` wheat | 50 |
 | Crypto | `BTC=F` bitcoin | 5 (BTC) |
 
-**Quote conventions.** Treasuries are quoted in **points of par** and grains in **cents**, so the multiplier is the contract size divided by 100 — `ZN=F` at 108.625 is 108.625% of $100,000 face, i.e. $108,625, not $10.9M. Reading the raw contract size instead puts notional and dollar gamma out by two orders of magnitude.
+**Quote conventions.** Treasuries are quoted in **points of par** and grains in **cents**, so the multiplier is the contract size divided by 100 - `ZN=F` at 108.625 is 108.625% of $100,000 face, i.e. $108,625, not $10.9M. Reading the raw contract size instead puts notional and dollar gamma out by two orders of magnitude.
 
 **Access.** Futures symbols require the **Growth plan or higher** on every endpoint. The gate is a symbol-class check, so it applies to any route that names a futures symbol; anonymous callers are evaluated as Free and receive `403 tier_restricted`.
 
@@ -434,7 +434,7 @@ Returns option quotes enriched with BSM greeks, open interest, and volume.
 - **Partial filters** → returns matching subset (array)
 - **All three filters** → returns a single contract (object)
 
-**Requires Growth plan or higher.** The `svi_vol` field (SVI-smoothed implied volatility) requires the **Alpha plan or higher** — on lower tiers it returns `null` with `"svi_vol_gated": "requires_alpha_tier"`.
+**Requires Growth plan or higher.** The `svi_vol` field (SVI-smoothed implied volatility) requires the **Alpha plan or higher** - on lower tiers it returns `null` with `"svi_vol_gated": "requires_alpha_tier"`.
 
 ### Parameters
 
@@ -492,7 +492,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 ## `GET /v1/surface/{symbol}`
 
-Returns the latest volatility surface grid for a symbol. **Public endpoint — no authentication required.**
+Returns the latest volatility surface grid for a symbol. **Public endpoint - no authentication required.**
 
 The surface comes from SVI fits and is updated periodically during market hours.
 
@@ -516,7 +516,7 @@ Returns the vol surface grid data as JSON.
 
 | Status | Description |
 |--------|-------------|
-| `503` | Surface data is still loading — try again shortly |
+| `503` | Surface data is still loading - try again shortly |
 
 ---
 
@@ -525,8 +525,8 @@ Returns the vol surface grid data as JSON.
 Returns a comprehensive stock summary: price, ATM IV, historical volatility, vol risk premium, 25-delta skew, IV term structure, options flow (OI, volume, put/call ratios), exposure data (GEX/DEX/VEX/CHEX, gamma flip, walls, max pain, hedging estimates, zero-DTE, top strikes, regime), and macro context (VIX, VVIX, SKEW, SPX, MOVE, VIX term structure, VIX futures basis, Fear & Greed index).
 
 **Dual access:**
-- **Authenticated** — returns live, real-time data computed on the spot
-- **Unauthenticated (no API key)** — returns the previous trading session's snapshot
+- **Authenticated** - returns live, real-time data computed on the spot
+- **Unauthenticated (no API key)** - returns the previous trading session's snapshot
 
 ### Parameters
 
@@ -534,14 +534,14 @@ Returns a comprehensive stock summary: price, ATM IV, historical volatility, vol
 |------|----|----------|-------------|
 | `symbol` | path | yes | Underlying symbol (e.g. `SPY`) |
 
-### Example (authenticated — live data)
+### Example (authenticated - live data)
 
 ```bash
 curl -H "X-Api-Key: YOUR_API_KEY" \
   "https://lab.flashalpha.com/v1/stock/SPY/summary"
 ```
 
-### Example (unauthenticated — previous day snapshot)
+### Example (unauthenticated - previous day snapshot)
 
 ```bash
 curl "https://lab.flashalpha.com/v1/stock/SPY/summary"
@@ -601,9 +601,9 @@ curl "https://lab.flashalpha.com/v1/stock/SPY/summary"
     "highest_oi_strike": 580.0,
     "regime": "positive_gamma",
     "interpretation": {
-      "gamma": "Dealers long gamma — expect range-bound, mean-reverting price action",
-      "vanna": "Positive vanna — benefits from vol compression",
-      "charm": "Time decay favors dealers — supports decline into close"
+      "gamma": "Dealers long gamma - expect range-bound, mean-reverting price action",
+      "vanna": "Positive vanna - benefits from vol compression",
+      "charm": "Time decay favors dealers - supports decline into close"
     },
     "hedging_estimate": {
       "spot_down_1pct": { "dealer_shares": 1250000, "direction": "buy", "notional_usd": 725000000 },
@@ -659,7 +659,7 @@ curl "https://lab.flashalpha.com/v1/stock/SPY/summary"
 | `exposure.call_wall` / `put_wall` | Strikes with highest call/put GEX concentration |
 | `exposure.max_pain` | Strike where total option holder loss is maximized |
 | `exposure.highest_oi_strike` | Strike with highest total open interest |
-| `exposure.regime` | `positive_gamma` or `negative_gamma` based on spot vs gamma flip — not the sign of `net_gex`. See [Gamma regime vs net GEX](https://flashalpha.com/docs/glossary.md). |
+| `exposure.regime` | `positive_gamma` or `negative_gamma` based on spot vs gamma flip - not the sign of `net_gex`. See [Gamma regime vs net GEX](https://flashalpha.com/docs/glossary.md). |
 | `exposure.interpretation` | Verbal descriptions of gamma regime, vanna, and charm effects |
 | `exposure.hedging_estimate` | Estimated dealer hedging flow (shares + notional) for ±1% spot moves |
 | `exposure.zero_dte` | 0DTE contribution to total GEX (net GEX, % of total, expiration date) |
@@ -720,7 +720,7 @@ Returns gamma exposure by strike, including open interest, volume, and day-over-
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `symbol` | path | yes | — | Underlying symbol |
+| `symbol` | path | yes | - | Underlying symbol |
 | `expiration` | query | no | all | Filter to single expiry (`yyyy-MM-dd`) |
 | `min_oi` | query | no | `0` | Minimum open interest threshold |
 
@@ -839,7 +839,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
   "underlying_price": 597.505,
   "as_of": "2026-02-28T16:30:45Z",
   "net_vex": 1200000000,
-  "vex_interpretation": "Positive vanna — benefits from vol compression",
+  "vex_interpretation": "Positive vanna - benefits from vol compression",
   "strikes": [
     {
       "strike": 575.0,
@@ -881,7 +881,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
   "underlying_price": 597.505,
   "as_of": "2026-02-28T16:30:45Z",
   "net_chex": 850000000,
-  "chex_interpretation": "Positive charm — time decay benefits dealers",
+  "chex_interpretation": "Positive charm - time decay benefits dealers",
   "strikes": [
     {
       "strike": 575.0,
@@ -930,9 +930,9 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
     "net_chex": 850000000
   },
   "interpretation": {
-    "gamma": "Dealers long gamma — expect range-bound, mean-reverting price action",
-    "vanna": "Positive vanna — benefits from vol compression",
-    "charm": "Time decay favors dealers — supports decline into close"
+    "gamma": "Dealers long gamma - expect range-bound, mean-reverting price action",
+    "vanna": "Positive vanna - benefits from vol compression",
+    "charm": "Time decay favors dealers - supports decline into close"
   },
   "hedging_estimate": {
     "spot_down_1pct": {
@@ -958,7 +958,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 | Field | Description |
 |-------|-------------|
-| `regime` | `positive_gamma` when `spot >= gamma_flip`, `negative_gamma` when below, `undetermined` when no significant flip exists. Derived from spot vs the flip — **not** from the sign of `net_gex`, so the two can legitimately disagree. See [Gamma regime vs net GEX](https://flashalpha.com/docs/glossary.md). |
+| `regime` | `positive_gamma` when `spot >= gamma_flip`, `negative_gamma` when below, `undetermined` when no significant flip exists. Derived from spot vs the flip - **not** from the sign of `net_gex`, so the two can legitimately disagree. See [Gamma regime vs net GEX](https://flashalpha.com/docs/glossary.md). |
 | `hedging_estimate` | Estimated dealer hedging flow if spot moves +/-1% |
 | `zero_dte` | Same-day expiration contribution to total GEX |
 
@@ -1004,13 +1004,13 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 | Field | Description |
 |-------|-------------|
-| `gamma_flip` | Price where the cumulative net-GEX profile crosses zero — above = positive gamma, below = negative. This level, not the sign of `net_gex`, determines `regime`. See [Gamma regime vs net GEX](https://flashalpha.com/docs/glossary.md). |
-| `call_wall` | Strike with highest call GEX — acts as resistance |
-| `put_wall` | Strike with highest put GEX — acts as support |
+| `gamma_flip` | Price where the cumulative net-GEX profile crosses zero - above = positive gamma, below = negative. This level, not the sign of `net_gex`, determines `regime`. See [Gamma regime vs net GEX](https://flashalpha.com/docs/glossary.md). |
+| `call_wall` | Strike with highest call GEX - acts as resistance |
+| `put_wall` | Strike with highest put GEX - acts as support |
 | `max_positive_gamma` | Strike with highest positive net GEX |
 | `max_negative_gamma` | Strike with most negative net GEX |
 | `highest_oi_strike` | Strike with highest total open interest |
-| `zero_dte_magnet` | 0DTE strike with highest GEX — intraday price magnet |
+| `zero_dte_magnet` | 0DTE strike with highest GEX - intraday price magnet |
 
 ---
 
@@ -1041,13 +1041,13 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
   "underlying_price": 597.505,
   "as_of": "2026-02-28T16:30:45Z",
   "narrative": {
-    "regime": "Dealers are long gamma (net GEX +$2.9B) — expect mean-reverting, range-bound price action.",
-    "gex_change": "Net GEX increased from +$2.6B to +$2.9B (+11.5%) — gamma cushion strengthening.",
+    "regime": "Dealers are long gamma (net GEX +$2.9B) - expect mean-reverting, range-bound price action.",
+    "gex_change": "Net GEX increased from +$2.6B to +$2.9B (+11.5%) - gamma cushion strengthening.",
     "key_levels": "Call wall at 600, Put wall at 595, Gamma flip at 595.25.",
     "flow": "Top OI changes: +5,000 call OI at 600 strike, -2,000 put OI at 595 strike.",
-    "vanna": "Positive vanna (+$1.2B) with VIX at 18.5 — vol compression supports upside.",
-    "charm": "Positive charm (+$850M) — time decay pushing dealers to buy, providing support.",
-    "zero_dte": "0DTE accounts for 10% of total GEX — minimal intraday impact.",
+    "vanna": "Positive vanna (+$1.2B) with VIX at 18.5 - vol compression supports upside.",
+    "charm": "Positive charm (+$850M) - time decay pushing dealers to buy, providing support.",
+    "zero_dte": "0DTE accounts for 10% of total GEX - minimal intraday impact.",
     "outlook": "Positive gamma regime with strengthening cushion. Testing 600 call wall.",
     "data": {
       "net_gex": 2850000000,
@@ -1079,7 +1079,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | `regime` | Current gamma regime and what it implies for price action |
 | `gex_change` | How net GEX changed vs. prior day |
 | `key_levels` | Call wall, put wall, gamma flip in context of spot |
-| `flow` | Largest OI changes — where is new positioning concentrating |
+| `flow` | Largest OI changes - where is new positioning concentrating |
 | `vanna` | Vanna exposure interpretation with VIX context |
 | `charm` | Charm/time-decay effect on dealer positioning |
 | `zero_dte` | Same-day expiration significance |
@@ -1098,7 +1098,7 @@ Returns a comprehensive 0DTE (zero days to expiration) analytics view for intrad
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `symbol` | path | yes | — | Underlying symbol |
+| `symbol` | path | yes | - | Underlying symbol |
 | `strike_range` | query | no | `0.03` | Fraction of spot to include in strikes array (0.001–0.10). Aggregates always use full chain. |
 | `expiry` | query | no | today's 0DTE | Target expiry (`yyyy-MM-dd`). Selects 1DTE / 2DTE / any expiry via the same 0DTE selector; omit for today's same-day expiry. `400 invalid_expiry` if malformed. |
 
@@ -1122,7 +1122,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
   "time_to_close_pct": 80.8,
   "regime": {
     "label": "positive_gamma",
-    "description": "Dealers long gamma — moves dampened, mean reversion likely",
+    "description": "Dealers long gamma - moves dampened, mean reversion likely",
     "gamma_flip": 588.50,
     "spot_vs_flip": "above",
     "spot_to_flip_pct": 0.33,
@@ -1177,7 +1177,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
     "net_theta_dollars": -4820000,
     "theta_per_hour_remaining": -3856000,
     "charm_regime": "time_decay_dealers_buy",
-    "charm_description": "Time decay pushing dealers to buy — supportive into close",
+    "charm_description": "Time decay pushing dealers to buy - supportive into close",
     "gamma_acceleration": 2.4,
     "description": "0DTE theta bleeding $3,856/hr. Gamma 2.4x higher than equivalent 7DTE."
   },
@@ -1189,7 +1189,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
     "skew_25d": 1.85,
     "vanna_exposure": -320000000,
     "vanna_interpretation": "vol_up_dealers_sell",
-    "description": "0DTE IV at 12.3% vs 7DTE at 14.8%. Negative vanna — vol spike triggers dealer selling."
+    "description": "0DTE IV at 12.3% vs 7DTE at 14.8%. Negative vanna - vol spike triggers dealer selling."
   },
   "flow": {
     "total_volume": 842000,
@@ -1266,13 +1266,13 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | `regime.distance_to_flip_sigmas` | Distance to flip in remaining-time 1σ during the session (uses ATM IV × √t_remain). Falls back to full-day 1σ when the market is closed. <1.0 = flip is well within a 1σ move |
 | `exposures.pct_of_total_gex` | 0DTE GEX as % of full-chain GEX. >50% = 0DTE dominates intraday |
 | `expected_move.remaining_1sd_*` | Shrinks in real-time as close approaches. At 9:31 AM = full day; at 3:30 PM = 27.7% of full day |
-| `expected_move.straddle_price` | ATM 0DTE straddle mid — direct market-implied expected move |
+| `expected_move.straddle_price` | ATM 0DTE straddle mid - direct market-implied expected move |
 | `pin_risk.pin_score` | 0-100 composite: OI concentration (30%), magnet proximity (25%), time remaining (25%), gamma magnitude (20%) |
-| `pin_risk.components` | Each sub-score on 0-100 before weighting — lets you see *why* the composite is high or low |
+| `pin_risk.components` | Each sub-score on 0-100 before weighting - lets you see *why* the composite is high or low |
 | `pin_risk.max_pain` | Strike where total option holder intrinsic value is minimized |
 | `hedging.spot_*_10bp` / `*_25bp` / `*_half_pct` / `*_1pct` | Dealer hedging at ±0.10%, ±0.25%, ±0.50%, ±1.00% spot moves. The 10/25 bp ticks are useful for 0DTE intraday wiggle |
 | `hedging.convexity_at_spot` | Second finite-difference of net GEX across the three strikes nearest spot, in GEX-units per dollar². Curvature of the GEX profile at ATM. Sign convention: a negative-GEX **trough** at ATM (the classic short-gamma trap) produces a **positive** value because the profile curves upward; a positive-GEX **peak** at ATM produces a negative value. Magnitude tells you how sharp the local feature is |
-| `decay.theta_per_hour_remaining` | `net_theta_dollars / time_to_close_hours` — accelerates as denominator shrinks |
+| `decay.theta_per_hour_remaining` | `net_theta_dollars / time_to_close_hours` - accelerates as denominator shrinks |
 | `decay.gamma_acceleration` | 0DTE ATM gamma / 7DTE ATM gamma. Typically 2-5x, can hit 10x+ near close |
 | `vol_context.iv_ratio_0dte_7dte` | <1.0 = 0DTE is "cheap" vs term structure; >1.0 = event premium |
 | `vol_context.skew_25d` | 25-delta risk reversal in IV percentage points: IV of put nearest delta=−0.25 minus IV of call nearest delta=+0.25. Positive = put-skew (downside vol bid); negative = call-skew. `null` when neither side has a contract within 0.20 of 25Δ |
@@ -1286,11 +1286,11 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | `levels.level_cluster_score` | 0-100. Tightness of {flip, magnet, max_pain, highest_oi, walls} relative to 1σ expected move. High = levels stack at one strike (pin setup); low = levels scattered |
 | `liquidity.atm_spread_pct` | Avg of call+put bid-ask spread (%) at the strike nearest spot that has a quote on at least one side |
 | `liquidity.weighted_spread_pct` | OI-weighted bid-ask spread, computed across the strikes within the requested `strike_range` window (not the full chain) |
-| `liquidity.execution_score` | 0-100 composite: 70% spread, 30% ATM OI depth. Heuristic — read directionally, not as a tradable threshold |
-| `metadata.snapshot_age_seconds` | Seconds since the most recent contract update — staleness check for the whole snapshot |
+| `liquidity.execution_score` | 0-100 composite: 70% spread, 30% ATM OI depth. Heuristic - read directionally, not as a tradable threshold |
+| `metadata.snapshot_age_seconds` | Seconds since the most recent contract update - staleness check for the whole snapshot |
 | `metadata.chain_contract_count` | Number of 0DTE contracts feeding the response |
 | `metadata.data_quality_score` | 0-100. Penalises NaN greeks, missing IV, and stale snapshots |
-| `metadata.greek_smoothness_score` | 0-100. Mean absolute consecutive-strike IV diff across strikes within the requested `strike_range` window (not the full chain), mapped to 0-100. Proxy for greek stability — without intraday history we can't measure true instability, so high score = smooth IV curve at this snapshot, not necessarily a stable surface over time |
+| `metadata.greek_smoothness_score` | 0-100. Mean absolute consecutive-strike IV diff across strikes within the requested `strike_range` window (not the full chain), mapped to 0-100. Proxy for greek stability - without intraday history we can't measure true instability, so high score = smooth IV curve at this snapshot, not necessarily a stable surface over time |
 
 ### Per-strike fields
 
@@ -1300,9 +1300,9 @@ Inside `strikes[]`, each entry exposes:
 |-------|-------------|
 | `strike` | Strike price |
 | `distance_from_spot_pct` | Signed % from spot (positive = above) |
-| `call_symbol` / `put_symbol` | OCC-style contract key (e.g. `SPY-260319-C-590`) — usable as a quote lookup |
+| `call_symbol` / `put_symbol` | OCC-style contract key (e.g. `SPY-260319-C-590`) - usable as a quote lookup |
 | `call_gex` / `put_gex` / `net_gex` | Per-strike gamma exposure, $ per 1% move ([units](#exposure-units)) |
-| `call_dex` / `put_dex` / `net_dex` | Per-strike delta exposure, $ notional — orders larger than `net_gex` by definition ([units](#exposure-units)) |
+| `call_dex` / `put_dex` / `net_dex` | Per-strike delta exposure, $ notional - orders larger than `net_gex` by definition ([units](#exposure-units)) |
 | `net_vex` / `net_chex` | Per-strike vanna and charm exposure; `net_vex` is per 1.00 vol, not per vol point ([units](#exposure-units)) |
 | `call_oi` / `put_oi` / `call_volume` / `put_volume` | Open interest and volume by side |
 | `gex_share_pct` / `oi_share_pct` / `volume_share_pct` | Share of the 0DTE chain total at this strike |
@@ -1339,7 +1339,7 @@ If the symbol has no 0DTE expiry today (e.g. SPY on Tuesday/Thursday):
 - SPY has 0DTE on Mon/Wed/Fri. SPX (SPXW) has daily 0DTE.
 - `theta_per_hour_remaining` is `null` when `time_to_close_hours` is 0 (market closed)
 - Near close (<5 minutes), a `warnings` array is included noting potential greek instability
-- `strike_range` only filters the `strikes` array — all aggregate calculations use the full 0DTE chain
+- `strike_range` only filters the `strikes` array - all aggregate calculations use the full 0DTE chain
 - All calculations are pure static (no external calls beyond the initial data fetch)
 
 ---
@@ -1357,7 +1357,7 @@ expiration filter is supplied.
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `symbol` | path | yes | — | Underlying symbol |
+| `symbol` | path | yes | - | Underlying symbol |
 | `expiration` | query | no | all | Single-expiry filter (`yyyy-MM-dd`). Triggers `is_opex` / `is_triple_witching` flags. |
 | `min_oi` | query | no | `0` | Drops strikes whose `call_oi + put_oi < min_oi`. |
 
@@ -1408,10 +1408,10 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 | Section / Field | Description |
 |---|---|
-| `is_opex` | True when `expiration` is the holiday-adjusted monthly OPEX (3rd Friday, shifted to Thursday when Friday is a US equity holiday — e.g. Juneteenth). |
+| `is_opex` | True when `expiration` is the holiday-adjusted monthly OPEX (3rd Friday, shifted to Thursday when Friday is a US equity holiday - e.g. Juneteenth). |
 | `is_triple_witching` | True when `is_opex` AND month ∈ {Mar, Jun, Sep, Dec}. |
 | `totals.net_dag` | Σ over strikes of DAG = `|delta| × gamma × OI × multiplier × spot² × 0.01` (multiplier is 100 for equities and index options, per-root for futures), sign-flipped for puts per dealer-short convention. |
-| `lis` | Strike with the largest `|d²(net_gex)/dK²|` using a non-uniform-spaced central second difference. `null` when the chain has <3 strikes or every second-difference is zero. `magnitude` is currently always `1.0` (field reserved for future relative-magnitude scoring — the strike itself is the load-bearing output today). |
+| `lis` | Strike with the largest `|d²(net_gex)/dK²|` using a non-uniform-spaced central second difference. `null` when the chain has <3 strikes or every second-difference is zero. `magnitude` is currently always `1.0` (field reserved for future relative-magnitude scoring - the strike itself is the load-bearing output today). |
 | `peaks[]` | Local maxima of `|net_gex|` whose `strength ≥ 0.1` (fraction of max `|net_gex|` in the chain). `side`: `call_wall` when `net_gex ≥ 0`, otherwise `put_wall`. |
 | `strikes[].dag` | Per-strike DAG aggregated across calls + puts at that strike. |
 | `strikes[]` greek triples | `call_*`, `put_*`, and `net_*` for gex / dex / vex / chex use the same formulas as `/v1/exposure/{gex,dex,vex,chex}`. |
@@ -1433,7 +1433,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 ## `GET /v1/exposure/term-structure/{symbol}`
 
-Per-greek exposure aggregated by DTE bucket and also rolled up per expiry —
+Per-greek exposure aggregated by DTE bucket and also rolled up per expiry:
 one call returns the same shape as four full-chain `/v1/exposure/*` calls,
 grouped by time. Buckets: `0-7d` / `8-30d` / `31-60d` / `61-180d` / `180d+`.
 
@@ -1721,7 +1721,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | `aggregate.net_*` | `Σ wᵢ × net_{greek}_i` after weight renormalisation. |
 | `constituents[].weight` | Renormalised weight applied to this symbol (sums to 1 across the response). |
 | `constituents[].contribution_pct` | `|wᵢ × net_gex_i| / Σ |wⱼ × net_gex_j|`, expressed 0-100. Uses **weighted** GEX (not raw `|net_gex|`) so a tiny-weight, large-GEX symbol doesn't dominate the display when its influence on the aggregate is small. |
-| `constituents[].regime` | `positive_gamma` when `net_gex ≥ 0`, else `negative_gamma`. **Note:** this is the sign of net GEX, which differs from the per-symbol endpoints — those key `regime` off spot vs `gamma_flip`. A basket has no single spot to compare a flip against, so the flip-based definition does not apply here. See [Gamma regime vs net GEX](https://flashalpha.com/docs/glossary.md). |
+| `constituents[].regime` | `positive_gamma` when `net_gex ≥ 0`, else `negative_gamma`. **Note:** this is the sign of net GEX, which differs from the per-symbol endpoints - those key `regime` off spot vs `gamma_flip`. A basket has no single spot to compare a flip against, so the flip-based definition does not apply here. See [Gamma regime vs net GEX](https://flashalpha.com/docs/glossary.md). |
 
 ### Errors
 
@@ -1729,12 +1729,12 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 |--------|-------------|
 | `400` | `missing_symbols` / `too_many_symbols` / `invalid_weights` / `weight_count_mismatch` |
 | `403` | Requires Growth plan or higher |
-| `404` | `no_data` — none of the requested symbols had data |
+| `404` | `no_data` - none of the requested symbols had data |
 
 ### Notes
 
-- Underlying greeks for each symbol are computed on demand, as for `/v1/exposure/*`. A symbol requested for the first time may briefly appear in `missing_symbols` — repeat the call after a moment.
-- The endpoint does not pre-validate index/ETF tier gating per constituent — the rest of the API does that on direct requests.
+- Underlying greeks for each symbol are computed on demand, as for `/v1/exposure/*`. A symbol requested for the first time may briefly appear in `missing_symbols` - repeat the call after a moment.
+- The endpoint does not pre-validate index/ETF tier gating per constituent - the rest of the API does that on direct requests.
 - One HTTP call = one quota debit, independent of how many symbols are passed in `symbols=`.
 
 ---
@@ -1802,8 +1802,8 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 ### Notes
 
-- The score is heuristic — read the **label and direction** of the number rather than treating any threshold as a hard tradability rule.
-- Expirations with all-zero OI or only one-sided quotes still land in the response — they typically score 0 and label `illiquid`.
+- The score is heuristic - read the **label and direction** of the number rather than treating any threshold as a hard tradability rule.
+- Expirations with all-zero OI or only one-sided quotes still land in the response - they typically score 0 and label `illiquid`.
 - `best_expiry` is always non-null when at least one expiry exists. When every score ties at 0, the first-ranked row (stable order = first by expiry date) wins by default. Read `chain_execution_score` alongside it to judge whether "best" actually means tradable.
 
 ---
@@ -1812,8 +1812,8 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 Skew term structure with the vol-desk naming conventions vol-aware
 discretionary traders learn from Volland / Wizard-of-Ops content. For each
-expiry: ATM IV, 25Δ and 10Δ wing IVs, and the three named conventions —
-`skew_25d`, `risk_reversal_25d`, `butterfly_25d` — plus `tail_convexity`.
+expiry: ATM IV, 25Δ and 10Δ wing IVs, and the three named conventions -
+`skew_25d`, `risk_reversal_25d`, `butterfly_25d` - plus `tail_convexity`.
 
 **Requires Growth plan or higher.**
 
@@ -1867,12 +1867,12 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | Field | Definition |
 |---|---|
 | `atm_iv` | At-the-money IV (%) from the BSM-IV contract closest to ATM (the same calculation as `/v1/volatility/{symbol}`'s `skew_profiles[]`; no SVI fit involved). |
-| `put_25d_iv` / `call_25d_iv` | IV (%) at delta ≈ ±0.25 — actual contract lookup, not surface-interpolated. |
+| `put_25d_iv` / `call_25d_iv` | IV (%) at delta ≈ ±0.25 - actual contract lookup, not surface-interpolated. |
 | `put_10d_iv` / `call_10d_iv` | IV (%) at delta ≈ ±0.10. |
 | `skew_25d` | `put_25d_iv − call_25d_iv`. Positive ⇒ put skew dominant. |
 | `risk_reversal_25d` | `call_25d_iv − put_25d_iv` (= `−skew_25d`). FX / vol-desk convention. |
 | `butterfly_25d` | `(call_25d_iv + put_25d_iv) / 2 − atm_iv`. Wing premium over ATM. |
-| `tail_convexity` | `(put_10d − put_25d) − (put_25d − atm)` — second difference of the put wing. Positive ⇒ steep tail. |
+| `tail_convexity` | `(put_10d − put_25d) − (put_25d − atm)` - second difference of the put wing. Positive ⇒ steep tail. |
 
 ### Errors
 
@@ -1893,7 +1893,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 Range-based realized (historical) volatility estimators over 10/20/30-day
 windows. Range estimators exploit the daily high/low/open/close and are 5–8×
 more statistically efficient than close-to-close. Price history is sourced from
-the historical replay archive — coverage is limited to ramped symbols.
+the historical replay archive - coverage is limited to ramped symbols.
 
 **Requires Alpha plan or higher.**
 
@@ -1962,15 +1962,15 @@ For Yang-Zhang: `σ²ₒ` is the overnight-return variance (`ln(Oᵢ/Cᵢ₋₁)
 
 | Status | Description |
 |--------|-------------|
-| `403` | `tier_restricted` — requires Alpha plan or higher |
-| `404` | `insufficient_history` — genuine no-coverage (symbol not in the archive) or fewer than 11 daily bars |
-| `429` | `rate_limit_exceeded` — historical data is rate limited; retry shortly |
-| `502` | `upstream_error` — the historical data request was rejected |
-| `503` | `upstream_unavailable` — historical data is temporarily unavailable |
+| `403` | `tier_restricted` - requires Alpha plan or higher |
+| `404` | `insufficient_history` - genuine no-coverage (symbol not in the archive) or fewer than 11 daily bars |
+| `429` | `rate_limit_exceeded` - historical data is rate limited; retry shortly |
+| `502` | `upstream_error` - the historical data request was rejected |
+| `503` | `upstream_unavailable` - historical data is temporarily unavailable |
 
 Error responses are JSON: `{ "error": "insufficient_history", "message": "…" }`
 (tier errors additionally include `current_plan` / `required_plan`). `404` is
-reserved for genuine no-coverage / too-few-bars — other failures
+reserved for genuine no-coverage / too-few-bars - other failures
 surface as `429`/`502`/`503`, never `404`. See [Authentication](#authentication)
 for `401` and [Rate Limits & Plans](#rate-limits--plans) for caller-quota `429`.
 
@@ -1981,7 +1981,7 @@ for `401` and [Rate Limits & Plans](#rate-limits--plans) for caller-quota `429`.
 Conditional volatility forecasts from daily price history: **EWMA** (RiskMetrics,
 λ=0.94), **HAR-RV** (Corsi), and **GARCH(1,1)** fitted by maximum likelihood with
 selectable Gaussian or Student-t innovations. Price history is sourced from the
-historical replay archive — coverage is limited to ramped symbols.
+historical replay archive - coverage is limited to ramped symbols.
 
 **Requires Alpha plan or higher.**
 
@@ -2053,15 +2053,15 @@ All annualized vols follow `100·sqrt(252·variance)` from daily-return variance
 
 | Status | Description |
 |--------|-------------|
-| `400` | `invalid_dist` — `dist` must be `student_t` (default) or `gaussian` |
-| `403` | `tier_restricted` — requires Alpha plan or higher |
-| `404` | `insufficient_history` — genuine no-coverage (symbol not in the archive) or fewer than 30 daily bars |
-| `429` | `rate_limit_exceeded` — historical data is rate limited; retry shortly |
-| `502` | `upstream_error` — the historical data request was rejected |
-| `503` | `upstream_unavailable` — historical data is temporarily unavailable |
+| `400` | `invalid_dist` - `dist` must be `student_t` (default) or `gaussian` |
+| `403` | `tier_restricted` - requires Alpha plan or higher |
+| `404` | `insufficient_history` - genuine no-coverage (symbol not in the archive) or fewer than 30 daily bars |
+| `429` | `rate_limit_exceeded` - historical data is rate limited; retry shortly |
+| `502` | `upstream_error` - the historical data request was rejected |
+| `503` | `upstream_unavailable` - historical data is temporarily unavailable |
 
 Error responses are JSON: `{ "error": "invalid_dist", "message": "…" }`. `404` is
-reserved for genuine no-coverage — other failures surface as
+reserved for genuine no-coverage - other failures surface as
 `429`/`502`/`503`, never `404`. See [Authentication](#authentication) for `401`
 and [Rate Limits & Plans](#rate-limits--plans) for caller-quota `429`.
 
@@ -2074,15 +2074,15 @@ basket of constituents, paired with a 1-factor realized correlation over a
 configurable lookback. Returns `correlation_premium = implied − realized` and
 per-constituent contribution to basket vol (sorted descending).
 
-**Requires Alpha plan or higher.** Vol-arb / dispersion-trading math — the
+**Requires Alpha plan or higher.** Vol-arb / dispersion-trading math - the
 "quants, vol desks, systematic researchers" Alpha persona.
 
 ### Parameters
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `index` | query | yes | — | Index symbol (e.g. `SPX`, `NDX`, `RUT`). Must have data loaded. |
-| `symbols` | query | yes | — | Comma-separated constituent symbols (max 50, de-duped). |
+| `index` | query | yes | - | Index symbol (e.g. `SPX`, `NDX`, `RUT`). Must have data loaded. |
+| `symbols` | query | yes | - | Comma-separated constituent symbols (max 50, de-duped). |
 | `weights` | query | no | equal | Comma-separated; non-negative; normalised to sum 1. |
 | `horizon_days` | query | no | `20` | Lookback window in days for realized correlation. Clamped to `[5, 252]`. |
 
@@ -2120,13 +2120,13 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | Field | Description |
 |---|---|
 | `constituent_count` | Number of constituents that survived to the calculator (after drops in `missing_symbols`). |
-| `implied_correlation` | `ρ = (σ²_idx − Σ wᵢ² σᵢ²) / ((Σ wᵢ σᵢ)² − Σ wᵢ² σᵢ²)`. `null` when the denominator is non-positive (degenerate basket — e.g. single constituent or all-zero vols). |
+| `implied_correlation` | `ρ = (σ²_idx − Σ wᵢ² σᵢ²) / ((Σ wᵢ σᵢ)² − Σ wᵢ² σᵢ²)`. `null` when the denominator is non-positive (degenerate basket - e.g. single constituent or all-zero vols). |
 | `realized_correlation` | Basket-weight-weighted average of `Pearson(log_returns(constituent), log_returns(index))` over the horizon. Weights are the supplied basket weights (renormalised across survivors), **not OI weights**. `null` when no constituent's Pearson is computable (flat / empty closes). |
 | `correlation_premium` | `implied − realized`. `null` when either side is `null`. Positive ⇒ market pricing in more correlation than realized. |
 | `implied_vol_index` | The index's ATM IV (decimal, e.g. `0.138` = 13.8%). |
 | `implied_vol_basket` | `Σ wᵢ σᵢ` after weight renormalisation across surviving constituents. |
 | `top_contributors[]` | Sorted descending by `contribution_to_basket_vol = wᵢ × σᵢ`. `Σ contribution == implied_vol_basket` by construction. |
-| `missing_symbols[]` | Constituents requested but dropped (no quote, no greeks, or no computable ATM IV). Constituents with no historical closes are **kept** — they contribute zero to the realized term. Surviving weights are renormalised internally. |
+| `missing_symbols[]` | Constituents requested but dropped (no quote, no greeks, or no computable ATM IV). Constituents with no historical closes are **kept** - they contribute zero to the realized term. Surviving weights are renormalised internally. |
 
 ### Errors
 
@@ -2141,13 +2141,13 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 - Correlation fields serialise as JSON `null` (not `NaN`) when the underlying math is undefined. Treat `null` as "not computable from this basket / window."
 - Index IV is the same ATM IV that `/v1/stock/{symbol}/summary` reports for the index.
 - The 1-factor realized correlation here ≠ the true pairwise correlation matrix. It's the weighted average of each constituent's correlation **to the index**, which is what's directly comparable to the implied figure under a 1-factor assumption.
-- This endpoint deliberately does **not** ship hardcoded SPX/NDX weight tables — you supply the basket. Future work may add saved baskets keyed by index.
+- This endpoint deliberately does **not** ship hardcoded SPX/NDX weight tables - you supply the basket. Future work may add saved baskets keyed by index.
 
 ---
 
 ## `GET /v1/exposure/oi-diff/{symbol}`
 
-Day-over-day open-interest deltas — fills the gap behind
+Day-over-day open-interest deltas - fills the gap behind
 `/v1/exposure/narrative`'s `top_oi_changes: []` placeholder. Per-contract
 deltas (today's OI minus prior trading day's OI), top-N changes sorted by
 absolute magnitude, and call/put aggregate totals.
@@ -2158,7 +2158,7 @@ absolute magnitude, and call/put aggregate totals.
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `symbol` | path | yes | — | Underlying symbol |
+| `symbol` | path | yes | - | Underlying symbol |
 | `topN` | query | no | `10` | Clamped to [1, 100] |
 
 ### Example
@@ -2188,7 +2188,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 | Field | Description |
 |---|---|
-| `prior_snapshot_available` | `false` when no prior-day OI data is available — `total_*_oi_change` are then `0` and `top_oi_changes` is empty. |
+| `prior_snapshot_available` | `false` when no prior-day OI data is available - `total_*_oi_change` are then `0` and `top_oi_changes` is empty. |
 | `total_call_oi_change` | Sum of per-contract deltas across all call contracts that have a prior-day match. |
 | `total_put_oi_change` | Same for puts. |
 | `top_oi_changes[]` | Sorted by `|oi_change|` descending. Each row carries the contract's strike, type, expiry, today's OI, prior OI, and the signed delta. |
@@ -2234,7 +2234,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
   "data_points_20d": 20,
   "data_points_60d": 60,
   "daily_history_points": 143,
-  "interpretation": "Strongly inverse — vol spikes on spot down moves (typical equity regime)."
+  "interpretation": "Strongly inverse - vol spikes on spot down moves (typical equity regime)."
 }
 ```
 
@@ -2245,7 +2245,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | `spot_vol_correlation_20d` | `Pearson(log_returns(spot), iv_deltas)` over the last 20 daily snapshots. `null` when either series has zero variance or fewer than 20 points exist. |
 | `spot_vol_correlation_60d` | Same over the last 60. `null` when history is too short. |
 | `data_points_*` | The actual count of returns/deltas behind each correlation (matches the window). `0` when null. |
-| `daily_history_points` | Usable daily return pairs **available** for the symbol, regardless of whether either window computed. Use this to tell "still accruing history" apart from "no history at all" — `data_points_*` are `0` in both cases. 20d needs 21 pairs, 60d needs 61. |
+| `daily_history_points` | Usable daily return pairs **available** for the symbol, regardless of whether either window computed. Use this to tell "still accruing history" apart from "no history at all" - `data_points_*` are `0` in both cases. 20d needs 21 pairs, 60d needs 61. |
 | `interpretation` | Label keyed off the shorter window (preferred); falls back to 60d when 20d is null. Bands: `< -0.5` strongly inverse, `< -0.2` moderately inverse, `< 0.2` decoupled, `< 0.5` mildly positive, `≥ 0.5` strongly positive. |
 
 ### Errors
@@ -2263,8 +2263,8 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 ## `GET /v1/macro/vix-state`
 
-Wizard-of-Ops "overvixing / undervixing" regime label for the index complex —
-compares spot VIX against SPX 20-day realized vol.
+Wizard-of-Ops "overvixing / undervixing" regime label for the index complex:
+it compares spot VIX against SPX 20-day realized vol.
 
 **Requires Growth plan or higher.**
 
@@ -2288,7 +2288,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" https://lab.flashalpha.com/v1/macro/vix-state
   "spread": 7.2,
   "ratio": 1.6428,
   "state": "overvixing",
-  "interpretation": "VIX trades 7.2pp above SPX 20d realized — premium rich, favours short-vol setups."
+  "interpretation": "VIX trades 7.2pp above SPX 20d realized - premium rich, favours short-vol setups."
 }
 ```
 
@@ -2312,14 +2312,14 @@ curl -H "X-Api-Key: YOUR_API_KEY" https://lab.flashalpha.com/v1/macro/vix-state
 ### Notes
 
 - Thresholds (5 / 0 vol points) are calibrated against typical regimes: ~4pp average premium in quiet markets; ~0pp or inverted in crashes when RV catches up to implied.
-- This is a single-snapshot classifier — for time-series of the state, build on top of `/v1/vrp/{symbol}/history` for `SPX`.
+- This is a single-snapshot classifier - for time-series of the state, build on top of `/v1/vrp/{symbol}/history` for `SPX`.
 
 ---
 
 ## `GET /v1/universe`
 
-Curated tier-1 / tier-2 symbol directory — the symbols the live screener
-covers. **Public — no auth
+Curated tier-1 / tier-2 symbol directory - the symbols the live screener
+covers. **Public - no auth
 required**, so retail evaluators can introspect coverage before subscribing.
 
 ### Parameters
@@ -2361,12 +2361,12 @@ curl https://lab.flashalpha.com/v1/universe?sort=symbol&limit=20
 | `sort` | Echoes the effective sort (unknown values fall back to `tier`). |
 | `symbols[].tier` | 1 = high-traffic symbols; 2 = remaining curated symbols. |
 | `symbols[].is_pre_warmed` | Currently always `true` for every universe member. |
-| `symbols[].has_0dte` | `true` when the underlying lists **same-day-expiry (0DTE) options every trading day** — currently SPX/SPXW, SPY, QQQ, **IWM**. `false` symbols still have weekly/monthly expirations; the flag is specifically about daily same-day availability. |
+| `symbols[].has_0dte` | `true` when the underlying lists **same-day-expiry (0DTE) options every trading day** - currently SPX/SPXW, SPY, QQQ, **IWM**. `false` symbols still have weekly/monthly expirations; the flag is specifically about daily same-day availability. |
 
 ### Notes
 
 - Symbols outside the universe still work on any authenticated endpoint; they are computed on demand. The universe lists the screener's coverage; it is not exhaustive.
-- On Starter tier, requests for off-universe symbols 403 with `symbol_not_in_free_universe` — this endpoint lets evaluators see exactly which symbols are reachable on Free.
+- On Starter tier, requests for off-universe symbols 403 with `symbol_not_in_free_universe` - this endpoint lets evaluators see exactly which symbols are reachable on Free.
 - **0DTE routing without trial-and-error:** call `/v1/universe` once and filter `has_0dte == true` to get the full daily-expiry basket up front, instead of probing `/v1/exposure/zero-dte/{symbol}` per symbol and inferring exclusion from the `no_zero_dte` flag. IWM has carried every-weekday 0DTE since Nov 2023, so it is in the basket.
 
 ---
@@ -2384,7 +2384,7 @@ signal prints.
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `symbol` | path | yes | — | Underlying symbol |
+| `symbol` | path | yes | - | Underlying symbol |
 | `windowMinutes` | query | no | `240` | Clamped to [1, 10080] |
 | `expiry` | query | no | all | Filter to a single expiry, `yyyy-MM-dd` |
 
@@ -2416,10 +2416,10 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 | Field | Description |
 |---|---|
-| `dealer_buy_premium` | `Σ (sellVolume × vwap × 100)` across minute buckets — dealer is the BUYER when customer hits the bid. |
-| `dealer_write_premium` | `Σ (buyVolume × vwap × 100)` — dealer is the WRITER when customer lifts the ask. |
+| `dealer_buy_premium` | `Σ (sellVolume × vwap × 100)` across minute buckets - dealer is the BUYER when customer hits the bid. |
+| `dealer_write_premium` | `Σ (buyVolume × vwap × 100)` - dealer is the WRITER when customer lifts the ask. |
 | `net_dealer_premium` | `dealer_buy_premium − dealer_write_premium`. Positive ⇒ dealers net long premium in the window. |
-| `total_premium` | `dealer_buy_premium + dealer_write_premium` — total directional premium traded (excludes mid prints). |
+| `total_premium` | `dealer_buy_premium + dealer_write_premium` - total directional premium traded (excludes mid prints). |
 | `trade_count` | Sum of `tradeCount` across buckets. |
 | `bucket_count` | Number of minute buckets that fed the aggregate. |
 
@@ -2433,19 +2433,19 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 ### Notes
 
-- Per-bucket premium uses the bucket's VWAP — a minute-resolution approximation. For trade-by-trade exact premium, drive from `/v1/flow/options/{symbol}/recent`.
-- Buckets with `vwap = 0` (no usable price reference) contribute zero — defensive against corrupt input.
-- Mid prints (`midVolume`) aren't attributed to either dealer side — they're customer-customer crosses where the dealer is sometimes the matching engine, not the counterparty.
+- Per-bucket premium uses the bucket's VWAP - a minute-resolution approximation. For trade-by-trade exact premium, drive from `/v1/flow/options/{symbol}/recent`.
+- Buckets with `vwap = 0` (no usable price reference) contribute zero - defensive against corrupt input.
+- Mid prints (`midVolume`) aren't attributed to either dealer side - they're customer-customer crosses where the dealer is sometimes the matching engine, not the counterparty.
 
 ---
 
 ## Flow vs Exposure
 
-The `/v1/exposure/*` endpoints compute against the morning-broadcast **settled OI** — stable through the session, the same value the OPRA tape reports. Use them for "what is dealer positioning right now according to the books."
+The `/v1/exposure/*` endpoints compute against the morning-broadcast **settled OI** - stable through the session, the same value the OPRA tape reports. Use them for "what is dealer positioning right now according to the books."
 
-The simulation-aware `/v1/flow/{levels,pin-risk,summary,gex,dex,dealer-risk,oi,live}` endpoints compute against **effective OI** — settled value plus an intraday simulator estimate of position change driven by today's option flow. The simulator applies a confidence weight (currently `0.43`) to side-classified buy/sell volume to estimate how many contracts opened or closed today. Use them for "what would dealer positioning look like if today's flow really did add/remove the positions our model thinks it did."
+The simulation-aware `/v1/flow/{levels,pin-risk,summary,gex,dex,dealer-risk,oi,live}` endpoints compute against **effective OI** - settled value plus an intraday simulator estimate of position change driven by today's option flow. The simulator applies a confidence weight (currently `0.43`) to side-classified buy/sell volume to estimate how many contracts opened or closed today. Use them for "what would dealer positioning look like if today's flow really did add/remove the positions our model thinks it did."
 
-The two surfaces are independent — `/v1/exposure/*` outputs are NOT affected by anything under `/v1/flow/*`. Field names disambiguate cleanly: `gex` vs `live_gex`, `net_gex` vs `live_net_gex`, etc.
+The two surfaces are independent - `/v1/exposure/*` outputs are NOT affected by anything under `/v1/flow/*`. Field names disambiguate cleanly: `gex` vs `live_gex`, `net_gex` vs `live_net_gex`, etc.
 
 ### Shared simulator state
 
@@ -2453,17 +2453,17 @@ Every simulation-aware flow analytics response uses the same per-contract OI sta
 
 | Field | Meaning |
 |---|---|
-| `official_oi` | Last OPRA-broadcast settled value — stable through the session |
+| `official_oi` | Last OPRA-broadcast settled value - stable through the session |
 | `intraday_oi_delta` | Simulator's signed estimate of contracts opened (+) or closed (−) since open |
-| `oi_delta_confidence` | Per-trade confidence weight (currently `0.43` — fraction of side-classified volume assumed to open new positions) |
-| `simulated_oi` | `official_oi + intraday_oi_delta` (unclamped — may be negative on overshoot, surfaces simulator diagnostic state) |
-| `effective_oi` | `max(0, simulated_oi)` per contract — analytics-safe input fed into GEX/DEX/walls/etc. |
+| `oi_delta_confidence` | Per-trade confidence weight (currently `0.43` - fraction of side-classified volume assumed to open new positions) |
+| `simulated_oi` | `official_oi + intraday_oi_delta` (unclamped - may be negative on overshoot, surfaces simulator diagnostic state) |
+| `effective_oi` | `max(0, simulated_oi)` per contract - analytics-safe input fed into GEX/DEX/walls/etc. |
 
 `flow_direction` (returned by `/summary` and `/dealer-risk`) classifies the change in dealer exposure between settled and live:
 
 | Label | Meaning |
 |---|---|
-| `no_flow` | Simulator has reported zero per-contract movement on every contract — `contracts_with_flow` is `0`. Distinct from `neutral` so consumers can tell "no flow yet" from "flow exists but is small" |
+| `no_flow` | Simulator has reported zero per-contract movement on every contract - `contracts_with_flow` is `0`. Distinct from `neutral` so consumers can tell "no flow yet" from "flow exists but is small" |
 | `neutral` | Flow exists but `|shift|` is under the 5% threshold |
 | `amplifying` | Same-sign net GEX, magnitude grew (dealers more exposed) |
 | `dampening` | Same-sign net GEX, magnitude shrank (positions resolving) |
@@ -2520,7 +2520,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 | Status | Description |
 |--------|-------------|
-| `400` | Invalid `expiry` format — must be `YYYY-MM-DD`. Response body: `{"error":"invalid_expiry","message":"..."}` |
+| `400` | Invalid `expiry` format - must be `YYYY-MM-DD`. Response body: `{"error":"invalid_expiry","message":"..."}` |
 | `403` | Growth plan or higher required |
 | `404` | Symbol not found, no greeks data, or no contracts on the requested expiry |
 
@@ -2571,21 +2571,21 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 | Status | Description |
 |--------|-------------|
-| `400` | Invalid `expiry` format — must be `YYYY-MM-DD`. Response body: `{"error":"invalid_expiry","message":"..."}` |
+| `400` | Invalid `expiry` format - must be `YYYY-MM-DD`. Response body: `{"error":"invalid_expiry","message":"..."}` |
 | `403` | Growth plan or higher required |
 | `404` | Symbol not found, no greeks data, or no contracts on the requested expiry |
 
 ### Notes
 
 - `magnet_strike` is the strike with the largest `|NetGex|` in the live profile
-- On a perfectly-balanced chain where every strike's NetGex is zero, the magnet selection is order-dependent — flagged here for completeness; very rare in practice
+- On a perfectly-balanced chain where every strike's NetGex is zero, the magnet selection is order-dependent - flagged here for completeness; very rare in practice
 - Filtering by `expiry` is the natural way to compute a 0DTE-only pin score: pass today's date
 
 ---
 
 ## `GET /v1/flow/summary/{symbol}`
 
-At-a-glance flow card — designed to be cheap to call across a watchlist. Returns the headline direction label, the simulator's aggregate intraday delta, and the live GEX number with its percent shift from settled.
+At-a-glance flow card - designed to be cheap to call across a watchlist. Returns the headline direction label, the simulator's aggregate intraday delta, and the live GEX number with its percent shift from settled.
 
 **Requires Growth plan or higher.**
 
@@ -2624,13 +2624,13 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 | Status | Description |
 |--------|-------------|
-| `400` | Invalid `expiry` format — must be `YYYY-MM-DD`. Response body: `{"error":"invalid_expiry","message":"..."}` |
+| `400` | Invalid `expiry` format - must be `YYYY-MM-DD`. Response body: `{"error":"invalid_expiry","message":"..."}` |
 | `403` | Growth plan or higher required |
 | `404` | Symbol not found, no greeks data, or no contracts on the requested expiry |
 
 ### Notes
 
-- `flow_gex_pct_shift` is `null` when settled GEX is zero and live GEX is non-zero (mathematically undefined — regime created from no baseline). When both are zero, the value is `0`
+- `flow_gex_pct_shift` is `null` when settled GEX is zero and live GEX is non-zero (mathematically undefined - regime created from no baseline). When both are zero, the value is `0`
 - `flow_direction` enum: `no_flow` / `neutral` / `amplifying` / `dampening` / `regime_flip`
 - `expiry` echoes the filter param back (or `null` when the request omitted it); `contracts_total` reflects the filtered chain when present
 
@@ -2638,7 +2638,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 ## `GET /v1/flow/gex/{symbol}`
 
-Full live (simulation-aware) GEX surface — same shape as `/v1/exposure/gex/` but every per-strike `call_oi`/`put_oi` reflects the simulator's effective OI estimate, and the aggregate `live_net_gex` differs from `net_gex` by the flow contribution.
+Full live (simulation-aware) GEX surface - same shape as `/v1/exposure/gex/` but every per-strike `call_oi`/`put_oi` reflects the simulator's effective OI estimate, and the aggregate `live_net_gex` differs from `net_gex` by the flow contribution.
 
 **Requires Growth plan or higher.**
 
@@ -2717,7 +2717,7 @@ When the two agree, session flow is reinforcing the structural regime. When they
 
 | Status | Description |
 |--------|-------------|
-| `400` | Invalid `expiry` format — must be `YYYY-MM-DD`. Response body: `{"error":"invalid_expiry","message":"..."}` |
+| `400` | Invalid `expiry` format - must be `YYYY-MM-DD`. Response body: `{"error":"invalid_expiry","message":"..."}` |
 | `403` | Growth plan or higher required |
 | `404` | Symbol not found, no greeks data, or no contracts on the requested expiry |
 
@@ -2725,7 +2725,7 @@ When the two agree, session flow is reinforcing the structural regime. When they
 
 ## `GET /v1/flow/dex/{symbol}`
 
-Full live (simulation-aware) DEX surface — same shape as `/v1/exposure/dex/` but computed using effective OI.
+Full live (simulation-aware) DEX surface - same shape as `/v1/exposure/dex/` but computed using effective OI.
 
 **Requires Growth plan or higher.**
 
@@ -2767,7 +2767,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 | Status | Description |
 |--------|-------------|
-| `400` | Invalid `expiry` format — must be `YYYY-MM-DD`. Response body: `{"error":"invalid_expiry","message":"..."}` |
+| `400` | Invalid `expiry` format - must be `YYYY-MM-DD`. Response body: `{"error":"invalid_expiry","message":"..."}` |
 | `403` | Growth plan or higher required |
 | `404` | Symbol not found, no greeks data, or no contracts on the requested expiry |
 
@@ -2820,13 +2820,13 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 | Status | Description |
 |--------|-------------|
-| `400` | Invalid `expiry` format — must be `YYYY-MM-DD`. Response body: `{"error":"invalid_expiry","message":"..."}` |
+| `400` | Invalid `expiry` format - must be `YYYY-MM-DD`. Response body: `{"error":"invalid_expiry","message":"..."}` |
 | `403` | Growth plan or higher required |
 | `404` | Symbol not found, no greeks data, or no contracts on the requested expiry |
 
 ### Notes
 
-- `flow_gex_pct_shift` and `flow_dex_pct_shift` can be `null` when the corresponding settled value is exactly zero and live is non-zero (undefined ratio — regime created from no baseline). When both are zero, the value is `0`
+- `flow_gex_pct_shift` and `flow_dex_pct_shift` can be `null` when the corresponding settled value is exactly zero and live is non-zero (undefined ratio - regime created from no baseline). When both are zero, the value is `0`
 - `flow_direction` enum: `no_flow` / `neutral` / `amplifying` / `dampening` / `regime_flip`
 - `total_abs_delta_contracts` sums `|effective - settled|` per contract; useful for sizing the breadth of repositioning
 
@@ -2834,7 +2834,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 ## `GET /v1/flow/oi/{symbol}`
 
-Raw OI simulator state — the model inputs other endpoints derive from. Surfaces all five named OI fields plus the confidence weight and contract counts. Aimed at quants, systematic researchers, and SaaS builders consuming the simulator output directly.
+Raw OI simulator state - the model inputs other endpoints derive from. Surfaces all five named OI fields plus the confidence weight and contract counts. Aimed at quants, systematic researchers, and SaaS builders consuming the simulator output directly.
 
 **Requires Alpha plan or higher.**
 
@@ -2873,15 +2873,15 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 | Status | Description |
 |--------|-------------|
-| `400` | Invalid `expiry` format — must be `YYYY-MM-DD`. Response body: `{"error":"invalid_expiry","message":"..."}` |
+| `400` | Invalid `expiry` format - must be `YYYY-MM-DD`. Response body: `{"error":"invalid_expiry","message":"..."}` |
 | `403` | Alpha plan or higher required |
 | `404` | Symbol not found, no greeks data, or no contracts on the requested expiry |
 
 ### Notes
 
-- `official_oi` is the morning-broadcast OPRA settled value — won't change until next morning's broadcast
-- `simulated_oi` is **unclamped** (`official + intraday_delta`) — may be negative on aggregate if the simulator overshoots zero on individual contracts. Surfaces the simulator's true intent for diagnostic visibility
-- `effective_oi` clamps each contract's value to `≥ 0` before summing — this is what `/v1/flow/gex/`, `/dex/`, etc. consume
+- `official_oi` is the morning-broadcast OPRA settled value - won't change until next morning's broadcast
+- `simulated_oi` is **unclamped** (`official + intraday_delta`) - may be negative on aggregate if the simulator overshoots zero on individual contracts. Surfaces the simulator's true intent for diagnostic visibility
+- `effective_oi` clamps each contract's value to `≥ 0` before summing - this is what `/v1/flow/gex/`, `/dex/`, etc. consume
 - `oi_delta_confidence` is the per-trade weight applied to side-classified volume (currently `0.43`, calibrated against EOD residuals)
 
 ---
@@ -2952,7 +2952,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 | Status | Description |
 |--------|-------------|
-| `400` | Invalid `expiry` format — must be `YYYY-MM-DD`. Response body: `{"error":"invalid_expiry","message":"..."}` |
+| `400` | Invalid `expiry` format - must be `YYYY-MM-DD`. Response body: `{"error":"invalid_expiry","message":"..."}` |
 | `403` | Alpha plan or higher required |
 | `404` | Symbol not found, no greeks data, or no contracts on the requested expiry |
 
@@ -3046,12 +3046,12 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 ### Notes
 
 - `score_breakdown` components sum to `score`; weights can be tuned over time, so absolute contributions may shift while ordering stays stable
-- `open_close_bias` (`opening_bias` / `closing_bias` / `unknown`) is a **contract-level** signal from the OI simulator's net intraday delta — it is *not* a per-print opening/closing label. `contract_net_oi_delta` is that raw signed estimate; `open_close_confidence` is the simulator's confidence weight
-- `intent` is `neutral` whenever `open_close_bias` is `closing_bias` (direction can't be attributed on unwinds) or the trade `side` is `mid` (note: `side` — the trade's buy/sell/mid aggressor classification — is distinct from the NBBO `aggressor` label)
+- `open_close_bias` (`opening_bias` / `closing_bias` / `unknown`) is a **contract-level** signal from the OI simulator's net intraday delta - it is *not* a per-print opening/closing label. `contract_net_oi_delta` is that raw signed estimate; `open_close_confidence` is the simulator's confidence weight
+- `intent` is `neutral` whenever `open_close_bias` is `closing_bias` (direction can't be attributed on unwinds) or the trade `side` is `mid` (note: `side` - the trade's buy/sell/mid aggressor classification - is distinct from the NBBO `aggressor` label)
 - `structure` is always `block` or `sweep` (a lone block-sized print is a `block`); `single` is reserved and not currently emitted, so filtering `structure=single` returns nothing
-- `tags` may include `sweep`, `block`, `opening`, `closing`, `0dte`, `whale` (premium ≥ $1M), and `golden` (score in the **top decile within this response set** *and* ≥ 70 absolute — so a weak set may yield no `golden` at all)
+- `tags` may include `sweep`, `block`, `opening`, `closing`, `0dte`, `whale` (premium ≥ $1M), and `golden` (score in the **top decile within this response set** *and* ≥ 70 absolute - so a weak set may yield no `golden` at all)
 - `enrichment.*` fields are `null` and `moneyness` is `"unknown"` when the signal's contract isn't in the settled chain snapshot (illiquid / just-listed)
-- `hypothetical_gex_impact_if_opening` is explicitly conditional — the standalone gamma-$ this single print *would* add if it were opening and fully dealer-absorbed. It is **not** applied to the live chain (which already folds in intraday OI), so don't sum it against `/v1/flow/gex`
+- `hypothetical_gex_impact_if_opening` is explicitly conditional - the standalone gamma-$ this single print *would* add if it were opening and fully dealer-absorbed. It is **not** applied to the live chain (which already folds in intraday OI), so don't sum it against `/v1/flow/gex`
 - `chain` levels are settled-chain reference context, computed once per request
 - If the settled chain snapshot is unavailable for the symbol, the feed degrades rather than 404s: scoring still runs on trade + OI-simulator context, but `underlying_price` is `0`, all `chain` levels are `null`, and every `enrichment` block is null/`"unknown"`
 - Aggressor strength uses NBBO at trade (`above_ask`/`at_ask`/`mid`/`at_bid`/`below_bid`); the score weights conviction in the trade's own direction
@@ -3060,7 +3060,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 ## `GET /v1/flow/signals/{symbol}/summary`
 
-Roll-up of the scored feed for one underlying — net directional and opening/closing premium plus the top signals. Cheap to call across a watchlist for a "smart-money tilt" read.
+Roll-up of the scored feed for one underlying - net directional and opening/closing premium plus the top signals. Cheap to call across a watchlist for a "smart-money tilt" read.
 
 **Requires Alpha plan or higher.**
 
@@ -3141,13 +3141,13 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 ## Zero-DTE Flow
 
-Live, intraday-aware view of today's 0DTE dealer-positioning landscape. Computed on **effective OI** (settled + the simulator's intraday delta) so the response reflects how dealer GEX has shifted since open — unlike `/v1/exposure/zero-dte/`, which uses the morning OPRA broadcast and goes stale by 10:30 AM ET.
+Live, intraday-aware view of today's 0DTE dealer-positioning landscape. Computed on **effective OI** (settled + the simulator's intraday delta) so the response reflects how dealer GEX has shifted since open - unlike `/v1/exposure/zero-dte/`, which uses the morning OPRA broadcast and goes stale by 10:30 AM ET.
 
-### `GET /v1/flow/zero-dte/snapshot/{symbol}` — Growth+
+### `GET /v1/flow/zero-dte/snapshot/{symbol}` - Growth+
 
-Current live 0DTE shape for `{symbol}`. **The classic 0DTE payload now lives under a `body` object**; the top level adds a human-readable layer (`headline`, `setup`, `probabilities`), the `flow_direction` block, identity/state fields, and a `disclaimer`. `body` is the full `ZeroDteResponse` — the same shape `/v1/exposure/zero-dte/{symbol}` returns (`time_to_close_hours`, `regime`, `expected_move`, `pin_risk`, `decay`, `hedging`, `levels`, `vol_context`, `exposures`, `liquidity`, `strikes`).
+Current live 0DTE shape for `{symbol}`. **The classic 0DTE payload now lives under a `body` object**; the top level adds a human-readable layer (`headline`, `setup`, `probabilities`), the `flow_direction` block, identity/state fields, and a `disclaimer`. `body` is the full `ZeroDteResponse` - the same shape `/v1/exposure/zero-dte/{symbol}` returns (`time_to_close_hours`, `regime`, `expected_move`, `pin_risk`, `decay`, `hedging`, `levels`, `vol_context`, `exposures`, `liquidity`, `strikes`).
 
-> **Envelope note — shape changed.** The classic fields (`regime`, `expected_move`, `pin_risk`, `exposures`, `levels`, …) moved from the **top level into `body`**. Clients that read them at the root now see `null`/missing — read them under `body`. The degraded-state flags `no_zero_dte` / `session_closed` / `message` appear at the **top level** (wrapper state; `body` is null in those cases). `headline` / `setup` / `probabilities` / `disclaimer` are additive.
+> **Envelope note - shape changed.** The classic fields (`regime`, `expected_move`, `pin_risk`, `exposures`, `levels`, …) moved from the **top level into `body`**. Clients that read them at the root now see `null`/missing - read them under `body`. The degraded-state flags `no_zero_dte` / `session_closed` / `message` appear at the **top level** (wrapper state; `body` is null in those cases). `headline` / `setup` / `probabilities` / `disclaimer` are additive.
 
 ```jsonc
 {
@@ -3178,14 +3178,14 @@ Current live 0DTE shape for `{symbol}`. **The classic 0DTE payload now lives und
   "probabilities": { /* pin (heuristic_v1), range (normal_cdf_v1) */ },
   "disclaimer": "…",
   "body": {
-    // full ZeroDteResponse — the classic payload:
+    // full ZeroDteResponse - the classic payload:
     // time_to_close_hours, regime, expected_move, pin_risk, decay, hedging,
     // levels, vol_context, exposures, liquidity, strikes, no_zero_dte, message
   }
 }
 ```
 
-**Degraded shapes** (all return 200 OK; switch on the **top-level** flags — `body` is null):
+**Degraded shapes** (all return 200 OK; switch on the **top-level** flags - `body` is null):
 
 - No 0DTE expiry today (most non-SPX/SPY/QQQ/IWM symbols only have 0DTE Mon/Wed/Fri):
   ```jsonc
@@ -3199,16 +3199,16 @@ Current live 0DTE shape for `{symbol}`. **The classic 0DTE payload now lives und
   ```
 
 **Errors:**
-- 403 `tier_restricted` — caller's plan is below Growth.
-- 404 `symbol_not_found` — symbol is unknown or has no live data.
+- 403 `tier_restricted` - caller's plan is below Growth.
+- 404 `symbol_not_found` - symbol is unknown or has no live data.
 
 The companion `/series`, `/hedge-flow`, `/heatmap`, and `/strike-flow` endpoints (documented below) are now available for intraday time-series, dealer hedge-flow, and per-strike charting. Still planned for future phases: `/historical` and `/leaderboard`.
 
 ---
 
-### `GET /v1/flow/zero-dte/series/{symbol}` — Growth+
+### `GET /v1/flow/zero-dte/series/{symbol}` - Growth+
 
-Returns an intraday time series of today's 0DTE flow — one bar per sampled interval — for charting headline metrics (net GEX/DEX, gamma flip, walls, magnet, pin score/probability, regime, ATM IV, charm) and cumulative dealer hedge-flow over the session. Bars are read from the raw intraday samples (snapped to :00/:30 ET), windowed to the last `minutes`, then downsampled to the requested `bar` size by keeping the **last** sample in each bucket (so cumulative values stay current).
+Returns an intraday time series of today's 0DTE flow - one bar per sampled interval - for charting headline metrics (net GEX/DEX, gamma flip, walls, magnet, pin score/probability, regime, ATM IV, charm) and cumulative dealer hedge-flow over the session. Bars are read from the raw intraday samples (snapped to :00/:30 ET), windowed to the last `minutes`, then downsampled to the requested `bar` size by keeping the **last** sample in each bucket (so cumulative values stay current).
 
 **Requires Growth plan or higher.**
 
@@ -3216,7 +3216,7 @@ Returns an intraday time series of today's 0DTE flow — one bar per sampled int
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `symbol` | path | yes | — | Underlying symbol (e.g. `SPY`, `SPX`). Trimmed and upper-cased. |
+| `symbol` | path | yes | - | Underlying symbol (e.g. `SPY`, `SPX`). Trimmed and upper-cased. |
 | `bar` | query | no | `30s` | Bar size. Allowed: `30s`, `1m`, `5m`, `15m`. Anything else → `400 invalid_bar`. Raw storage is 30s; larger sizes are downsampled last-in-bucket. |
 | `minutes` | query | no | `60` | Lookback window in minutes. Clamped to `1`–`390` (one full RTH session). |
 
@@ -3256,7 +3256,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 }
 ```
 
-**Degraded shapes:** there is no separate `no_zero_dte` / `session_closed` envelope here — when the symbol has no 0DTE samples today (no 0DTE expiry, session not yet started, market closed with no samples recorded, or an unknown/uncovered symbol), the endpoint still returns `200` with the normal wrapper and an **empty `bars` array**. Use `market_open` to distinguish "expected" empty (closed market) from an unexpected empty result during cash hours:
+**Degraded shapes:** there is no separate `no_zero_dte` / `session_closed` envelope here - when the symbol has no 0DTE samples today (no 0DTE expiry, session not yet started, market closed with no samples recorded, or an unknown/uncovered symbol), the endpoint still returns `200` with the normal wrapper and an **empty `bars` array**. Use `market_open` to distinguish "expected" empty (closed market) from an unexpected empty result during cash hours:
 
 ```jsonc
 {
@@ -3270,14 +3270,14 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 ```
 
 **Errors:**
-- 400 `invalid_bar` — `bar` was not one of `30s` / `1m` / `5m` / `15m`. Body: `{ "error": "invalid_bar", "message": "bar must be 30s|1m|5m|15m" }`.
-- 403 `tier_restricted` — caller is below the Growth plan. Body includes `status`, `error`, `message`, `current_plan`, and `required_plan: "Growth"`.
+- 400 `invalid_bar` - `bar` was not one of `30s` / `1m` / `5m` / `15m`. Body: `{ "error": "invalid_bar", "message": "bar must be 30s|1m|5m|15m" }`.
+- 403 `tier_restricted` - caller is below the Growth plan. Body includes `status`, `error`, `message`, `current_plan`, and `required_plan: "Growth"`.
 
 ---
 
-### `GET /v1/flow/zero-dte/hedge-flow/{symbol}` — Growth+
+### `GET /v1/flow/zero-dte/hedge-flow/{symbol}` - Growth+
 
-Returns the estimated dealer hedge-flow time series for today's 0DTE chain — signed delta-dollars dealers are inferred to be buying/selling to stay hedged — as both per-bar increments and a running cumulative since session open. Projectable to calls only, puts only, or the combined total via `side`, without re-scanning trades (the raw tier stores both legs). Same windowing/downsampling as `/series` (last-in-bucket).
+Returns the estimated dealer hedge-flow time series for today's 0DTE chain - signed delta-dollars dealers are inferred to be buying/selling to stay hedged - as both per-bar increments and a running cumulative since session open. Projectable to calls only, puts only, or the combined total via `side`, without re-scanning trades (the raw tier stores both legs). Same windowing/downsampling as `/series` (last-in-bucket).
 
 **Requires Growth plan or higher.**
 
@@ -3285,7 +3285,7 @@ Returns the estimated dealer hedge-flow time series for today's 0DTE chain — s
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `symbol` | path | yes | — | Underlying symbol. Trimmed and upper-cased. |
+| `symbol` | path | yes | - | Underlying symbol. Trimmed and upper-cased. |
 | `side` | query | no | `all` | Which leg to project. Allowed: `all`, `calls`, `puts`. Anything else → `400 invalid_side`. |
 | `bar` | query | no | `30s` | Bar size. Allowed: `30s`, `1m`, `5m`, `15m`. Anything else → `400 invalid_bar`. |
 | `minutes` | query | no | `60` | Lookback window in minutes. Clamped to `1`–`390`. |
@@ -3316,7 +3316,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 For `side=all`, `bar` and `cumulative` are the sum of the call and put legs; for `calls` / `puts` they are that single leg.
 
-**Degraded shapes:** as with `/series`, there is no `no_zero_dte` / `session_closed` envelope — no samples (no 0DTE today, pre-session, closed with no samples, or unknown symbol) returns `200` with the normal wrapper and an **empty `bars` array**. Use `market_open` to tell "expected" empty (closed market) from an unexpected empty result during cash hours:
+**Degraded shapes:** as with `/series`, there is no `no_zero_dte` / `session_closed` envelope - no samples (no 0DTE today, pre-session, closed with no samples, or unknown symbol) returns `200` with the normal wrapper and an **empty `bars` array**. Use `market_open` to tell "expected" empty (closed market) from an unexpected empty result during cash hours:
 
 ```jsonc
 {
@@ -3331,15 +3331,15 @@ For `side=all`, `bar` and `cumulative` are the sum of the call and put legs; for
 ```
 
 **Errors:**
-- 400 `invalid_side` — `side` was not `all` / `calls` / `puts`. Body: `{ "error": "invalid_side", "message": "side must be all|calls|puts" }`.
-- 400 `invalid_bar` — `bar` was not one of `30s` / `1m` / `5m` / `15m`. Body: `{ "error": "invalid_bar", "message": "bar must be 30s|1m|5m|15m" }`.
-- 403 `tier_restricted` — caller is below the Growth plan. Body includes `status`, `error`, `message`, `current_plan`, and `required_plan: "Growth"`.
+- 400 `invalid_side` - `side` was not `all` / `calls` / `puts`. Body: `{ "error": "invalid_side", "message": "side must be all|calls|puts" }`.
+- 400 `invalid_bar` - `bar` was not one of `30s` / `1m` / `5m` / `15m`. Body: `{ "error": "invalid_bar", "message": "bar must be 30s|1m|5m|15m" }`.
+- 403 `tier_restricted` - caller is below the Growth plan. Body includes `status`, `error`, `message`, `current_plan`, and `required_plan: "Growth"`.
 
 ---
 
-### `GET /v1/flow/zero-dte/heatmap/{symbol}` — Alpha+
+### `GET /v1/flow/zero-dte/heatmap/{symbol}` - Alpha+
 
-Per-strike value matrix over today's 0DTE session — the data behind a strike × time heatmap. Strikes are pulled into a top-level `strikes_grid`; each bar carries a `values` array that is **parallel by index** to `strikes_grid` (i.e. `values[strike_idx]`), the column-major shape every heatmap charting library expects.
+Per-strike value matrix over today's 0DTE session - the data behind a strike × time heatmap. Strikes are pulled into a top-level `strikes_grid`; each bar carries a `values` array that is **parallel by index** to `strikes_grid` (i.e. `values[strike_idx]`), the column-major shape every heatmap charting library expects.
 
 **Requires Alpha plan or higher.**
 
@@ -3347,10 +3347,10 @@ Per-strike value matrix over today's 0DTE session — the data behind a strike �
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `symbol` | path | yes | — | Underlying symbol. Trimmed and upper-cased. |
+| `symbol` | path | yes | - | Underlying symbol. Trimmed and upper-cased. |
 | `metric` | query | no | `gex` | Per-strike value to project. One of `gex`, `dex`, `vex`, `chex`, `oi`, `signed_flow`. Invalid → `400 invalid_metric`. |
 | `mode` | query | no | `raw` | `raw` (absolute per-bar value) or `delta` (bar-over-bar change; bar 0 stays raw). For `signed_flow`, `delta` ≡ `raw` (already a per-bar increment). Invalid → `400 invalid_mode`. |
-| `bar` | query | no | `1m` | Bar size. **Only `1m` is supported** in this phase — `5m`/`15m` are planned; any other value → `400 bar_unavailable`. |
+| `bar` | query | no | `1m` | Bar size. **Only `1m` is supported** in this phase - `5m`/`15m` are planned; any other value → `400 bar_unavailable`. |
 | `minutes` | query | no | `60` | Lookback window in minutes. Clamped to `1`–`390`. |
 
 ```bash
@@ -3383,20 +3383,20 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 }
 ```
 
-**Degraded shapes:** no 0DTE samples in the window (no 0DTE today, pre-session, market closed with no samples, or unknown symbol) returns `200` with empty `strikes_grid` and `bars` arrays — there is no `no_zero_dte` / `session_closed` envelope. Use `market_open` to distinguish "expected" empty (closed market) from an unexpected empty result during cash hours.
+**Degraded shapes:** no 0DTE samples in the window (no 0DTE today, pre-session, market closed with no samples, or unknown symbol) returns `200` with empty `strikes_grid` and `bars` arrays - there is no `no_zero_dte` / `session_closed` envelope. Use `market_open` to distinguish "expected" empty (closed market) from an unexpected empty result during cash hours.
 
 **Errors:**
-- 400 `bar_unavailable` — `bar` is anything other than `1m`.
-- 400 `invalid_metric` — `metric` not in `gex|dex|vex|chex|oi|signed_flow`.
-- 400 `invalid_mode` — `mode` is not `raw`/`delta`.
-- 400 `no_strike_data_for_window` — rows exist in the window but none carry per-strike data (legacy v1 rows).
-- 403 `tier_restricted` — caller is below the Alpha plan.
+- 400 `bar_unavailable` - `bar` is anything other than `1m`.
+- 400 `invalid_metric` - `metric` not in `gex|dex|vex|chex|oi|signed_flow`.
+- 400 `invalid_mode` - `mode` is not `raw`/`delta`.
+- 400 `no_strike_data_for_window` - rows exist in the window but none carry per-strike data (legacy v1 rows).
+- 403 `tier_restricted` - caller is below the Alpha plan.
 
 ---
 
-### `GET /v1/flow/zero-dte/strike-flow/{symbol}` — Alpha+
+### `GET /v1/flow/zero-dte/strike-flow/{symbol}` - Alpha+
 
-Per-strike signed aggressor flow over today's 0DTE session — for each bar and each strike, the signed delta-dollars, signed gamma-dollars, and contract count (per-bar increments, not cumulative). Three parallel arrays per bar, each index-aligned to the top-level `strikes_grid` (the shape bubble-grid plotters want).
+Per-strike signed aggressor flow over today's 0DTE session - for each bar and each strike, the signed delta-dollars, signed gamma-dollars, and contract count (per-bar increments, not cumulative). Three parallel arrays per bar, each index-aligned to the top-level `strikes_grid` (the shape bubble-grid plotters want).
 
 **Requires Alpha plan or higher.**
 
@@ -3404,8 +3404,8 @@ Per-strike signed aggressor flow over today's 0DTE session — for each bar and 
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `symbol` | path | yes | — | Underlying symbol. Trimmed and upper-cased. |
-| `bar` | query | no | `1m` | Bar size. **Only `1m` is supported** in this phase — `5m`/`15m` are planned; any other value → `400 bar_unavailable`. |
+| `symbol` | path | yes | - | Underlying symbol. Trimmed and upper-cased. |
+| `bar` | query | no | `1m` | Bar size. **Only `1m` is supported** in this phase - `5m`/`15m` are planned; any other value → `400 bar_unavailable`. |
 | `minutes` | query | no | `60` | Lookback window in minutes. Clamped to `1`–`390`. |
 
 ```bash
@@ -3440,8 +3440,8 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 **Degraded shapes:** no 0DTE samples returns `200` with empty `strikes_grid` and `bars` (no flag envelope), same as `/series` and `/heatmap`. Use `market_open` to distinguish "expected" empty (closed market) from an unexpected empty result during cash hours. The `gap_intervals` array is reserved and not yet populated.
 
 **Errors:**
-- 400 `bar_unavailable` — `bar` is anything other than `1m`.
-- 403 `tier_restricted` — caller is below the Alpha plan.
+- 400 `bar_unavailable` - `bar` is anything other than `1m`.
+- 403 `tier_restricted` - caller is below the Alpha plan.
 
 ---
 
@@ -3763,7 +3763,7 @@ Running cumulative net stock flow.
 
 Multi-resolution OHLCV+flow bars derived from the live trade tape. Built from 1-second buckets; higher resolutions are rolled up from them on each request. Bars are returned **oldest-first** for chart consumers (contrast `/history`, which is newest-first).
 
-The leftmost bar's start time is always boundary-aligned to the resolution — for a 15-minute resolution requested at 10:17 with `minutes=15`, the leftmost bar starts at 10:00 (not 10:02). The right-most bar may be partial (the current bar is still accumulating).
+The leftmost bar's start time is always boundary-aligned to the resolution - for a 15-minute resolution requested at 10:17 with `minutes=15`, the leftmost bar starts at 10:00 (not 10:02). The right-most bar may be partial (the current bar is still accumulating).
 
 **Requires Alpha plan or higher.**
 
@@ -3771,8 +3771,8 @@ The leftmost bar's start time is always boundary-aligned to the resolution — f
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `symbol` | path | yes | — | Stock symbol (uppercased server-side) |
-| `resolution` | query | yes | — | One of `1s`, `1m`, `5m`, `15m`, `30m`, `1h`, `4h`. Anything else returns `400 {"error":"invalid_resolution"}`. |
+| `symbol` | path | yes | - | Stock symbol (uppercased server-side) |
+| `resolution` | query | yes | - | One of `1s`, `1m`, `5m`, `15m`, `30m`, `1h`, `4h`. Anything else returns `400 {"error":"invalid_resolution"}`. |
 | `minutes` | query | no | `60` | Look-back window. Clamped to `[1, 1440]` (24h is the longest history available). |
 
 ### Response Fields
@@ -3783,12 +3783,12 @@ The leftmost bar's start time is always boundary-aligned to the resolution — f
 | `resolution` | string | Echo of requested resolution |
 | `minutes` | integer | Effective window |
 | `count` | integer | Number of bars returned |
-| `dataStartUtc` | string \| null | Timestamp of the oldest 1-second bucket available (UTC), or `null` when no history exists. Use this to detect partial coverage when requesting `minutes=1440` — if `dataStartUtc > now - minutes*60`, the response covers a shorter window than requested. |
+| `dataStartUtc` | string \| null | Timestamp of the oldest 1-second bucket available (UTC), or `null` when no history exists. Use this to detect partial coverage when requesting `minutes=1440` - if `dataStartUtc > now - minutes*60`, the response covers a shorter window than requested. |
 | `bars[]` | array | Oldest-first bars |
 
-`bars[]` entries: `ts` (bar start, UTC), `closed` (bool — see below), `open`, `high`, `low`, `close`, `vwap`, `buyVolume`, `sellVolume`, `midVolume`, `netVolume`, `tradeCount`, `biggestTrade`.
+`bars[]` entries: `ts` (bar start, UTC), `closed` (bool - see below), `open`, `high`, `low`, `close`, `vwap`, `buyVolume`, `sellVolume`, `midVolume`, `netVolume`, `tradeCount`, `biggestTrade`.
 
-The `closed` flag is `true` once wall-clock time has advanced past `[ts, ts + resolution)` — i.e. the bar is final and won't accept further updates. The right-edge bar is typically `closed: false` (still accumulating); all preceding bars are `closed: true`. Chart libraries that distinguish in-progress from final bars (e.g. TradingView, Lightweight Charts) should use this flag directly rather than re-deriving it client-side, since client clock skew makes the derivation unreliable.
+The `closed` flag is `true` once wall-clock time has advanced past `[ts, ts + resolution)` - i.e. the bar is final and won't accept further updates. The right-edge bar is typically `closed: false` (still accumulating); all preceding bars are `closed: true`. Chart libraries that distinguish in-progress from final bars (e.g. TradingView, Lightweight Charts) should use this flag directly rather than re-deriving it client-side, since client clock skew makes the derivation unreliable.
 
 ### Example
 
@@ -3800,7 +3800,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 ### Notes
 
 - 1-second history can cover less than the requested window. `dataStartUtc` shows the effective coverage, so clients can tell a short history from a quiet symbol.
-- Seconds with zero trades are not emitted — gaps in the bar series reflect a quiet symbol, not data loss.
+- Seconds with zero trades are not emitted - gaps in the bar series reflect a quiet symbol, not data loss.
 - Use `/history` (returns 1-minute buckets newest-first) when you need long-term replay; `/bars` for live chart feeds.
 
 ---
@@ -3910,7 +3910,7 @@ Same response shape as `/v1/flow/options/outliers`.
 
 ## `GET /v1/maxpain/{symbol}`
 
-Returns max pain analysis for a symbol — the strike where total option holder payout is minimized. Includes pain curve, OI breakdown, dealer alignment overlay (gamma flip, call/put walls), expected move context, pin probability, and multi-expiry calendar.
+Returns max pain analysis for a symbol - the strike where total option holder payout is minimized. Includes pain curve, OI breakdown, dealer alignment overlay (gamma flip, call/put walls), expected move context, pin probability, and multi-expiry calendar.
 
 **Requires Basic plan or higher.**
 
@@ -3918,8 +3918,8 @@ Returns max pain analysis for a symbol — the strike where total option holder 
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `symbol` | path | yes | — | Underlying symbol |
-| `expiration` | query | no | — | Filter to a single expiry (`yyyy-MM-dd`). Omit for full-chain analysis with multi-expiry breakdown. |
+| `symbol` | path | yes | - | Underlying symbol |
+| `expiration` | query | no | - | Filter to a single expiry (`yyyy-MM-dd`). Omit for full-chain analysis with multi-expiry breakdown. |
 
 ### Example
 
@@ -3968,7 +3968,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
   ],
   "dealer_alignment": {
     "alignment": "converging",
-    "description": "Max pain (545) near gamma flip (546) between walls (538–555) — strong converging magnet.",
+    "description": "Max pain (545) near gamma flip (546) between walls (538–555) - strong converging magnet.",
     "gamma_flip": 546,
     "call_wall": 555,
     "put_wall": 538
@@ -3990,7 +3990,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | `max_pain_strike` | Strike where total option holder intrinsic value is minimized |
 | `distance.absolute` | Dollar distance from spot to max pain |
 | `distance.percent` | Percentage distance from spot to max pain |
-| `distance.direction` | `above`, `below`, or `at` — spot relative to max pain |
+| `distance.direction` | `above`, `below`, or `at` - spot relative to max pain |
 | `signal` | `bullish` (spot >= 5% below max pain), `bearish` (>= 5% above), `neutral` (within 5%) |
 | `put_call_oi_ratio` | Total put OI / total call OI. >1.0 = put-heavy chain |
 | `pain_curve` | Per-strike breakdown: call pain, put pain, total pain. Minimum `total_pain` matches `max_pain_strike`. |
@@ -4017,7 +4017,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 - Without `?expiration=`, the response uses the full options chain and includes `max_pain_by_expiration` for all available expiries
 - With `?expiration=`, the response is scoped to that single expiry and `max_pain_by_expiration` is `null`
-- The dealer alignment overlay reuses the same GEX calculations as `/v1/exposure/levels` — call wall, put wall, and gamma flip values should be consistent
+- The dealer alignment overlay reuses the same GEX calculations as `/v1/exposure/levels` - call wall, put wall, and gamma flip values should be consistent
 - `pin_probability` is most meaningful for near-term expirations; for LEAPs it will be low regardless of OI distribution
 - Pain curve values are in **USD notional** (intrinsic value × OI × 100 contract multiplier)
 
@@ -4025,7 +4025,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 ## `GET /v1/pricing/greeks`
 
-Compute full Black-Scholes-Merton greeks from provided inputs. Returns theoretical price plus first-order, second-order, and third-order greeks. Pure calculation — no market data required.
+Compute full Black-Scholes-Merton greeks from provided inputs. Returns theoretical price plus first-order, second-order, and third-order greeks. Pure calculation - no market data required.
 
 **Available on all plans (Free+).**
 
@@ -4033,10 +4033,10 @@ Compute full Black-Scholes-Merton greeks from provided inputs. Returns theoretic
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `spot` | query | yes | — | Underlying spot price |
-| `strike` | query | yes | — | Strike price |
-| `dte` | query | yes | — | Days to expiration |
-| `sigma` | query | yes | — | Implied volatility (annualized, e.g. `0.18` = 18%) |
+| `spot` | query | yes | - | Underlying spot price |
+| `strike` | query | yes | - | Strike price |
+| `dte` | query | yes | - | Days to expiration |
+| `sigma` | query | yes | - | Implied volatility (annualized, e.g. `0.18` = 18%) |
 | `type` | query | no | `call` | `call` or `put` |
 | `r` | query | no | `0.045` | Risk-free rate (annualized) |
 | `q` | query | no | `0.013` | Dividend yield (annualized) |
@@ -4092,26 +4092,26 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 | Section | Field | Description |
 |---------|-------|-------------|
-| `theoretical_price` | — | BSM theoretical option price |
+| `theoretical_price` | - | BSM theoretical option price |
 | **First-order** | | |
-| `first_order` | `delta` | ∂V/∂S — sensitivity to spot price |
-| `first_order` | `gamma` | ∂²V/∂S² — rate of change of delta |
-| `first_order` | `theta` | ∂V/∂t — daily time decay (per day) |
-| `first_order` | `vega` | ∂V/∂σ — sensitivity to 1% vol change |
-| `first_order` | `rho` | ∂V/∂r — sensitivity to interest rate |
+| `first_order` | `delta` | ∂V/∂S - sensitivity to spot price |
+| `first_order` | `gamma` | ∂²V/∂S² - rate of change of delta |
+| `first_order` | `theta` | ∂V/∂t - daily time decay (per day) |
+| `first_order` | `vega` | ∂V/∂σ - sensitivity to 1% vol change |
+| `first_order` | `rho` | ∂V/∂r - sensitivity to interest rate |
 | **Second-order** | | |
-| `second_order` | `vanna` | ∂²V/∂S∂σ — delta sensitivity to vol |
-| `second_order` | `charm` | ∂²V/∂S∂t — delta decay per day |
-| `second_order` | `vomma` | ∂²V/∂σ² — vega convexity (volga) |
-| `second_order` | `dual_delta` | ∂V/∂K — sensitivity to strike price |
+| `second_order` | `vanna` | ∂²V/∂S∂σ - delta sensitivity to vol |
+| `second_order` | `charm` | ∂²V/∂S∂t - delta decay per day |
+| `second_order` | `vomma` | ∂²V/∂σ² - vega convexity (volga) |
+| `second_order` | `dual_delta` | ∂V/∂K - sensitivity to strike price |
 | **Third-order** | | |
-| `third_order` | `speed` | ∂³V/∂S³ — gamma sensitivity to spot |
-| `third_order` | `zomma` | ∂³V/∂S²∂σ — gamma sensitivity to vol |
-| `third_order` | `color` | ∂³V/∂S²∂t — gamma decay per day |
-| `third_order` | `ultima` | ∂³V/∂σ³ — vomma sensitivity to vol |
+| `third_order` | `speed` | ∂³V/∂S³ - gamma sensitivity to spot |
+| `third_order` | `zomma` | ∂³V/∂S²∂σ - gamma sensitivity to vol |
+| `third_order` | `color` | ∂³V/∂S²∂t - gamma decay per day |
+| `third_order` | `ultima` | ∂³V/∂σ³ - vomma sensitivity to vol |
 | **Additional** | | |
-| `additional` | `lambda` | Delta × S / V — option leverage ratio (null if price ≤ 0) |
-| `additional` | `veta` | ∂²V/∂σ∂t — vega decay per day |
+| `additional` | `lambda` | Delta × S / V - option leverage ratio (null if price ≤ 0) |
+| `additional` | `veta` | ∂²V/∂σ∂t - vega decay per day |
 
 ### Errors
 
@@ -4131,10 +4131,10 @@ Compute implied volatility from a market price using Newton-Raphson root finding
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `spot` | query | yes | — | Underlying spot price |
-| `strike` | query | yes | — | Strike price |
-| `dte` | query | yes | — | Days to expiration |
-| `price` | query | yes | — | Market option price (mid) |
+| `spot` | query | yes | - | Underlying spot price |
+| `strike` | query | yes | - | Strike price |
+| `dte` | query | yes | - | Days to expiration |
+| `price` | query | yes | - | Market option price (mid) |
 | `type` | query | no | `call` | `call` or `put` |
 | `r` | query | no | `0.045` | Risk-free rate |
 | `q` | query | no | `0.013` | Dividend yield |
@@ -4170,7 +4170,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 ## `GET /v1/pricing/kelly`
 
-Compute Kelly criterion optimal position sizing for an option trade. Uses numerical integration over the full lognormal distribution of the underlying to maximize expected log-wealth growth — not the simplified gambling formula.
+Compute Kelly criterion optimal position sizing for an option trade. Uses numerical integration over the full lognormal distribution of the underlying to maximize expected log-wealth growth - not the simplified gambling formula.
 
 Unlike standard Kelly (designed for fixed-odds bets), this handles the asymmetric, bounded-loss payoff structure of options: max loss is capped at the premium paid, while upside can be unbounded.
 
@@ -4180,19 +4180,19 @@ Unlike standard Kelly (designed for fixed-odds bets), this handles the asymmetri
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `spot` | query | yes | — | Underlying spot price |
-| `strike` | query | yes | — | Strike price |
-| `dte` | query | yes | — | Days to expiration |
-| `sigma` | query | yes | — | Implied volatility (annualized) |
-| `premium` | query | yes | — | Option premium paid (per share) |
-| `mu` | query | yes | — | Expected annualized return of the underlying (your view, e.g. `0.12` = 12%). Range: -200% to +200%. |
+| `spot` | query | yes | - | Underlying spot price |
+| `strike` | query | yes | - | Strike price |
+| `dte` | query | yes | - | Days to expiration |
+| `sigma` | query | yes | - | Implied volatility (annualized) |
+| `premium` | query | yes | - | Option premium paid (per share) |
+| `mu` | query | yes | - | Expected annualized return of the underlying (your view, e.g. `0.12` = 12%). Range: -200% to +200%. |
 | `type` | query | no | `call` | `call` or `put` |
 | `r` | query | no | `0.045` | Risk-free rate |
 | `q` | query | no | `0.013` | Dividend yield |
 
 ### How `mu` works
 
-The key input is `mu` — your expected annual return for the underlying. This is what gives you an *edge* over the market price (which uses `r`):
+The key input is `mu` - your expected annual return for the underlying. This is what gives you an *edge* over the market price (which uses `r`):
 
 - `mu > r` → you're more bullish than the market → calls have positive edge
 - `mu < r` → you're more bearish → puts have positive edge
@@ -4243,19 +4243,19 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | Section | Field | Description |
 |---------|-------|-------------|
 | **Sizing** | | |
-| `sizing` | `kelly_fraction` | Full Kelly — optimal fraction of bankroll to risk (0–1) |
-| `sizing` | `half_kelly` | Half Kelly — recommended for practice (less volatile) |
-| `sizing` | `quarter_kelly` | Quarter Kelly — very conservative |
+| `sizing` | `kelly_fraction` | Full Kelly - optimal fraction of bankroll to risk (0–1) |
+| `sizing` | `half_kelly` | Half Kelly - recommended for practice (less volatile) |
+| `sizing` | `quarter_kelly` | Quarter Kelly - very conservative |
 | `sizing` | `kelly_pct` / `half_kelly_pct` | Same as above, in percent |
 | **Analysis** | | |
 | `analysis` | `expected_roi` | Expected return on investment (payoff/premium − 1) |
-| `analysis` | `probability_of_profit` | P(option profit at expiry) — real-world measure using `mu` |
-| `analysis` | `probability_itm` | P(option in-the-money at expiry) — real-world measure |
+| `analysis` | `probability_of_profit` | P(option profit at expiry) - real-world measure using `mu` |
+| `analysis` | `probability_itm` | P(option in-the-money at expiry) - real-world measure |
 | `analysis` | `max_loss` | Maximum loss per share (= premium paid) |
 | `analysis` | `breakeven` | Underlying price needed at expiry to break even |
 | `analysis` | `expected_growth_rate` | Expected log-growth rate of bankroll at Kelly fraction |
 | **Recommendation** | | |
-| `recommendation` | — | Human-readable sizing recommendation |
+| `recommendation` | - | Human-readable sizing recommendation |
 
 ### Negative Expected Value
 
@@ -4264,7 +4264,7 @@ If the option has negative expected value (your view doesn't justify the premium
 ```json
 {
   "sizing": { "kelly_fraction": 0, "half_kelly": 0, "quarter_kelly": 0 },
-  "recommendation": "Negative expected value — Kelly recommends no position."
+  "recommendation": "Negative expected value - Kelly recommends no position."
 }
 ```
 
@@ -4278,8 +4278,8 @@ If the option has negative expected value (your view doesn't justify the premium
 ### Notes
 
 - All probabilities use the **real-world measure** (with `mu`), not the risk-neutral measure (with `r`). This is what you actually expect to happen, not what's priced in.
-- Kelly fraction is bounded to [0, 1] — it will never recommend shorting or leveraging beyond 100%.
-- **Half-Kelly is strongly recommended** in practice — full Kelly is mathematically optimal but very aggressive and assumes perfect parameter estimation.
+- Kelly fraction is bounded to [0, 1] - it will never recommend shorting or leveraging beyond 100%.
+- **Half-Kelly is strongly recommended** in practice - full Kelly is mathematically optimal but very aggressive and assumes perfect parameter estimation.
 - The numerical integration uses 2000 steps over ±6σ of the lognormal distribution, giving high accuracy for typical parameters.
 
 ---
@@ -4489,7 +4489,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" https://lab.flashalpha.com/v1/volatility/TSLA
 | Section | Field | Description |
 |---------|-------|-------------|
 | `realized_vol` | `rv_5d` through `rv_60d` | Annualized realized vol (%) for 5, 10, 20, 30, 60 day windows. Log-returns, sample std dev, ×√252. |
-| `atm_iv` | — | At-the-money implied volatility (%) from nearest SVI slice |
+| `atm_iv` | - | At-the-money implied volatility (%) from nearest SVI slice |
 | `iv_rv_spreads` | `vrp_Nd` | IV minus RV spread per window. Positive = IV rich. |
 | `iv_rv_spreads` | `assessment` | VRP regime: `very_high_premium`, `healthy_premium`, `moderate_premium`, `thin_premium`, `negative_spread`, `danger_zone` |
 | `skew_profiles[]` | `put_10d_iv`, `put_25d_iv`, `atm_iv`, `call_25d_iv`, `call_10d_iv` | Full delta-based skew from SVI per expiry |
@@ -4629,14 +4629,14 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | **SVI Parameters** | | Raw SVI (Stochastic Volatility Inspired) fit parameters per expiry slice |
 | `svi_parameters[]` | `a`, `b`, `rho`, `m`, `sigma` | SVI raw parameterization: w(k) = a + b(ρ(k−m) + √((k−m)² + σ²)) |
 | `svi_parameters[]` | `forward` | Implied forward price from put-call parity |
-| `svi_parameters[]` | `atm_total_variance` | w(0) — total variance at-the-money |
+| `svi_parameters[]` | `atm_total_variance` | w(0) - total variance at-the-money |
 | `svi_parameters[]` | `atm_iv` | ATM implied vol (%) derived from total variance |
 | **Forward Prices** | | Implied forward prices per expiry with cost-of-carry basis |
 | `forward_prices[]` | `basis_pct` | (Forward − Spot) / Spot × 100 |
 | **Total Variance Surface** | | 2D grid of total variance w(k,T) and implied vol across moneyness and expiries |
 | `total_variance_surface` | `moneyness` | Log-moneyness grid: −0.5 to +0.5 in 0.025 steps (41 points) |
 | `total_variance_surface` | `tenors` | Time to expiry in years for each expiry |
-| `total_variance_surface` | `total_variance` | w(k,T) values — rows are expiries, columns are moneyness |
+| `total_variance_surface` | `total_variance` | w(k,T) values - rows are expiries, columns are moneyness |
 | `total_variance_surface` | `implied_vol` | IV (%) derived from total variance: σ = √(w/T) × 100 |
 | **Arbitrage Flags** | | Detected no-arbitrage violations in the fitted surface |
 | `arbitrage_flags[]` | `type` | `butterfly` (d²w/dk² < 0) or `calendar` (w decreasing in T) |
@@ -4644,12 +4644,12 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | **Variance Swap** | | Fair variance swap values per expiry via numerical SVI integration |
 | `variance_swap_fair_values[]` | `fair_variance` | Integrated fair variance over [−15%, +15%] moneyness |
 | `variance_swap_fair_values[]` | `fair_vol` | √(fair_variance / T) × 100 |
-| `variance_swap_fair_values[]` | `convexity_adjustment` | fair_vol − atm_iv — positive = convexity premium from wings |
+| `variance_swap_fair_values[]` | `convexity_adjustment` | fair_vol − atm_iv - positive = convexity premium from wings |
 | **Greeks Surfaces** | | 2D grids of higher-order greeks across strikes (±15% of spot) and expiries |
-| `greeks_surfaces.vanna` | | ∂²V/∂S∂σ — delta sensitivity to vol changes |
-| `greeks_surfaces.charm` | | ∂²V/∂S∂t — delta decay over time (call options) |
-| `greeks_surfaces.volga` | | ∂²V/∂σ² — vega convexity |
-| `greeks_surfaces.speed` | | ∂³V/∂S³ — gamma sensitivity to spot |
+| `greeks_surfaces.vanna` | | ∂²V/∂S∂σ - delta sensitivity to vol changes |
+| `greeks_surfaces.charm` | | ∂²V/∂S∂t - delta decay over time (call options) |
+| `greeks_surfaces.volga` | | ∂²V/∂σ² - vega convexity |
+| `greeks_surfaces.speed` | | ∂³V/∂S³ - gamma sensitivity to spot |
 
 ### Errors
 
@@ -4660,7 +4660,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 ### Notes
 
-- SVI fitting uses the raw parameterization of Gatheral (2004). Fits are filtered — slices with poor ATM IV or too few data points are rejected.
+- SVI fitting uses the raw parameterization of Gatheral (2004). Fits are filtered - slices with poor ATM IV or too few data points are rejected.
 - Arbitrage detection uses a tolerance of 0.01 for butterfly and 0.001 for calendar to filter numerical noise.
 - Greeks surfaces are computed via BSM formulas from stored BSM IV per contract (not from SVI). Strike range is ±15% of spot.
 - Variance swap fair value uses trapezoidal integration over ±15% moneyness range (500 steps). Wing extrapolation beyond this range is excluded to avoid SVI noise.
@@ -4692,7 +4692,7 @@ Full Volatility Risk Premium dashboard. Combines live IV/RV/GEX data with histor
 | `vrp.percentile` | `number?` | Percentile rank of current VRP (0-100, null if insufficient history) |
 | **Variance Premium** | | |
 | `variance_risk_premium` | `number` | VRP in variance space (IV^2 - RV^2), per Carr & Wu (2009) |
-| `convexity_premium` | `number` | Fair vol (OI-weighted) minus ATM IV — positive = wings are rich |
+| `convexity_premium` | `number` | Fair vol (OI-weighted) minus ATM IV - positive = wings are rich |
 | `fair_vol` | `number` | OI-weighted average IV across ±20% moneyness |
 | **Directional VRP** | | |
 | `directional.put_wing_iv_25d` | `number` | 25-delta put IV (%) |
@@ -4819,7 +4819,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" https://lab.flashalpha.com/v1/account
 
 ## `GET /health`
 
-Returns system health status. **Public endpoint — no authentication required. Not rate limited.**
+Returns system health status. **Public endpoint - no authentication required. Not rate limited.**
 
 ### Example
 
@@ -4839,7 +4839,7 @@ curl https://lab.flashalpha.com/health
 
 ## Strategy Signals
 
-The strategy-signal endpoints are decision-support tools: they read the same chain, exposure, and flow primitives that power the rest of the API and fold them into a single, uniform decision envelope. Each endpoint scores one trading idea (flow imbalance, pin risk, dealer gamma regime, vol carry, yield, surface/skew/term/tail richness) on a 0–100 scale, classifies a regime, and — where the strategy expresses a trade — returns ranked structure candidates with legs, credit/debit, and breakevens.
+The strategy-signal endpoints are decision-support tools: they read the same chain, exposure, and flow primitives that power the rest of the API and fold them into a single, uniform decision envelope. Each endpoint scores one trading idea (flow imbalance, pin risk, dealer gamma regime, vol carry, yield, surface/skew/term/tail richness) on a 0–100 scale, classifies a regime, and - where the strategy expresses a trade - returns ranked structure candidates with legs, credit/debit, and breakevens.
 
 Every endpoint in this group returns the **same** `StrategyDecisionResponse` shape regardless of strategy, so a client can deserialize and rank results from any of them without strategy-specific handling. The fields `metrics` and `regime` are the only parts that vary per strategy: `metrics` is an open string-keyed bag of strategy-specific numbers, and `regime` is a short label drawn from a strategy-specific vocabulary. Both are documented per endpoint below.
 
@@ -4922,7 +4922,7 @@ Scores directional options-flow imbalance (call vs put volume) from the live cha
 
 | Name | In | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `symbol` | path | yes | — | Underlying symbol (e.g. `SPY`). |
+| `symbol` | path | yes | - | Underlying symbol (e.g. `SPY`). |
 | `expiry` | query | no | full chain (all upcoming expiries) | `yyyy-MM-dd`. Restricts the analysis to a single expiry. |
 
 ### Example
@@ -5003,7 +5003,7 @@ Scores OPEX pin risk for a single expiry from max-pain, OI concentration, and de
 
 | Name | In | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `symbol` | path | yes | — | Underlying symbol. |
+| `symbol` | path | yes | - | Underlying symbol. |
 | `expiry` | query | no | nearest upcoming expiry | `yyyy-MM-dd`. The expiry to analyse. |
 | `minOpenInterest` | query | no | `250` | Minimum OI a leg must have to be selected. |
 | `wingWidth` | query | no | `5.0` | Iron-fly wing width, in strike points. |
@@ -5041,7 +5041,7 @@ Same-day (0DTE) range-compression read: combines pin/positioning with intraday t
 
 | Name | In | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `symbol` | path | yes | — | Underlying symbol. |
+| `symbol` | path | yes | - | Underlying symbol. |
 | `expiry` | query | no | today (same-day expiry) | `yyyy-MM-dd`. Overrides the same-day default. |
 | `minOpenInterest` | query | no | `500` | Minimum OI a leg must have to be selected. |
 | `wingWidth` | query | no | `5.0` | Iron-fly wing width, in strike points. |
@@ -5079,7 +5079,7 @@ Classifies the dealer gamma regime (positive-gamma compression vs negative-gamma
 
 | Name | In | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `symbol` | path | yes | — | Underlying symbol. |
+| `symbol` | path | yes | - | Underlying symbol. |
 | `expiry` | query | no | all upcoming expiries | `yyyy-MM-dd`. Restricts exposure aggregation to a single expiry. |
 
 ### Example
@@ -5115,7 +5115,7 @@ Volatility risk-premium carry: scores implied vol richness against realized vol 
 
 | Name | In | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `symbol` | path | yes | — | Underlying symbol. |
+| `symbol` | path | yes | - | Underlying symbol. |
 | `expiry` | query | no | nearest upcoming expiry | `yyyy-MM-dd`. Target expiry for structure selection and context. |
 | `minOpenInterest` | query | no | `250` | Minimum OI a leg must have to be selected. |
 | `targetShortDelta` | query | no | `0.25` | Target delta for the short leg. |
@@ -5155,7 +5155,7 @@ Income overlay selection: finds the best covered call or cash-secured put on the
 
 | Name | In | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `symbol` | path | yes | — | Underlying symbol. |
+| `symbol` | path | yes | - | Underlying symbol. |
 | `expiry` | query | no | nearest upcoming expiry | `yyyy-MM-dd`. Restricts selection to a single expiry. |
 | `targetDelta` | query | no | `0.25` | Target delta for the short option. |
 | `minOpenInterest` | query | no | `250` | Minimum OI a candidate must have. |
@@ -5196,7 +5196,7 @@ Compares observed IVs against the calibrated SVI fit for an expiry to find rich/
 
 | Name | In | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `symbol` | path | yes | — | Underlying symbol. |
+| `symbol` | path | yes | - | Underlying symbol. |
 | `expiry` | query | no | nearest fitted SVI slice | `yyyy-MM-dd`. The expiry slice to analyse. |
 
 ### Example
@@ -5232,7 +5232,7 @@ Pure-signal read of 25-delta skew (put vs call wing richness and the risk revers
 
 | Name | In | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `symbol` | path | yes | — | Underlying symbol. |
+| `symbol` | path | yes | - | Underlying symbol. |
 | `expiry` | query | no | nearest upcoming expiry | `yyyy-MM-dd`. The expiry to read. |
 
 ### Example
@@ -5268,7 +5268,7 @@ Pure-signal read of the ATM implied-vol term structure across all upcoming expir
 
 | Name | In | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `symbol` | path | yes | — | Underlying symbol. This endpoint takes no tuning parameters. |
+| `symbol` | path | yes | - | Underlying symbol. This endpoint takes no tuning parameters. |
 
 ### Example
 
@@ -5302,7 +5302,7 @@ Pure-signal read of downside-tail pricing for one expiry: 10-delta put IV vs ATM
 
 | Name | In | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `symbol` | path | yes | — | Underlying symbol. |
+| `symbol` | path | yes | - | Underlying symbol. |
 | `expiry` | query | no | nearest upcoming expiry | `yyyy-MM-dd`. The expiry to read. |
 
 ### Example
@@ -5451,8 +5451,8 @@ Upcoming earnings calendar over a forward window, optionally filtered to specifi
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
 | `days` | query | no | `14` | Forward window in days. Clamped to `1`–`90`. |
-| `symbols` | query | no | — | Comma-separated list of symbols to filter to (case-insensitive, e.g. `AAPL,MSFT`). Omit for the full calendar. |
-| `importance` | query | no | — | Minimum importance rating; only events with `importance >=` this value are returned. |
+| `symbols` | query | no | - | Comma-separated list of symbols to filter to (case-insensitive, e.g. `AAPL,MSFT`). Omit for the full calendar. |
+| `importance` | query | no | - | Minimum importance rating; only events with `importance >=` this value are returned. |
 
 ### Example
 
@@ -5488,7 +5488,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 
 | Field | Description |
 |-------|-------------|
-| `events[].timing` | Session of the report — typically `bmo` (before market open) or `amc` (after market close); may be null/unknown. |
+| `events[].timing` | Session of the report - typically `bmo` (before market open) or `amc` (after market close); may be null/unknown. |
 | `events[].is_confirmed` | Whether the date is confirmed (vs. estimated) by the provider. |
 | `events[].importance` | Provider importance rating (higher = more market-moving); nullable. |
 | `events[].eps_estimate` | Consensus EPS estimate; nullable. |
@@ -5501,7 +5501,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 |--------|------|
 | `400` | Invalid query parameter. |
 | `403` | Caller is below the Growth tier. |
-| `404` | `no_data` — no upcoming earnings in the requested window. |
+| `404` | `no_data` - no upcoming earnings in the requested window. |
 
 ---
 
@@ -5515,7 +5515,7 @@ Live earnings-implied move decomposition for the next event, splitting the front
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `symbol` | path | yes | — | Underlying symbol (case-insensitive). |
+| `symbol` | path | yes | - | Underlying symbol (case-insensitive). |
 
 ### Example
 
@@ -5557,14 +5557,14 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | `expected_move.baseline_drift_pct` | Portion of the move (%) attributed to ordinary baseline diffusion. |
 | `expected_move.earnings_iv` | ATM IV (%) of the pre-event (front) expiry. |
 | `expected_move.term_iv_post_event` | ATM IV (%) of the first post-event expiry. |
-| `expected_move.term_kink_pct` | Term-structure kink (%) across the event — elevation of front vs. post-event IV. |
+| `expected_move.term_kink_pct` | Term-structure kink (%) across the event - elevation of front vs. post-event IV. |
 
 ### Errors
 
 | Status | When |
 |--------|------|
 | `403` | Caller is below the Growth tier. |
-| `404` | `no_data` — no upcoming earnings for the symbol; or `symbol_not_found` — no live market data for the symbol. |
+| `404` | `no_data` - no upcoming earnings for the symbol; or `symbol_not_found` - no live market data for the symbol. |
 
 ---
 
@@ -5578,7 +5578,7 @@ Past earnings events for the symbol with EPS/revenue actuals and surprises, impl
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `symbol` | path | yes | — | Underlying symbol (case-insensitive). |
+| `symbol` | path | yes | - | Underlying symbol (case-insensitive). |
 | `limit` | query | no | `12` | Number of most-recent reported events to return. Clamped to `1`–`40`. |
 
 ### Example
@@ -5633,7 +5633,7 @@ Only events with an actual EPS result are returned (i.e., already-reported event
 |--------|------|
 | `400` | Invalid `limit`. |
 | `403` | Caller is below the Growth tier. |
-| `404` | `no_data` — no reported earnings history for the symbol. |
+| `404` | `no_data` - no reported earnings history for the symbol. |
 
 ---
 
@@ -5647,7 +5647,7 @@ Expected IV crush for the next event plus the symbol's historical IV-crush distr
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `symbol` | path | yes | — | Underlying symbol (case-insensitive). |
+| `symbol` | path | yes | - | Underlying symbol (case-insensitive). |
 
 ### Example
 
@@ -5696,7 +5696,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | Status | When |
 |--------|------|
 | `403` | Caller is below the Growth tier. |
-| `404` | `no_data` — no upcoming event and no IV-crush history for the symbol. |
+| `404` | `no_data` - no upcoming event and no IV-crush history for the symbol. |
 
 ---
 
@@ -5710,7 +5710,7 @@ Earnings volatility-risk-premium: the live event-implied move vs. the symbol's r
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `symbol` | path | yes | — | Underlying symbol (case-insensitive). |
+| `symbol` | path | yes | - | Underlying symbol (case-insensitive). |
 
 ### Example
 
@@ -5752,10 +5752,10 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 |-------|-------------|
 | `earnings_vrp.implied_move_pct` | Live earnings-implied move (%); falls back to the stored implied move if the term structure can't be decomposed. |
 | `earnings_vrp.realized_median` / `realized_mean` | Median / mean of historical absolute actual moves (%). |
-| `earnings_vrp.premium_ratio` | `implied_move / realized_median` — >1 means options are pricing more than history realized. **Null** when the implied move isn't priced yet (`assessment: implied_unavailable`) or there's no realized history (`insufficient_data`) — never `0`. |
+| `earnings_vrp.premium_ratio` | `implied_move / realized_median` - >1 means options are pricing more than history realized. **Null** when the implied move isn't priced yet (`assessment: implied_unavailable`) or there's no realized history (`insufficient_data`) - never `0`. |
 | `earnings_vrp.z_score` | Implied move vs. realized distribution (z); null when fewer than 5 historical moves. |
 | `earnings_vrp.percentile` | Percentile of the implied move within historical realized moves; null when fewer than 5 events. |
-| `earnings_vrp.assessment` | Richness classification: `rich`, `slightly_rich`, `fair`, `slightly_cheap`, `cheap`, `insufficient_data` (no realized history), or `implied_unavailable` (the event-implied move can't be priced/derived yet — e.g. weeks before the report the front expiry carries no earnings premium — so richness is unassessable and `premium_ratio` is null). |
+| `earnings_vrp.assessment` | Richness classification: `rich`, `slightly_rich`, `fair`, `slightly_cheap`, `cheap`, `insufficient_data` (no realized history), or `implied_unavailable` (the event-implied move can't be priced/derived yet - e.g. weeks before the report the front expiry carries no earnings premium - so richness is unassessable and `premium_ratio` is null). |
 | `earnings_vrp.directional_bias` | `downside_overpriced` / `upside_overpriced` when one side's historical moves dominate; otherwise null. |
 | `surprise_reaction.beat_avg_move_pct` | Avg actual move (%) following EPS beats (surprise > 1%); nullable. |
 | `surprise_reaction.miss_avg_move_pct` | Avg actual move (%) following EPS misses (surprise < −1%); nullable. |
@@ -5766,7 +5766,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | Status | When |
 |--------|------|
 | `403` | Caller is below the Alpha tier. |
-| `404` | `no_data` — no upcoming earnings for the symbol; or `symbol_not_found` — no live market data. |
+| `404` | `no_data` - no upcoming earnings for the symbol; or `symbol_not_found` - no live market data. |
 
 ---
 
@@ -5780,7 +5780,7 @@ Dealer exposure analysis scoped to the earnings event: gamma flip / call & put w
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `symbol` | path | yes | — | Underlying symbol (case-insensitive). |
+| `symbol` | path | yes | - | Underlying symbol (case-insensitive). |
 
 ### Example
 
@@ -5827,7 +5827,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | `levels.highest_oi_strike` | Strike with the most open interest (event-week scope); nullable. |
 | `gex_by_dte_bucket[]` | Net GEX and contract count for the `pre_event`, `event_week`, and `post_event` expiry buckets (buckets with no contracts are omitted). |
 | `top_strikes[]` | Up to 5 strikes ranked by absolute net GEX, with per-strike call/put OI. |
-| `charm_acceleration` | Ratio of event-expiry CHEX to full-chain CHEX — how concentrated charm flow is into the event; null when not computable. |
+| `charm_acceleration` | Ratio of event-expiry CHEX to full-chain CHEX - how concentrated charm flow is into the event; null when not computable. |
 | `regime` | `positive_gamma` when spot ≥ gamma flip, `negative_gamma` when below, `undetermined` when no flip found. |
 
 ### Errors
@@ -5835,7 +5835,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | Status | When |
 |--------|------|
 | `403` | Caller is below the Alpha tier. |
-| `404` | `no_data` — no upcoming earnings for the symbol; or `symbol_not_found` — no live market data. |
+| `404` | `no_data` - no upcoming earnings for the symbol; or `symbol_not_found` - no live market data. |
 
 ---
 
@@ -5849,7 +5849,7 @@ Strategy-suitability scores (0–100) for the upcoming event across common earni
 
 | Name | In | Required | Default | Description |
 |------|----|----------|---------|-------------|
-| `symbol` | path | yes | — | Underlying symbol (case-insensitive). |
+| `symbol` | path | yes | - | Underlying symbol (case-insensitive). |
 
 ### Example
 
@@ -5900,7 +5900,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | Status | When |
 |--------|------|
 | `403` | Caller is below the Alpha tier. |
-| `404` | `no_data` — no upcoming earnings for the symbol; or `symbol_not_found` — no live market data. |
+| `404` | `no_data` - no upcoming earnings for the symbol; or `symbol_not_found` - no live market data. |
 
 ---
 
@@ -5917,7 +5917,7 @@ Cross-sectional screener over upcoming earnings in a forward window, ranked by V
 | `sort` | query | no | `vrp_richest` | Ranking: `vrp_richest` (highest premium ratio), `cheapest_move` (lowest implied move), `highest_crush` (highest median IV crush), or `importance`. Unrecognized values fall back to `vrp_richest`. |
 | `limit` | query | no | `20` | Max rows returned. Clamped to `1`–`300`. |
 | `days` | query | no | `14` | Forward window in days. Clamped to `1`–`60`. |
-| `min_importance` | query | no | — | Only include events with `importance >=` this value. |
+| `min_importance` | query | no | - | Only include events with `importance >=` this value. |
 
 ### Example
 
@@ -5958,7 +5958,7 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 | `events[].expected_crush_pct` | Forward-looking IV crush (%) from the current term structure: how far the earnings-loaded front IV sits above the settled neighbour. Derived from the same live SVI legs as the implied move, so it is populated wherever `implied_move_pct` is. |
 | `events[].assessment` | VRP richness classification (`rich`, `slightly_rich`, `fair`, `slightly_cheap`, `cheap`, `insufficient_data`, or `implied_unavailable`); null when no history. |
 
-> **Screener coverage caveat:** unlike `/earnings/vrp`, the screener does **not** compute the implied move live from the term structure — it reads the *stored* `implied_move_pct`, which is only populated for a subset of events. When it's absent, `premium_ratio` / `assessment` are null even for large, well-covered names, and the `vrp_richest` / `cheapest_move` sorts degrade to date order. For a reliable per-symbol richness read use `GET /v1/earnings/vrp/{symbol}`.
+> **Screener coverage caveat:** unlike `/earnings/vrp`, the screener does **not** compute the implied move live from the term structure - it reads the *stored* `implied_move_pct`, which is only populated for a subset of events. When it's absent, `premium_ratio` / `assessment` are null even for large, well-covered names, and the `vrp_richest` / `cheapest_move` sorts degrade to date order. For a reliable per-symbol richness read use `GET /v1/earnings/vrp/{symbol}`.
 | `count` | Total matched events before `limit` is applied (the `events` array is capped at `limit`). |
 
 ### Errors
@@ -5967,13 +5967,13 @@ curl -H "X-Api-Key: YOUR_API_KEY" \
 |--------|------|
 | `400` | Invalid query parameter. |
 | `403` | Caller is below the Alpha tier. |
-| `404` | `no_data` — no upcoming earnings in the requested window. |
+| `404` | `no_data` - no upcoming earnings in the requested window. |
 
 ---
 
 ## Structures
 
-Pure-math multi-leg structure utilities — at-expiry P&L diagrams, breakevens, and aggregate position Greeks. Every result here is a deterministic function of the legs you supply: there is **no market-data lookup**, no symbol resolution, and no live IV. Pass the legs, premiums, and (for Greeks) the spot/IV you want priced against, and the response is computed analytically.
+Pure-math multi-leg structure utilities - at-expiry P&L diagrams, breakevens, and aggregate position Greeks. Every result here is a deterministic function of the legs you supply: there is **no market-data lookup**, no symbol resolution, and no live IV. Pass the legs, premiums, and (for Greeks) the spot/IV you want priced against, and the response is computed analytically.
 
 ---
 
@@ -5999,11 +5999,11 @@ At-expiry profit-and-loss curve, breakevens, and max profit/loss for an arbitrar
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `legs` | array | yes | — | One or more legs. Must be non-empty. |
+| `legs` | array | yes | - | One or more legs. Must be non-empty. |
 | `legs[].action` | string | yes | `"buy"` | `buy` (alias `long`) or `sell` (alias `short`). |
 | `legs[].type` | string | yes | `"call"` | `call` (alias `c`) or `put` (alias `p`). |
-| `legs[].strike` | number | yes | — | Strike price. Must be `> 0`. |
-| `legs[].premium` | number | yes | — | Per-contract premium paid/received. Must be `>= 0`. |
+| `legs[].strike` | number | yes | - | Strike price. Must be `> 0`. |
+| `legs[].premium` | number | yes | - | Per-contract premium paid/received. Must be `>= 0`. |
 | `legs[].quantity` | integer | no | `1` | Number of contracts. Must be `> 0`. |
 | `minUnderlying` | number | no | derived | Lower bound of the underlying-price curve. If omitted (or not strictly below `maxUnderlying`), the range is derived from the leg strikes ±30%. |
 | `maxUnderlying` | number | no | derived | Upper bound of the curve. See `minUnderlying`. |
@@ -6088,14 +6088,14 @@ Aggregate Black-Scholes Greeks across a multi-leg position. Each leg carries its
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `legs` | array | yes | — | One or more legs. Must be non-empty. |
+| `legs` | array | yes | - | One or more legs. Must be non-empty. |
 | `legs[].action` | string | yes | `"buy"` | `buy` (alias `long`) or `sell` (alias `short`). |
 | `legs[].type` | string | yes | `"call"` | `call` (alias `c`) or `put` (alias `p`). |
-| `legs[].strike` | number | yes | — | Strike price. Must be `> 0`. |
-| `legs[].expiry` | string | yes | — | Leg expiry, `YYYY-MM-DD`. |
-| `legs[].impliedVol` | number | yes | — | Implied volatility as a decimal (e.g. `0.28`). Must be `> 0`. |
+| `legs[].strike` | number | yes | - | Strike price. Must be `> 0`. |
+| `legs[].expiry` | string | yes | - | Leg expiry, `YYYY-MM-DD`. |
+| `legs[].impliedVol` | number | yes | - | Implied volatility as a decimal (e.g. `0.28`). Must be `> 0`. |
 | `legs[].quantity` | integer | no | `1` | Number of contracts. Must be `> 0`. |
-| `spot` | number | yes | — | Underlying spot price priced against. Must be `> 0`. |
+| `spot` | number | yes | - | Underlying spot price priced against. Must be `> 0`. |
 | `today` | string | no | today (UTC) | Valuation date, `YYYY-MM-DD`. |
 | `rate` | number | no | `0.045` | Risk-free rate (decimal). |
 | `dividendYield` | number | no | `0.013` | Continuous dividend yield (decimal). |
@@ -6165,7 +6165,7 @@ curl -X POST "https://lab.flashalpha.com/v1/structures/greeks" \
 
 ## `GET /v1/surface/svi/{symbol}`
 
-Live SVI-fitted volatility surface for a symbol — the calibrated `(a, b, ρ, m, σ)` parameters per expiry slice, with ATM total variance and ATM IV. A lightweight subset of the full advanced-volatility payload for clients that reconstruct the surface themselves.
+Live SVI-fitted volatility surface for a symbol - the calibrated `(a, b, ρ, m, σ)` parameters per expiry slice, with ATM total variance and ATM IV. A lightweight subset of the full advanced-volatility payload for clients that reconstruct the surface themselves.
 
 **Requires Alpha plan or higher.** Lower tiers receive `403 tier_restricted`.
 
@@ -6173,7 +6173,7 @@ Live SVI-fitted volatility surface for a symbol — the calibrated `(a, b, ρ, m
 
 | Name | In | Required | Default | Description |
 |---|---|---|---|---|
-| `symbol` | path | yes | — | Underlying ticker (case-insensitive; normalized to uppercase). |
+| `symbol` | path | yes | - | Underlying ticker (case-insensitive; normalized to uppercase). |
 
 ### Example
 
@@ -6240,7 +6240,7 @@ Straddle-implied expected move per expiry, derived from ATM implied volatility. 
 
 | Name | In | Required | Default | Description |
 |---|---|---|---|---|
-| `symbol` | path | yes | — | Underlying ticker (case-insensitive; normalized to uppercase). |
+| `symbol` | path | yes | - | Underlying ticker (case-insensitive; normalized to uppercase). |
 | `expiry` | query | no | all expiries | Restrict the result to a single expiry, `YYYY-MM-DD`. Omit to receive every upcoming expiry. |
 
 ### Example
@@ -6285,7 +6285,7 @@ The top-level keys are snake_case (`underlying_price`, `as_of`, `expected_moves`
 
 ## Screener
 
-Cross-sectional screening over the live screener universe. `POST /v1/screener` runs a structured query — preset/custom universe, a recursive filter tree, computed-formula fields, multi-key sort, field projection, and pagination — and returns the matching rows. `GET /v1/screener/fields` lists the queryable field names and types. A deeper guide to the filter grammar and field taxonomy lives in [screener.md](https://lab.flashalpha.com/llms/screener.md).
+Cross-sectional screening over the live screener universe. `POST /v1/screener` runs a structured query - preset/custom universe, a recursive filter tree, computed-formula fields, multi-key sort, field projection, and pagination - and returns the matching rows. `GET /v1/screener/fields` lists the queryable field names and types. A deeper guide to the filter grammar and field taxonomy lives in [screener.md](https://lab.flashalpha.com/llms/screener.md).
 
 ---
 

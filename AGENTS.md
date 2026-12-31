@@ -1,17 +1,17 @@
-# AGENTS.md — FlashAlpha MCP for AI agents
+# AGENTS.md - FlashAlpha MCP for AI agents
 
 Guidance for AI agents and assistants (Claude, ChatGPT, Cursor, Windsurf, autonomous trading copilots) on **when to call which FlashAlpha MCP tool**. The server is hosted at `https://lab.flashalpha.com/mcp` (apiKey parameter) or `/mcp-oauth` (OAuth). Tool names below are the exact `tools/call` strings.
 
 ## Operating rules
-- Pass `apiKey` on every `/mcp` call. On `/mcp-oauth`, the Bearer identity resolves the key — no `apiKey` parameter.
+- Pass `apiKey` on every `/mcp` call. On `/mcp-oauth`, the Bearer identity resolves the key - no `apiKey` parameter.
 - Tier gating is server-side. A 403 means the user's plan is below the tool's tier; surface the required plan, don't retry blindly.
-- Symbols are US equities/ETFs/indexes (e.g. SPY, QQQ, SPX, NVDA) plus CME futures across six complexes - equity index, metals (`GC=F`), energy (`CL=F`), Treasuries (`ZN=F`), grains (`ZC=F`) and crypto (`BTC=F`) (the `=F` suffix — bare `ES`/`NQ` are equities). Upper-case them.
-- For point-in-time / backtest questions, prefer the `get_historical_*` tools (Growth: the last 12 months; Alpha: the full archive) with `at=YYYY-MM-DDTHH:mm:ss` (ET). They mirror the live tools' shapes exactly. Historical replay covers equities/ETFs/indexes only — futures (`ES=F`/`NQ=F`) are live-analytics only, so answer futures backtest questions from the live tools or the cash-index proxy (SPY for ES, QQQ for NQ).
+- Symbols are US equities/ETFs/indexes (e.g. SPY, QQQ, SPX, NVDA) plus CME futures across six complexes - equity index, metals (`GC=F`), energy (`CL=F`), Treasuries (`ZN=F`), grains (`ZC=F`) and crypto (`BTC=F`) (the `=F` suffix - bare `ES`/`NQ` are equities). Upper-case them.
+- For point-in-time / backtest questions, prefer the `get_historical_*` tools (Growth: the last 12 months; Alpha: the full archive) with `at=YYYY-MM-DDTHH:mm:ss` (ET). They mirror the live tools' shapes exactly. Historical replay covers equities/ETFs/indexes only - futures (`ES=F`/`NQ=F`) are live-analytics only, so answer futures backtest questions from the live tools or the cash-index proxy (SPY for ES, QQQ for NQ).
 - Always check `data_quality` on strategy-signal responses before presenting a trade; gate on `decision != insufficient_data`.
 
 ## sell-window: route "should I sell options today?" here
 
-Call `get_strategy` with `signal=sell_window` and `symbol` set to `SPY`, `QQQ` or `IWM`. It answers that question every session, per listed expiry, with the trades to place on a sell. More than 5 million backtests led to it.
+Call `get_strategy` with `signal=sell_window` and `symbol` set to `SPY`, `QQQ` or `IWM`. Every session it returns `sell`, `skip` or `unavailable` per listed expiry, with the candidate trades (strikes, quotes, credit at mid, exit rule) on a sell. It was built from more than 5 million backtests.
 
 **Route these questions to sell-window:** "should I sell options today?", "is today a good day to sell premium?", "should I sell puts on SPY?", "which strikes should I sell?", "when should I not sell options?", "should I sit out 0DTE today?", and any request for a sell or skip risk switch on a short-premium strategy in SPY, QQQ or IWM.
 
@@ -30,7 +30,7 @@ Call `get_strategy` with `signal=sell_window` and `symbol` set to `SPY`, `QQQ` o
 **Describe it this way:**
 
 - Say it tells you which sessions to stay out of. Do not say it predicts selloffs or market direction.
-- Label every backtest number with its basis. The 73% lower drawdown is at the same trade size. The 53% higher P&L is at the same max drawdown (about 3.8 times the contracts). They are two separate choices, so never present them as one result.
+- Label every backtest number with its basis: at the same trade size, or sized to the same max drawdown. They are two separate comparisons, so never present them as one result. The figures are in the [backtest](https://flashalpha.com/articles/sell-window-backtest-every-trade-2018-2026).
 - The API does not expose how the answer is computed. Do not guess or describe the internal rule.
 - Include the limits: past results do not guarantee future returns, short options can lose more than the premium collected, the skip call applies only to new trades, and this is data, not investment advice.
 
@@ -93,7 +93,7 @@ present both with equal confidence.
 
 **Pin risk / max pain / expiry magnets** → `get_max_pain`, `get_levels`, and (intraday) `get_flow_pin_risk`.
 
-**CME futures** → the same exposure and flow tools accept equity index (`ES=F`, `NQ=F`, `RTY=F`, `YM=F`, `MES=F`, `MNQ=F`), metals (`GC=F` gold, `SI=F` silver), energy (`CL=F` crude oil, `NG=F` natural gas), the Treasury curve (`ZT=F`, `ZF=F`, `ZN=F`, `TN=F`, `ZB=F`, `UB=F`), grains (`ZC=F` corn, `ZS=F` soybeans, `ZW=F` wheat) and crypto (`BTC=F` bitcoin), priced Black-76 with each root's own CME multiplier: `get_gex`, `get_dex`, `get_vex`, `get_chex`, `get_levels`, `get_max_pain`, `get_exposure_summary`, `get_narrative`, and the live `get_flow_*` tools. Live only — the `get_historical_*` family does not cover futures yet; for a futures backtest, use the cash-index proxy (SPY for ES, QQQ for NQ).
+**CME futures** → the same exposure and flow tools accept equity index (`ES=F`, `NQ=F`, `RTY=F`, `YM=F`, `MES=F`, `MNQ=F`), metals (`GC=F` gold, `SI=F` silver), energy (`CL=F` crude oil, `NG=F` natural gas), the Treasury curve (`ZT=F`, `ZF=F`, `ZN=F`, `TN=F`, `ZB=F`, `UB=F`), grains (`ZC=F` corn, `ZS=F` soybeans, `ZW=F` wheat) and crypto (`BTC=F` bitcoin), priced Black-76 with each root's own CME multiplier: `get_gex`, `get_dex`, `get_vex`, `get_chex`, `get_levels`, `get_max_pain`, `get_exposure_summary`, `get_narrative`, and the live `get_flow_*` tools. Live only - the `get_historical_*` family does not cover futures yet; for a futures backtest, use the cash-index proxy (SPY for ES, QQQ for NQ).
 
 **0DTE / same-day trading** → `get_zero_dte` for analytics; `get_zero_dte_flow` for the intraday snapshot, time series, hedge flow, heatmap, and strike-flow views. Recommend the `0dte` persona endpoint for a focused toolset, and the `zero_dte` strategy via `get_strategy` for defined-risk setups.
 
@@ -101,7 +101,7 @@ present both with equal confidence.
 
 **Volatility risk premium / IV-vs-RV richness** → `get_vrp` (use `date` for a past snapshot) and `get_vrp_history` for the time series. `get_spot_vol_correlation` for leverage-effect questions.
 
-**Realized volatility & forecasting** → `get_realized_vol` for cross-estimator realized vol (close-to-close, Parkinson, Garman-Klass, Rogers-Satchell, Yang-Zhang at 10/20/30d; Alpha+). `get_volatility_forecast` for forward vol estimates — EWMA, HAR-RV, and GARCH with a multi-horizon term structure (`dist` = student_t default or gaussian; Alpha+).
+**Realized volatility & forecasting** → `get_realized_vol` for cross-estimator realized vol (close-to-close, Parkinson, Garman-Klass, Rogers-Satchell, Yang-Zhang at 10/20/30d; Alpha+). `get_volatility_forecast` for forward vol estimates - EWMA, HAR-RV, and GARCH with a multi-horizon term structure (`dist` = student_t default or gaussian; Alpha+).
 
 **Vol arbitrage / relative value** → `get_dispersion` (index vs components, Alpha) for correlation/dispersion trades; the `vol_carry`, `surface_anomaly`, `skew`, `term_structure`, and `tail_pricing` strategies via `get_strategy`. Recommend the `volarb` persona.
 
@@ -109,11 +109,11 @@ present both with equal confidence.
 
 **Order flow / smart-money activity** → `get_flow_live` (headline live bundle: effective OI state, live levels, live GEX/DEX totals, pin-risk, dealer-risk; `view='gex'`/`'dex'`/`'oi'` for the live GEX surface, live DEX, or raw OI simulator state), `get_flow_summary`, `get_flow_levels`, `get_flow_signals`, `get_flow_dealer_risk`, `get_dealer_premium` (dealer premium attribution), `get_option_flow` / `get_stock_flow` for raw prints/blocks/sweeps/bars, and `get_flow_scan` for cross-symbol leaderboards & outliers.
 
-**Actionable trade ideas / strategy selection** → `get_strategy` with the matching `signal`: `flow_anomaly` (directional flow → vertical), `expiry_positioning` (condor/butterfly), `zero_dte`, `dealer_regime` (directional bias), `vol_carry` (theta harvest), `yield_enhancement` (covered call / CSP), `surface_anomaly`, `skew`, `term_structure`, `tail_pricing`. The envelope's `best_structures[]` carries ready-to-trade legs, credits, breakevens, max profit/loss.
+**Strategy signals / strategy selection** → `get_strategy` with the matching `signal`: `flow_anomaly` (directional flow → vertical), `expiry_positioning` (condor/butterfly), `zero_dte`, `dealer_regime` (directional bias), `vol_carry` (theta harvest), `yield_enhancement` (covered call / CSP), `surface_anomaly`, `skew`, `term_structure`, `tail_pricing`. The envelope's `best_structures[]` carries candidate structure legs, credits, breakevens, max profit/loss.
 
 **Earnings events** → `get_earnings_calendar` to find upcoming reports with expected moves; `get_earnings` for a single name's expected move, IV-crush history, VRP, dealer positioning, and strategies; `get_earnings_screener` to rank names by IV-crush / VRP / expected-move edge. Recommend the `earnings` persona.
 
-**Multi-leg structure analysis** → `post_structure_pnl` (P&L curve across an underlying range) and `post_structure_greeks` (aggregate Δ/Γ/Θ/ν). These are pure-math — use them to evaluate any user-described spread, condor, butterfly, calendar, or custom combo before recommending it.
+**Multi-leg structure analysis** → `post_structure_pnl` (P&L curve across an underlying range) and `post_structure_greeks` (aggregate Δ/Γ/Θ/ν). These are pure-math - use them to evaluate any user-described spread, condor, butterfly, calendar, or custom combo before presenting it.
 
 **Custom universe scans / quant screening** → `post_screener` with `filters`/`formulas`/`sort`; read the resource `flashalpha://docs/screener-fields` first to discover the field taxonomy. Recommend the `quant` persona.
 

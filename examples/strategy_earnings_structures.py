@@ -1,5 +1,5 @@
 """Exercise the new FlashAlpha MCP tool families: strategy signals, earnings
-analytics, and multi-leg structure math — over the hosted Streamable-HTTP MCP server.
+analytics, and multi-leg structure math, over the hosted Streamable-HTTP MCP server.
 
 What it does:
   1. get_strategy(signal="flow_anomaly")    -> uniform strategy-decision envelope
@@ -7,8 +7,10 @@ What it does:
   3. post_structure_pnl(legs=...)           -> P&L curve for a short call spread
 
 Usage:
-    python strategy_earnings_structures.py YOUR_API_KEY
-    FLASHALPHA_API_KEY=key python strategy_earnings_structures.py
+    export FLASHALPHA_API_KEY=YOUR_API_KEY
+    python strategy_earnings_structures.py
+
+The key is read only from FLASHALPHA_API_KEY, never from the command line.
 """
 
 import json
@@ -26,14 +28,13 @@ TICKER = os.environ.get("TEST_TICKER", "SPY")
 
 
 def get_api_key() -> str:
-    if len(sys.argv) > 1:
-        return sys.argv[1]
+    """Return the API key from the FLASHALPHA_API_KEY environment variable."""
     key = os.environ.get("FLASHALPHA_API_KEY", "")
     if not key:
         print(
-            "Error: No API key provided.\n"
-            "Usage: python strategy_earnings_structures.py YOUR_API_KEY\n"
-            "   or: FLASHALPHA_API_KEY=key python strategy_earnings_structures.py"
+            "Error: FLASHALPHA_API_KEY is not set.\n"
+            "Usage: export FLASHALPHA_API_KEY=YOUR_API_KEY\n"
+            "       python strategy_earnings_structures.py"
         )
         sys.exit(1)
     return key
@@ -65,8 +66,33 @@ def text_of(result: dict) -> str:
     return "\n".join(parts)
 
 
+def mask(text: str, api_key: str) -> str:
+    """Return text with every copy of the API key replaced by ***."""
+    return str(text).replace(api_key, "***") if api_key else str(text)
+
+
+def preview(result: dict, api_key: str) -> str:
+    """Return the tool text, or the first 600 characters of the raw result, with the key masked.
+
+    The raw result is masked before it is cut, so a key cannot be half-printed.
+    """
+    text = text_of(result)
+    if text:
+        return mask(text, api_key)
+    return mask(json.dumps(result), api_key)[:600]
+
+
 def main() -> None:
     api_key = get_api_key()
+    try:
+        run(api_key)
+    except Exception as exc:  # report every failure without the key, then exit 1
+        print(mask(f"Error: {type(exc).__name__}: {exc}", api_key), file=sys.stderr)
+        sys.exit(1)
+
+
+def run(api_key: str) -> None:
+    """Call the three tools and print their text, with the API key masked."""
     base = {"apiKey": api_key}
 
     session = requests.Session()
@@ -74,11 +100,11 @@ def main() -> None:
 
     print(f"== Strategy signal: flow_anomaly on {TICKER} ==")
     res = call_tool(session, "get_strategy", {**base, "symbol": TICKER, "signal": "flow_anomaly"})
-    print(text_of(res) or json.dumps(res)[:600])
+    print(preview(res, api_key))
 
     print("\n== Earnings calendar (next 7 days) ==")
     res = call_tool(session, "get_earnings_calendar", {**base, "days": 7})
-    print(text_of(res) or json.dumps(res)[:600])
+    print(preview(res, api_key))
 
     print(f"\n== Structure P&L: short {TICKER} call spread ==")
     res = call_tool(
@@ -95,7 +121,7 @@ def main() -> None:
             "points": 50,
         },
     )
-    print(text_of(res) or json.dumps(res)[:600])
+    print(preview(res, api_key))
 
 
 if __name__ == "__main__":

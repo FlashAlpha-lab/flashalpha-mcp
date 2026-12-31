@@ -1,8 +1,10 @@
 """Test all FlashAlpha MCP tools via HTTP.
 
 Usage:
-    python test_mcp_tools.py YOUR_API_KEY
-    FLASHALPHA_API_KEY=key python test_mcp_tools.py
+    export FLASHALPHA_API_KEY=YOUR_API_KEY
+    python test_mcp_tools.py
+
+The key is read only from FLASHALPHA_API_KEY, never from the command line.
 """
 
 import json
@@ -35,15 +37,13 @@ SKIP = "SKIP"
 
 
 def get_api_key() -> str:
-    """Return API key from CLI arg or environment variable."""
-    if len(sys.argv) > 1:
-        return sys.argv[1]
+    """Return the API key from the FLASHALPHA_API_KEY environment variable."""
     key = os.environ.get("FLASHALPHA_API_KEY", "")
     if not key:
         print(
-            "Error: No API key provided.\n"
-            "Usage: python test_mcp_tools.py YOUR_API_KEY\n"
-            "   or: FLASHALPHA_API_KEY=key python test_mcp_tools.py"
+            "Error: FLASHALPHA_API_KEY is not set.\n"
+            "Usage: export FLASHALPHA_API_KEY=YOUR_API_KEY\n"
+            "       python test_mcp_tools.py"
         )
         sys.exit(1)
     return key
@@ -75,19 +75,25 @@ def extract_text(result: dict) -> str:
     return "\n".join(parts)
 
 
+def mask(text: str, api_key: str) -> str:
+    """Return text with every copy of the API key replaced by ***."""
+    return str(text).replace(api_key, "***") if api_key else str(text)
+
+
 def run_test(
     session: requests.Session,
     tool_name: str,
     arguments: dict,
     description: str,
 ) -> str:
-    """Run a single tool test and return PASS/FAIL."""
+    """Run a single tool test and return PASS/FAIL. Never prints the API key."""
+    api_key = arguments.get("apiKey", "")
     print(f"  Testing {tool_name}: {description} ... ", end="", flush=True)
     try:
         result = call_tool(session, tool_name, arguments)
         if "error" in result:
             err = result["error"]
-            print(f"{FAIL} — RPC error {err.get('code')}: {err.get('message')}")
+            print(mask(f"{FAIL} - RPC error {err.get('code')}: {err.get('message')}", api_key))
             return FAIL
         text = extract_text(result)
         if not text:
@@ -95,19 +101,19 @@ def run_test(
             if result.get("result"):
                 print(PASS)
                 return PASS
-            print(f"{FAIL} — empty response")
+            print(f"{FAIL} - empty response")
             return FAIL
-        preview = text[:120].replace("\n", " ")
-        print(f"{PASS} — {preview}")
+        preview = mask(text, api_key)[:120].replace("\n", " ")
+        print(f"{PASS} - {preview}")
         return PASS
     except requests.exceptions.Timeout:
-        print(f"{FAIL} — request timed out")
+        print(f"{FAIL} - request timed out")
         return FAIL
     except requests.exceptions.HTTPError as exc:
-        print(f"{FAIL} — HTTP {exc.response.status_code}")
+        print(mask(f"{FAIL} - HTTP {exc.response.status_code}", api_key))
         return FAIL
     except Exception as exc:  # noqa: BLE001
-        print(f"{FAIL} — {exc}")
+        print(mask(f"{FAIL} - {exc}", api_key))
         return FAIL
 
 
